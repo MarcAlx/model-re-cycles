@@ -1,0 +1,21 @@
+[submodule "references/model27"]
+	path = references/model27
+	url = git@github.com:durchgemacht/model27.git
+[submodule "references/PPPCCC-M-S-Mods"]
+	path = references/PPPCCC-M-S-Mods
+	url = git@github.com:gialloinfuso/PPPCCC-M-S-Mods.git
+[submodule "references/SuperModel"]
+	path = references/SuperModel
+	url = git@github.com:AveyCole/Supermodel.git
+[submodule "references/Modded-Cycles"]
+	path = references/Modded-Cycles
+	url = git@github.com:18nelli18/Modded-Cycles.git
+[submodule "references/MCTE"]
+	path = references/MCTE
+	url = git@github.com:mbreilly/Modded_cycles_techno_edition.git
+[submodule "tools/elektron-firmware-tool"]
+	path = tools/elektron-firmware-tool
+	url = git@github.com:mischa85/elektron-firmware-tool.git
+[submodule "tools/emulator"]
+	path = tools/emulator
+	url = git@github.com:imaf6971/vladiktron-spoke.git
