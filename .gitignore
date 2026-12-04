@@ -1,1 +1,4 @@
 official-firmwares/*.syx
+/output/patches/
+/output/syx/
+__pycache__/
