@@ -77,7 +77,21 @@ patches, pass `--tweaks id1,id2` to `scripts/patch.sh`; `--all` includes
 experimental variants that may conflict. To change the output filename, pass
 `--output path/to/file.syx`.
 
-### 3. Install firmware
+### 3. Test the firmware in digiemu
+
+Run the headless Model:Cycles emulator check from the Docker image:
+
+```sh
+./scripts/test.sh
+```
+
+The script prepares digiemu's Python 3.12 environment and patched Unicorn engine
+inside Docker, then boots and checks the modified firmware against the official
+OS. The report and emulator data are written under `output/digiemu-docker-home/`;
+the Python environment is in `output/digiemu-docker-venv/`. The first run may
+take several minutes while Docker installs dependencies and the emulator boots.
+
+### 4. Install firmware
 
 Back up projects and samples first. Install the resulting `.syx` using Elektron
 Transfer or the device's OS upgrade procedure. Follow Elektron's update

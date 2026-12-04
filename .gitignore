@@ -1,4 +1,8 @@
 official-firmwares/*.syx
 /output/patches/
 /output/syx/
+/output/digiemu/
+/output/digiemu-venv/
+/output/digiemu-docker-home/
+/output/digiemu-docker-venv/
 __pycache__/
