@@ -19,3 +19,6 @@
 [submodule "tools/emulator"]
 	path = tools/emulator
 	url = git@github.com:imaf6971/vladiktron-spoke.git
+[submodule "deps/eurorack"]
+	path = deps/eurorack
+	url = git@github.com:pichenettes/eurorack.git
