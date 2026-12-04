@@ -22,3 +22,6 @@
 [submodule "deps/eurorack"]
 	path = deps/eurorack
 	url = git@github.com:pichenettes/eurorack.git
+[submodule "tools/digiemu"]
+	path = tools/digiemu
+	url = git@github.com:elekloader/digiemu.git
