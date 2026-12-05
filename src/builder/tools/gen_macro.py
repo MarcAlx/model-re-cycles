@@ -1,4 +1,5 @@
 import pathlib
+import subprocess
 import sys
 HERE = pathlib.Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
@@ -6,13 +7,13 @@ sys.path.insert(0, str(HERE / 'emu'))
 import toolchain as gx
 import payload as gs
 import machine_list
-from paths import TWEAK_DIR
-
-DEV = TWEAK_DIR
+DEV = HERE.parent / 'tweaks' / 'model-cycles_OS1.13'
 OUT = DEV / '25-macro.json'
 SRC = HERE / 'machines' / 'macro'
 BASE = gx.BASE
 EURORACK_REPO = 'pichenettes/eurorack'
+EURORACK_COMMIT = '08460a69a7e1f7a81c5a2abcc7189c9a6b7208d4'
+STMLIB_COMMIT = 'e3bd7c9cc00e4364166f9905c0509b6ffd0535ec'
 SOURCES = ('braids/macro_oscillator.cc', 'braids/analog_oscillator.cc', 'braids/digital_oscillator.cc', 'braids/resources.cc', 'stmlib/utils/random.cc')
 CXXFLAGS = ['-mcpu=54418', '-O2', '-U_FORTIFY_SOURCE', '-fno-exceptions', '-fno-rtti', '-fno-threadsafe-statics', '-fno-use-cxa-atexit', '-fno-pic', '-fno-common', '-ffunction-sections', '-fdata-sections', '-fomit-frame-pointer']
 CFLAGS_RT = ['-mcpu=54418', '-O2', '-U_FORTIFY_SOURCE', '-ffreestanding', '-fno-builtin', '-fno-tree-loop-distribute-patterns', '-nostdlib', '-fno-pic', '-fno-common', '-ffunction-sections', '-fdata-sections', '-Wall', '-Wextra', '-Werror']
@@ -22,12 +23,15 @@ BSS_OFF = 221184
 LINK = 'SECTIONS\n{{\n  .text {code:#x} : {{ *(.text.macro_update) *(.text.macro_render) *(.text*) }}\n  .rodata : {{ *(.rodata*) }}\n  .data : {{ *(.data*) }}\n  .bss {bss:#x} (NOLOAD) : {{ *(.bss*) *(COMMON) }}\n  /DISCARD/ : {{ *(.comment) *(.note*) *(.eh_frame*) }}\n}}\n'
 BRAIDS_RENDER = '_ZN6braids15MacroOscillator6RenderEPKhPsj'
 
+def git(repo, *args):
+    return subprocess.run(['git', '-C', str(repo), *args], check=True, capture_output=True, text=True).stdout.strip()
+
 def check_sources(repo):
-    repo = pathlib.Path(repo)
-    missing = [str(repo / source) for source in SOURCES if not (repo / source).is_file()]
-    if not repo.is_dir() or missing:
-        detail = ', '.join(missing) if missing else str(repo)
-        raise SystemExit(f'!! sources {EURORACK_REPO} manquantes : {detail} (initialise le submodule stmlib)')
+    for path, want in ((repo, EURORACK_COMMIT), (repo / 'stmlib', STMLIB_COMMIT)):
+        if git(path, 'rev-parse', 'HEAD') != want:
+            raise SystemExit(f'!! {path} : commit {want[:7]} attendu (git checkout, submodule update --init stmlib)')
+        if git(path, 'status', '--porcelain', '--untracked-files=no'):
+            raise SystemExit(f'!! {path} : fichiers modifiés')
 
 def compile_machine(tmp, repo, pay, bss_at=None, code_end=None):
     bss_at = pay + BSS_OFF if bss_at is None else bss_at

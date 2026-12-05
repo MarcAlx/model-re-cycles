@@ -1,24 +1,8 @@
 #!/usr/bin/env python3
-"""Construit un firmware Model:Cycles modifié à partir de TA propre copie de l'OS officiel.
+"""Applies MCTE / model-re-cycles JSON patches to an official Model:Cycles OS 1.13
+SysEx file and writes the rebuilt firmware image (default: output/syx/model-re-cycles.syx).
 
-Aucune image firmware Elektron n'est distribuée ici. Ce script applique des tables
-de patchs (octets) listées dans tweaks/<device>_OS<ver>/*.json à la section 3 (MAIN OS)
-de ton .syx, puis reconstruit et re-signe le conteneur (checksums + HMAC-SHA256).
-
-    python3 src/patcher/patch.py --list
-    python3 src/patcher/patch.py -i model-cycles_OS1.13.syx
-    python3 src/patcher/patch.py -i model-cycles_OS1.13.syx -t id1,id2
-
-Sécurité : les octets d'origine (« old », ou leur longueur et SHA-256 « old_len » / « old_sha256 » dans la version
-publique, qui ne contient aucun octet d'Elektron) sont vérifiés avant écriture ; le SHA-256 de la section 3
-d'origine est vérifié ; après build, tous les checksums et le HMAC sont recontrôlés.
-Deux tweaks déclarés incompatibles (champ « conflicts ») sont refusés ensemble. Un tweak
-qui écrit dans une zone 0xFF (cave) est refusé si l'image d'origine pointe dans cette zone,
-sauf si cette référence est elle-même réécrite par un des tweaks choisis.
-Seule la section 3 est touchée : bootloader et updater sont conservés à l'identique,
-donc la récupération par le STARTUP MENU (MIDI IN) reste disponible.
-
-Le moteur bas niveau (mtlib) vient de drumkilla/elektron-model-tweaks (MIT) ; voir patcher/mtlib/LICENSE.
+Inspired by references/MCTE/firmware/patch.py and references/MCTE/firmware/tools/build.py.
 """
 import argparse
 import array
@@ -29,103 +13,98 @@ import re
 import sys
 
 HERE = pathlib.Path(__file__).resolve().parent
-ROOT = HERE.parent
+ROOT = HERE.parent.parent
 sys.path.insert(0, str(HERE))
 
-from mtlib import aplib, container            # noqa: E402
-from mtlib.syx import unwrap, wrap, BYTES_PER_MSG  # noqa: E402
+import aplib_grow  # noqa: E402
+from mtlib import aplib, container  # noqa: E402
+from mtlib.syx import BYTES_PER_MSG, unwrap, wrap  # noqa: E402
 
-REPO_ROOT = ROOT.parent
-TWEAKS = REPO_ROOT / "output" / "patches"
-SYX_OUTPUT = REPO_ROOT / "output" / "syx"
-VERSION = "v1.22"
+DEFAULT_INPUT = ROOT / "official-firmwares" / "model-cycles_OS1.13.syx"
+DEFAULT_OUTPUT = ROOT / "output" / "syx" / "model-re-cycles.syx"
+DEFAULT_TWEAKS_DIR = ROOT / "references" / "MCTE" / "firmware" / "tweaks" / "model-cycles_OS1.13"
+
+MODS = [
+    "rel-macro-acid-t9-t8-ubsaw-606-909-smp-gran-wave-rumbl-vacf-metl2-xmod-dx-growl-atmos-empty-bias-707-midi",
+    "browser-scroll",
+    "trig-preview",
+    "boot-anim-te",
+    "multiline-browser",
+    "level-pan-values",
+    "mod-settings",
+    "cpu-monitor",
+    "track-filter-te",
+    "usb-recover",
+    "lfo-polarity",
+    "sidechain",
+    "track-select",
+    "sidechain-project",
+    "machine-click",
+    "midi-dump",
+    "lfo2-te",
+]
 EXPECT_MAIN_OS = "87067de64fc694622ac320043773f217dec9462b20b2c6bc998981aa3206e590"
-BASE = 0x40000400                             # VA du premier octet de la section 3 (MAIN OS)
-MCTE_MACHINE_TWEAK = "rel-macro-acid-t9-t8-ubsaw-606-909-smp-gran-wave-rumbl-vacf-metl2-xmod-dx-growl-atmos-empty-bias-707-midi"
-SYNTAKT_MACHINE_TWEAK = "syntakt-sd-cp-toy-bits-swarm"
-DEFAULT_TWEAKS = (
-    "browser-scroll", "trig-preview", "boot-anim-te", "multiline-browser",
-    "level-pan-values", "mod-settings", "cpu-monitor", "track-filter-te",
-    "usb-recover", "lfo-polarity", "sidechain", "track-select",
-    "sidechain-project", "machine-click", "midi-dump", "lfo2-te",
-)
+
+BASE = 0x40000400
+END_LIMIT = 0x40200000
+HEX_RE = re.compile(r"(?:[0-9a-fA-F]{2})*")
 
 
-def sha(b):
-    return hashlib.sha256(b).hexdigest()
+def sha(data: bytes) -> str:
+    return hashlib.sha256(data).hexdigest()
 
 
-HEX = re.compile(r"(?:[0-9a-fA-F]{2})*")
-
-
-def old_len(w):
-    """Longueur des octets d'origine d'une écriture (« old » en clair, ou « old_len » + « old_sha256 »)."""
-    return len(bytes.fromhex(w["old"])) if "old" in w else w["old_len"]
-
-
-def old_is(w, cur):
-    """Les octets cur sont-ils ceux d'origine attendus par l'écriture w ?"""
-    if "old" in w:
-        return cur == bytes.fromhex(w["old"])
-    return len(cur) == w["old_len"] and hashlib.sha256(cur).hexdigest() == w["old_sha256"]
-
-
-def unhex(s):
-    """bytes.fromhex, mais sans espace (deux chiffres par octet), comme fromHex de docs/flasher/builder.js."""
-    if not isinstance(s, str) or not HEX.fullmatch(s):
-        raise SystemExit(f"!! hexadecimal invalide : {str(s)[:24]}")
+def unhex(s: str) -> bytes:
+    if not isinstance(s, str) or not HEX_RE.fullmatch(s):
+        raise SystemExit(f"!! invalid hex string: {str(s)[:24]}")
     return bytes.fromhex(s)
 
 
-def load_catalog():
-    """{ 'model-cycles_OS1.13': (device_dict, {id: tweak_dict}) }"""
-    cat = {}
-    for d in sorted(TWEAKS.glob("*_OS*")):
-        dev = json.loads((d / "device.json").read_text(encoding="utf-8"))
-        tweaks = {}
-        for f in sorted(d.glob("[0-9]*.json")):
-            t = json.loads(f.read_text(encoding="utf-8"))
-            tweaks[t["id"]] = t
-        cat[d.name] = (dev, tweaks)
-    return cat
+def old_len(w: dict) -> int:
+    return len(bytes.fromhex(w["old"])) if "old" in w else w["old_len"]
 
 
-def pick_target(cat, syx_sha):
-    for name, (dev, tweaks) in cat.items():
-        if dev["stock_syx_sha256"] == syx_sha:
-            return name, dev, tweaks
-    return None, None, None
+def old_is(w: dict, cur: bytes) -> bool:
+    if "old" in w:
+        return cur == bytes.fromhex(w["old"])
+    return len(cur) == w["old_len"] and sha(cur) == w["old_sha256"]
 
 
-def cmd_list(cat):
-    for name, (dev, tweaks) in cat.items():
-        print(f"{dev['device']} OS {dev['os']}  ({name})")
-        for t in tweaks.values():
-            excl = f"  (incompatible avec : {', '.join(t['conflicts'])})" if t.get("conflicts") else ""
-            print(f"  {t['id']:16} {t['name']}{excl}")
+def load_tweaks(tweaks_dir: pathlib.Path):
+    device_file = tweaks_dir / "device.json"
+    if not device_file.is_file():
+        raise SystemExit(f"!! missing device.json in {tweaks_dir}")
+    dev = json.loads(device_file.read_text(encoding="utf-8"))
+    tweaks = {}
+    for f in sorted(tweaks_dir.glob("[0-9]*.json")):
+        t = json.loads(f.read_text(encoding="utf-8"))
+        tweaks[t["id"]] = t
+    return dev, tweaks
 
 
-def check_conflicts(chosen):
+def cmd_list(tweaks_dir: pathlib.Path, dev: dict, tweaks: dict) -> None:
+    print(f"{dev['device']} OS {dev['os']} ({tweaks_dir})")
+    for t in tweaks.values():
+        excl = f"  (conflicts with: {', '.join(t['conflicts'])})" if t.get("conflicts") else ""
+        print(f"  {t['id']:20} {t['name']}{excl}")
+
+
+def check_conflicts(chosen: list) -> None:
     ids = {t["id"] for t in chosen}
     for t in chosen:
         for other in t.get("conflicts", []):
             if other in ids:
-                raise SystemExit(f"!! {t['id']} et {other} sont incompatibles (ils modifient les memes octets) : "
-                                 "choisis l'un ou l'autre avec -t")
-        for need in t.get("requires", []):               # s'applique par-dessus un autre tweak (notes/31)
+                raise SystemExit(f"!! {t['id']} and {other} conflict (both touch the same bytes)")
+        for need in t.get("requires", []):
             if need not in ids:
-                raise SystemExit(f"!! {t['id']} demande aussi {need} (-t {need},{t['id']})")
+                raise SystemExit(f"!! {t['id']} also requires {need}")
 
 
-def cave_zones(main_os, chosen):
-    """Zones 0xFF de l'image d'origine ou un tweak ecrit (caves) : [(lo, hi)] en offsets.
-    lo recule jusqu'au debut du bloc 0xFF (un objet qui commencerait avant l'ecriture
-    serait touche) ; hi s'arrete a la fin des octets ecrits (un objet qui commence
-    apres n'est pas touche, meme si ses premiers octets valent 0xFF)."""
-    zones = {}                                  # debut du bloc -> fin ecrite la plus haute
+def cave_zones(main_os: bytes, chosen: list):
+    zones = {}
     for t in chosen:
         for w in t["writes"]:
-            old = bytes.fromhex(w.get("old", ""))      # zones 0xFF : « old » toujours en clair (tools/hash_old.py)
+            old = bytes.fromhex(w.get("old", ""))
             if len(old) < 2 or old.count(0xFF) != len(old):
                 continue
             lo, hi = w["off"], w["off"] + len(old)
@@ -135,22 +114,17 @@ def cave_zones(main_os, chosen):
     return sorted(zones.items())
 
 
-def refs_into(main_os, zones):
-    """References, dans le MAIN OS d'ORIGINE, vers les zones [(lo, hi)] (offsets).
-    Renvoie (sures, douteuses) : [(va de la reference, va visee, nature)].
-    Sures : constantes 32 bits (pointeurs, jmp/jsr abs.l, lea/move #imm).
-    Douteuses : adressages (d16,PC) de lea/pea/jmp/jsr/move et branchements Bcc/BRA/BSR,
-    qu'une donnee peut imiter."""
+def refs_into(main_os: bytes, zones):
     w = array.array("H", main_os[:len(main_os) & ~1])
     if sys.byteorder == "little":
         w.byteswap()
     vz = [(lo + BASE, hi + BASE) for lo, hi in zones]
     lo_all, hi_all = min(a for a, _ in vz), max(b for _, b in vz)
 
-    def inside(t):
-        return lo_all <= t < hi_all and any(a <= t < b for a, b in vz)
+    def inside(tgt: int) -> bool:
+        return lo_all <= tgt < hi_all and any(a <= tgt < b for a, b in vz)
 
-    def s16(x):
+    def s16(x: int) -> int:
         return x - 0x10000 if x & 0x8000 else x
 
     sure, doubt = [], []
@@ -159,11 +133,14 @@ def refs_into(main_os, zones):
         x, va = w[i], BASE + 2 * i
         v = (x << 16) | w[i + 1]
         if inside(v):
-            sure.append((va, v, "constante 32 bits"))
+            sure.append((va, v, "32-bit constant"))
         t = None
-        if (x & 0x3F) == 0x3A and ((x & 0xF1FF) == 0x41FA or x in (0x487A, 0x4EFA, 0x4EBA)
-                                    or ((x & 0xC000) == 0 and (x & 0x3000))):
-            t, kind = va + 2 + s16(w[i + 1]), "adressage (d16,PC)"
+        if (x & 0x3F) == 0x3A and (
+            (x & 0xF1FF) == 0x41FA
+            or x in (0x487A, 0x4EFA, 0x4EBA)
+            or ((x & 0xC000) == 0 and (x & 0x3000))
+        ):
+            t, kind = va + 2 + s16(w[i + 1]), "(d16,PC) addressing"
         elif (x & 0xF000) == 0x6000:
             d8 = x & 0xFF
             if d8 == 0:
@@ -172,16 +149,13 @@ def refs_into(main_os, zones):
                 t = va + 2 + ((((w[i + 1] << 16) | (w[i + 2] if i + 2 < n else 0)) ^ 0x80000000) - 0x80000000)
             else:
                 t = va + 2 + (d8 - 0x100 if d8 & 0x80 else d8)
-            kind = "branchement"
+            kind = "branch"
         if t is not None and inside(t):
             doubt.append((va, t, kind))
     return sure, doubt
 
 
 def known_ref(known, chosen, zones, hit):
-    """Entree de device.json « cave_refs_ok » qui couvre cette reference, ou None.
-    Une reference connue ne bloque plus si TOUTES les ecritures des tweaks choisis qui touchent sa
-    zone restent dans la partie verifiee a la main [lo, hi) (ex. : entrees jamais lues d'une table)."""
     va, tgt, _ = hit
     zlo, zhi = next((lo, hi) for lo, hi in zones if lo + BASE <= tgt < hi + BASE)
     for k in known or ():
@@ -194,102 +168,68 @@ def known_ref(known, chosen, zones, hit):
     return None
 
 
-def check_caves(main_os, chosen, force, dirty=None, patched=None, known=None):
-    """Refuse d'ecrire dans une zone 0xFF que l'image d'origine reference : elle ne serait pas libre.
-    Une reference dont les octets sont eux-memes reecrits par les tweaks choisis (dirty) n'existe
-    plus dans l'image patchee (patched) : elle est listee a part et ne bloque pas (ex. : pointeur de
-    sprite redirige vers un autre masque identique pour liberer le sien, notes/14). Une constante
-    reecrite qui pointe encore dans la zone reste bloquante. Une reference verifiee a la main
-    (known = device.json « cave_refs_ok ») ne bloque pas tant que les ecritures restent dans sa partie libre."""
+def check_caves(main_os: bytes, chosen: list, force: bool, dirty: bytearray, patched: bytes, known=None) -> None:
     zones = cave_zones(main_os, chosen)
     if not zones:
         return
-    for lo, hi in zones:
-        print(f"  zone 0xFF utilisee : 0x{lo + BASE:08x}..0x{hi + BASE - 1:08x} ({hi - lo} o)")
     sure, doubt = refs_into(main_os, zones)
-    if dirty is not None:
-        def rewritten(hit):
-            o = hit[0] - BASE
-            if not any(dirty[o:o + 4]):
+
+    def rewritten(hit) -> bool:
+        o = hit[0] - BASE
+        if not any(dirty[o:o + 4]):
+            return False
+        if hit[2] == "32-bit constant":
+            v = int.from_bytes(patched[o:o + 4], "big")
+            if any(lo + BASE <= v < hi + BASE for lo, hi in zones):
                 return False
-            if patched is not None and hit[2].startswith("constante"):
-                v = int.from_bytes(patched[o:o + 4], "big")
-                if any(lo + BASE <= v < hi + BASE for lo, hi in zones):
-                    return False                    # toujours une reference vers la zone
-            return True
-        gone = [h for h in sure + doubt if rewritten(h)]
-        sure = [h for h in sure if not rewritten(h)]
-        doubt = [h for h in doubt if not rewritten(h)]
-        for va, t, kind in gone:
-            print(f"  reference reecrite par un tweak (neutralisee) : 0x{va:08x} -> 0x{t:08x} ({kind})")
+        return True
+
+    sure = [h for h in sure if not rewritten(h)]
+    doubt = [h for h in doubt if not rewritten(h)]
     if known:
-        acked = [(h, known_ref(known, chosen, zones, h)) for h in sure]
-        for (va, t, _), k in acked:
-            if k:
-                print(f"  reference connue, ecritures dans sa partie libre : 0x{va:08x} -> 0x{t:08x} ({k['why']})")
-        sure = [h for h, k in acked if not k]
-    starts = {lo + BASE for lo, _ in zones}
-
-    def show(hits):
-        for va, t, kind in hits:
-            z = max(s for s in starts if s <= t)
-            note = " (1er octet de la zone : peut aussi etre la fin de l'objet precedent)" if t == z else ""
-            print(f"     0x{va:08x} : {kind} -> 0x{t:08x} (zone +0x{t - z:x}){note}")
-
-    if doubt:
-        print("  a verifier au desassembleur (peut-etre des donnees qui ressemblent a du code) :")
-        show(doubt)
+        sure = [h for h in sure if not known_ref(known, chosen, zones, h)]
     if not sure:
-        print("  references (constantes 32 bits) vers ces zones dans l'image d'origine : aucune")
         return
-    print("!! l'image d'origine pointe dans une zone 0xFF ou un tweak veut ecrire :")
-    show(sure)
+    print("!! original image points into a 0xFF cave used by a tweak:")
+    for va, tgt, kind in sure:
+        print(f"   0x{va:08x}: {kind} -> 0x{tgt:08x}")
     if not force:
-        raise SystemExit("   Cette zone n'est peut-etre pas libre : refus d'ecrire.\n"
-                         "   Verifie ces references a la main, puis relance avec --force-cave si elles sont sans danger.")
-    print("   --force-cave : on continue quand meme.")
+        raise SystemExit("!! refusing to overwrite referenced cave (use --force-cave to override)")
 
 
-def apply_writes(main_os, tweaks_selected):
+def apply_writes(main_os: bytes, chosen: list):
     data = bytearray(main_os)
     dirty = bytearray(len(main_os))
-    for t in tweaks_selected:
+    for t in chosen:
         for w in t["writes"]:
             off = w["off"]
             n_old = old_len(w)
             new = unhex(w["new"])
             if not isinstance(off, int) or isinstance(off, bool) or off < 0 or off + n_old > len(data):
-                raise SystemExit(f"!! {t['id']} : ecriture hors de la section 3 (off {off})")
+                raise SystemExit(f"!! {t['id']}: write out of section 3 bounds (off {off})")
             cur = bytes(data[off:off + n_old])
             ok = old_is(w, cur)
             if cur == new and not ok:
-                continue                         # la meme ecriture, deja faite par un autre tweak (masque partage)
+                continue
             if not ok:
                 raise SystemExit(
-                    f"!! {t['id']} @ {off}: octets d'origine differents ({n_old} o, trouves {cur.hex()[:64]}) "
-                    f"— refus d'ecrire")
+                    f"!! {t['id']} @ {off}: unexpected original bytes ({n_old} B, found {cur.hex()[:64]})"
+                )
             data[off:off + len(new)] = new
             for k in range(off, off + len(new)):
                 dirty[k] = 1
     return bytes(data), dirty
 
 
-END_LIMIT = 0x40200000       # l'image décompressée doit finir sous la zone de travail du bootstrap (notes/17)
-
-
-def payload_runtime(t, main_os, st_img):
-    """Charge utile d'un tweak « append » telle qu'en mémoire à l'exécution (à partir de append.dest) : recette
-    exécutée sur TON fichier Syntakt (st_img, section 7 vérifiée), pour les morceaux « cycles » sur TON MAIN OS
-    Cycles d'origine."""
+def payload_runtime(t: dict, main_os: bytes) -> bytes:
     ap_ = t["append"]
     dest, size = int(ap_["dest"], 16), ap_["size"]
     out = bytearray(size)
     for part in ap_["parts"]:
         at = int(part["dest"], 16) - dest
         if "syntakt" in part:
-            lo, hi = (int(x, 16) for x in part["syntakt"])
-            chunk = st_img[lo - BASE:hi - BASE]
-        elif "cycles" in part:                          # plage de l'OS Cycles d'origine (notes/18)
+            raise SystemExit(f"!! {t['id']}: syntakt payloads are not supported by this patcher")
+        if "cycles" in part:
             lo, hi = (int(x, 16) for x in part["cycles"])
             chunk = main_os[lo - BASE:hi - BASE]
         else:
@@ -299,22 +239,18 @@ def payload_runtime(t, main_os, st_img):
         at = int(va, 16) - dest
         o, n = unhex(old), unhex(new)
         if len(o) != 4 or len(n) != 4 or not 0 <= at <= len(out) - 4:
-            raise SystemExit(f"!! relocalisation {va} : 4 octets attendus dans la charge utile")
+            raise SystemExit(f"!! reloc {va}: expected 4 bytes inside payload")
         if out[at:at + 4] != o:
-            raise SystemExit(f"!! relocalisation {va} : {old} attendu, {out[at:at + 4].hex()} trouvé")
+            raise SystemExit(f"!! reloc {va}: expected {old}, found {out[at:at + 4].hex()}")
         out[at:at + 4] = n
     return bytes(out)
 
 
-def payload_image(t, runtime):
-    """Ce qui va dans l'image : la charge utile entière, rangée en morceaux (append.pack : [adresse, taille] ; hors
-    des morceaux, tout doit être à zéro : le crochet de démarrage remet à zéro, puis recopie les morceaux), ou
-    compressée (append.compress = "aplib" : tools/aplib_grow.py pack, décompressée par le crochet, notes/50)."""
+def payload_image(t: dict, runtime: bytes) -> bytes:
     ap_ = t["append"]
     if "compress" in ap_:
         if ap_["compress"] != "aplib":
-            raise SystemExit(f"!! {t['id']} : compression {ap_['compress']!r} inconnue")
-        import aplib_grow                               # noqa: E402
+            raise SystemExit(f"!! {t['id']}: unsupported compression {ap_['compress']!r}")
         return aplib_grow.pack(runtime)
     if "pack" not in ap_:
         return runtime
@@ -324,184 +260,110 @@ def payload_image(t, runtime):
         out += runtime[at:at + n]
         kept[at:at + n] = bytes(n)
     if any(kept):
-        raise SystemExit(f"!! {t['id']} : octets non nuls hors des morceaux rangés")
+        raise SystemExit(f"!! {t['id']}: non-zero bytes outside packed slices")
     return bytes(out)
 
 
-def build_payload(chosen, main_os, syntakt_path, edit=None):
-    """Charges utiles des tweaks « append » (notes/17), l'une après l'autre dans l'ordre des tweaks (Model-TG, puis
-    les moteurs du Syntakt de la version combinée, notes/31). Renvoie (octets à ajouter après l'image, dernier
-    tweak) ou (b"", None). edit(t, charge utile) -> charge utile modifiée ou None (banque DX7, dx7bank.py) : renvoie
-    alors aussi les octets à ajouter avec la modification (avant compression), en troisième."""
+def build_payload(chosen: list, main_os: bytes) -> bytes:
     apps = sorted((t for t in chosen if t.get("append")), key=lambda t: t["order"])
     if not apps:
-        return b"", None
-    img = None
-    if any("syntakt" in t["append"] for t in apps):     # morceaux copiés du programme audio du Syntakt
-        t = next(t for t in apps if "syntakt" in t["append"])
-        if not syntakt_path:
-            raise SystemExit(f"!! {t['id']} a besoin de ton fichier Syntakt : --syntakt Syntakt_OS1.42.syx")
-        sys.path.insert(0, str(ROOT / "builder" / "tools" / "emu"))
-        import syntakt                                  # noqa: E402  (tools/emu/syntakt.py)
-        for t in apps:
-            st = t["append"].get("syntakt")
-            if st and (syntakt.OFFICIAL, syntakt.DSP_SHA256) != (st["os"], st["section_sha256"]):
-                raise SystemExit("!! empreintes Syntakt du tweak et de tools/emu/syntakt.py différentes")
-        img = syntakt.dsp_image(syntakt_path)           # vérifie le .syx officiel et sa section 7
-    out, edited = bytearray(), bytearray()
+        return b""
+    out = bytearray()
     for t in apps:
         ap_ = t["append"]
         if BASE + len(main_os) + len(out) != int(ap_["at"], 16):
-            raise SystemExit(f"!! {t['id']} : l'image ne finit pas à {ap_['at']}")
-        rt = payload_runtime(t, main_os, img)
+            raise SystemExit(f"!! {t['id']}: image does not end at {ap_['at']}")
+        rt = payload_runtime(t, main_os)
         chunk = payload_image(t, rt)
         out += chunk
-        if edit:
-            rt2 = edit(t, rt)
-            edited += payload_image(t, rt2) if rt2 is not None else chunk
-        src = pathlib.Path(syntakt_path).name if "syntakt" in ap_ else "le tweak seul"
-        where = "en place" if ap_["dest"] == ap_["at"] else f"copiée à {ap_['dest']} au démarrage"
-        packed = (f", compressée en {len(chunk)} o" if "compress" in ap_ else f", rangée en {len(chunk)} o" if "pack" in ap_
-                  else "")
-        print(f"  charge utile {t['id']} : {ap_['size']} o depuis {src}, {len(ap_['reloc'])} relocalisations, {where}{packed}")
+        print(f"  payload {t['id']}: {ap_['size']} B -> {len(chunk)} B ({len(ap_['reloc'])} relocs)")
     if BASE + len(main_os) + len(out) > END_LIMIT:
-        raise SystemExit(f"!! l'OS agrandi dépasserait {END_LIMIT:#x}")
-    if edit:
-        if BASE + len(main_os) + len(edited) > END_LIMIT:
-            raise SystemExit(f"!! l'OS agrandi dépasserait {END_LIMIT:#x}")
-        return bytes(out), apps[-1], bytes(edited)
-    return bytes(out), apps[-1]
+        raise SystemExit(f"!! grown OS exceeds {END_LIMIT:#x}")
+    return bytes(out)
 
 
-def main():
-    ap = argparse.ArgumentParser(description=__doc__,
-                                 formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("-i", "--input", help="ton .syx officiel")
-    ap.add_argument("-t", "--tweaks", help="liste d'ids separes par des virgules")
-    ap.add_argument("--machine-tweak", help="id du patch de machines à utiliser avec --syntakt (défaut : les cinq moteurs)")
-    ap.add_argument("--all", action="store_true", help="applique tous les tweaks du device")
-    ap.add_argument("--version", action="version", version=f"Modded Cycles Techno Edition {VERSION}")
-    ap.add_argument("-o", "--output", help="fichier de sortie (défaut: output/syx/model-re-cycles.syx)")
-    ap.add_argument("--list", action="store_true", help="liste les tweaks disponibles")
-    ap.add_argument("--expect-mainos", help="SHA-256 attendu du MAIN OS patche (verification)")
-    ap.add_argument("--syntakt", help="ton Syntakt_OS1.42.syx officiel (tweaks qui en extraient un moteur)")
-    ap.add_argument("--dx-bank", help="banque DX7 de 32 voix (.syx) à la place de celle de la machine DX (dx7bank.py) ; "
-                                      "--expect-mainos vérifie alors le build avec la banque d'origine")
-    ap.add_argument("--force-cave", action="store_true",
-                    help="ecrit meme si l'image d'origine pointe dans une zone 0xFF utilisee (a verifier a la main)")
+def main() -> int:
+    ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    ap.add_argument("-i", "--input", default=str(DEFAULT_INPUT), help=f"official OS .syx (default: {DEFAULT_INPUT})")
+    ap.add_argument("-o", "--output", default=str(DEFAULT_OUTPUT), help=f"output .syx (default: {DEFAULT_OUTPUT})")
+    ap.add_argument(
+        "--tweaks-dir",
+        default=str(DEFAULT_TWEAKS_DIR),
+        help=f"directory of tweak JSON files (default: {DEFAULT_TWEAKS_DIR})",
+    )
+    ap.add_argument("-t", "--tweaks", help="comma-separated list of tweak ids (default: MCTE patch set)")
+    ap.add_argument("--all", action="store_true", help="apply all tweaks in --tweaks-dir")
+    ap.add_argument("--list", action="store_true", help="list available tweaks and exit")
+    ap.add_argument("--expect-mainos", help="expected SHA-256 of the patched MAIN OS")
+    ap.add_argument("--force-cave", action="store_true", help="ignore referenced 0xFF cave warnings")
     args = ap.parse_args()
-    if args.machine_tweak and not args.syntakt:
-        ap.error("--machine-tweak nécessite --syntakt")
-    if args.machine_tweak and (args.tweaks or args.all):
-        ap.error("utilise --machine-tweak avec le jeu de mods par défaut, ou --tweaks/--all pour tout choisir")
-    expected_mainos = args.expect_mainos
-    if expected_mainos is None and not args.all and not args.tweaks and not args.syntakt:
-        expected_mainos = EXPECT_MAIN_OS
 
-    cat = load_catalog()
-    if args.list or not args.input:
-        cmd_list(cat)
-        return
+    tweaks_dir = pathlib.Path(args.tweaks_dir).expanduser()
+    dev, tweaks = load_tweaks(tweaks_dir)
+    if args.list:
+        cmd_list(tweaks_dir, dev, tweaks)
+        return 0
 
-    raw = pathlib.Path(args.input).read_bytes()
-    stream, info = unwrap(raw)                       # verifie chaque checksum de paquet
+    in_path = pathlib.Path(args.input).expanduser()
+    if not in_path.is_file():
+        print(f"!! input firmware not found: {in_path}", file=sys.stderr)
+        return 1
+
+    raw = in_path.read_bytes()
+    stream, info = unwrap(raw)
     c = container.parse(stream)
     s3 = next(s for s in c["sections"] if s["id"] == 3)
     main_os, ops = aplib.depack(c["blob"][s3["off"]:s3["off"] + s3["size"]])
 
-    name, dev, tweaks = pick_target(cat, sha(raw))
-    if not dev:
-        # repli : matcher sur le MAIN OS decompresse
-        for nm, (d, tw) in cat.items():
-            if d["section_sha256"] == sha(main_os):
-                name, dev, tweaks = nm, d, tw
-                break
-    if not dev:
-        raise SystemExit("!! image non reconnue (ni .syx ni section 3). Version d'OS differente ?")
+    if sha(raw) != dev["stock_syx_sha256"] and sha(main_os) != dev["section_sha256"]:
+        raise SystemExit("!! input file does not match official Model:Cycles OS 1.13")
     if sha(main_os) != dev["section_sha256"]:
-        raise SystemExit("!! la section 3 ne correspond pas a l'image de reference")
-    print(f"cible : {dev['device']} OS {dev['os']}")
+        raise SystemExit("!! section 3 SHA-256 does not match reference MAIN OS")
+    print(f"Target: {dev['device']} OS {dev['os']}")
 
+    using_default_set = not args.all and not args.tweaks
     if args.all:
         chosen = list(tweaks.values())
-    elif args.tweaks:
-        chosen = []
-        for tid in args.tweaks.split(","):
-            tid = tid.strip()
-            if tid not in tweaks:
-                raise SystemExit(f"!! tweak inconnu : {tid}")
-            chosen.append(tweaks[tid])
     else:
-        machine_tweak = (args.machine_tweak or SYNTAKT_MACHINE_TWEAK) if args.syntakt else MCTE_MACHINE_TWEAK
-        default_tweaks = (machine_tweak,) + DEFAULT_TWEAKS
-        if args.syntakt:
-            # midi-dump hooks through machine-click; both are incompatible with
-            # the Syntakt machine-table replacement.
-            default_tweaks = tuple(t for t in default_tweaks if t not in ("machine-click", "midi-dump"))
-        missing = [tid for tid in default_tweaks if tid not in tweaks]
-        if missing:
-            raise SystemExit("!! patches incomplets : lance d'abord src/builder/build.py (manquent : "
-                             + ", ".join(missing) + ")")
-        chosen = [tweaks[tid] for tid in default_tweaks]
+        wanted = MODS if using_default_set else [x.strip() for x in args.tweaks.split(",") if x.strip()]
+        chosen = []
+        for tid in wanted:
+            if tid not in tweaks:
+                raise SystemExit(f"!! unknown tweak: {tid}")
+            chosen.append(tweaks[tid])
+
     check_conflicts(chosen)
-    chosen.sort(key=lambda t: t["order"])            # dans l'ordre des tweaks : l'un peut s'appliquer sur l'autre
+    chosen.sort(key=lambda t: t["order"])
     for t in chosen:
-        print(f"  + {t['name']}")
+        print(f"  + {t['id']}: {t['name']}")
 
     patched, dirty = apply_writes(main_os, chosen)
     check_caves(main_os, chosen, args.force_cave, dirty, patched, dev.get("cave_refs_ok"))
-    custom = None
-    if args.dx_bank:
-        import dx7bank                                  # noqa: E402
-        bank_raw = pathlib.Path(args.dx_bank).read_bytes()
-        _, _, names, shorts, warn = dx7bank.convert(bank_raw)   # refuse tout de suite un fichier qui n'est pas une banque
-        found = []
-
-        def edit(t, rt):
-            try:
-                dx7bank.locate(rt)
-            except SystemExit:
-                return None
-            found.append(t["id"])
-            return dx7bank.apply(rt, bank_raw)
-        res = build_payload(chosen, main_os, args.syntakt, edit=edit)
-        payload, custom = res[0], res[2] if len(res) > 2 else None
-        if len(found) != 1:
-            raise SystemExit("!! --dx-bank : la machine DX n'est pas dans ces tweaks (ou plusieurs fois)")
-    else:
-        payload, _ = build_payload(chosen, main_os, args.syntakt)
+    payload = build_payload(chosen, main_os)
     orig_len = len(patched)
     if payload:
-        stock = patched + payload
-        print(f"  MAIN OS patche SHA-256 : {sha(stock)}")
-        if expected_mainos and sha(stock) != expected_mainos.lower():
-            raise SystemExit("!! le MAIN OS patche ne correspond pas au SHA attendu")
-        if custom is not None:
-            print(f"  banque DX7 {pathlib.Path(args.dx_bank).name} : " + " ".join(shorts))
-            if warn:
-                print(f"  (note : {warn})")
-            payload = custom
         patched = patched + payload
         dirty = dirty + bytearray(b"\x01") * len(payload)
-        if custom is not None:
-            print(f"  MAIN OS avec la banque DX7 SHA-256 : {sha(patched)}")
-    else:
-        print(f"  MAIN OS patche SHA-256 : {sha(patched)}")
-        if expected_mainos and sha(patched) != expected_mainos.lower():
-            raise SystemExit("!! le MAIN OS patche ne correspond pas au SHA attendu")
-    print(f"  {sum(dirty)} octets changes sur {len(patched)}")
 
-    # reconstruction : re-emet le flux aPLib, recalcule checksums + HMAC
+    main_sha = sha(patched)
+    print(f"  {sum(dirty)} bytes modified out of {len(patched)}")
+    print(f"  patched MAIN OS SHA-256: {main_sha}")
+
+    expect_sha = args.expect_mainos
+    if expect_sha is None and using_default_set and all(m in tweaks for m in MODS):
+        expect_sha = EXPECT_MAIN_OS
+    if expect_sha and main_sha != expect_sha.lower():
+        raise SystemExit(f"!! patched MAIN OS SHA-256 mismatch (expected {expect_sha.lower()})")
+
     if payload:
-        import aplib_grow                               # noqa: E402
         new_s3 = aplib_grow.repack_grow(patched, ops, dirty, orig_len)
         if aplib.depack(new_s3)[0] != patched:
-            raise SystemExit("!! recompression de l'OS agrandi : relecture différente")
+            raise SystemExit("!! grown OS repack verification failed")
     else:
         new_s3 = aplib.repack(patched, ops, dirty)
+
     msg = c["blob"][:len(c["blob"]) - container.DIGEST_LEN]
     expect = c["blob"][len(c["blob"]) - container.DIGEST_LEN:]
-    # cle HMAC re-derivee depuis les sections decompressees de l'image d'origine
     plain = []
     for s in c["sections"]:
         try:
@@ -510,19 +372,19 @@ def main():
             pass
     key = container.find_key(plain, msg, expect)
     if not key:
-        raise SystemExit("!! cle HMAC introuvable — image inattendue")
+        raise SystemExit("!! HMAC key not found")
+
     blob = container.rebuild(c, {3: new_s3}, key)
     out_stream = container.build_stream(blob, BYTES_PER_MSG)
     out_raw = wrap(out_stream, info["product"], info["start_seq"])
 
-    out_path = pathlib.Path(args.output) if args.output else SYX_OUTPUT / "model-re-cycles.syx"
+    out_path = pathlib.Path(args.output).expanduser()
     out_path.parent.mkdir(parents=True, exist_ok=True)
     out_path.write_bytes(out_raw)
-    print(f"\n  ecrit : {out_path}  ({len(out_raw)} o)")
-    print(f"  .syx SHA-256 : {sha(out_raw)}")
-    print("  (le hash du .syx depend du packer ; c'est le MAIN OS patche ci-dessus qui fait foi)")
-    print("\n  Flash : STARTUP MENU (FUNC + power on, TRIG 4) puis envoi sur le MIDI IN (jack TRS).")
+    print(f"\nWrote {out_path} ({len(out_raw)} bytes)")
+    print(f"  .syx SHA-256: {sha(out_raw)}")
+    return 0
 
 
 if __name__ == "__main__":
-    main()
+    sys.exit(main())

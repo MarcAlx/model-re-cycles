@@ -35,7 +35,7 @@ sys.path.insert(0, str(HERE))
 from mtlib import aplib, container            # noqa: E402
 from mtlib.syx import unwrap, wrap, BYTES_PER_MSG  # noqa: E402
 
-TWEAKS = ROOT.parent.parent / "output" / "patches"
+TWEAKS = ROOT / "tweaks"
 BASE = 0x40000400                             # VA du premier octet de la section 3 (MAIN OS)
 
 

@@ -14,9 +14,7 @@ import toolchain as gx
 import sprites
 import os_file as T
 SRC = HERE / 'machines' / 'multiline_browser'
-from paths import TWEAK_DIR
-
-OUT = TWEAK_DIR / '44-multiline-browser.json'
+OUT = HERE.parent / 'tweaks' / 'model-cycles_OS1.13' / '44-multiline-browser.json'
 BASE = gx.BASE
 MASK = 1075381428
 ROWS = 3
@@ -82,6 +80,6 @@ def main():
         print(f"  {OUT.name} {('est à jour' if ok else 'NE CORRESPOND PAS (autre binutils ?)')}")
         raise SystemExit(0 if ok else 1)
     OUT.write_text(text, encoding='utf-8')
-    print(f"  écrit : {OUT.relative_to(HERE.parents[2])} ({len(tweak['writes'])} écritures, {ROWS} lignes)")
+    print(f"  écrit : {OUT.relative_to(HERE.parent)} ({len(tweak['writes'])} écritures, {ROWS} lignes)")
 if __name__ == '__main__':
     main()

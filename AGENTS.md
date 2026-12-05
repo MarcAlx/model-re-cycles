@@ -21,28 +21,21 @@ Official firmware files are not included in the repository.
 - `deps/eurorack/` supplies the Eurorack/Braids sources used to compile MCTE's
   MACRO machine; the build also needs its `stmlib` submodule.
 - `references/MCTE/` holds upstream reference patches used for comparison.
-- `official-firmwares/` is the user's local location for official Model:Cycles
-  and optional Syntakt OS files.
+- `official-firmwares/` is the user's local location for the official
+  Model:Cycles OS file.
 - `output/` contains generated patch JSON, modified firmware, and emulator
   artifacts. It is local build output.
 
-## MCTE and Syntakt machines
+## MCTE machines
 
-Without a Syntakt OS, the builder generates the standard MCTE machine set.
-When a supported Syntakt OS (1.41 or 1.42) is supplied, the builder instead
-copies the selected Syntakt engines into the Model:Cycles firmware. The
-combined set includes the five Syntakt engines (SD VINTAGE, CP VINTAGE, SY TOY,
-SY BITS, and SY SWARM by default) together with MCTE's MACRO and ACID machines.
-MACRO is compiled from `deps/eurorack`; the Syntakt machine patch records copy
-ranges and relocations, while the patcher reads the user's Syntakt OS again
-when applying it. The Syntakt set replaces the aggregate MCTE machine patch
-because both change the same machine table. Other compatible MCTE patches can
-still be generated and applied alongside it.
+The builder and patcher follow the MCTE Model:Cycles OS 1.13 patch set. The
+aggregate MCTE machine patch includes MACRO and ACID; MACRO is compiled from
+`deps/eurorack` and its `stmlib` submodule. Keep changes compatible with the
+MCTE reference patches and the existing builder/patcher split.
 
 Typical workflow:
 
-1. Put the official Model:Cycles OS 1.13 in `official-firmwares/`. To include
-   Syntakt engines, also put one supported Syntakt OS there.
+1. Put the official Model:Cycles OS 1.13 in `official-firmwares/`.
 2. Run `./scripts/build.sh` to generate JSON patches.
 3. Run `./scripts/patch.sh` to create `output/syx/model-re-cycles.syx`.
 4. Run `./scripts/test.sh` to boot the resulting firmware in digiemu.

@@ -14,9 +14,7 @@ import toolchain as gx
 import sprites
 import os_file as T
 SRC = HERE / 'machines' / 'level_pan'
-from paths import TWEAK_DIR
-
-OUT = TWEAK_DIR / '46-level-pan-values.json'
+OUT = HERE.parent / 'tweaks' / 'model-cycles_OS1.13' / '46-level-pan-values.json'
 BASE = gx.BASE
 CAVES = {'.cave_a': (1075377332, 1075377332, 376), '.cave_b': (1075379316, 1075379316, 376)}
 HOOKS = ((1073775090, OS('7df2:6:9655758ad5fef1cf'), 'lp_tick', 20153, "tâche de l'interface, message 5 (minuteur DTIM3, 30 Hz) : jsr 0x40090f48 (service des minuteurs) -> jsr lp_tick"), (1073850958, OS('1a64e:8:14607b32e7a5a2ea'), 'lp_enc', 20217, "début du gestionnaire des encodeurs de l'écran principal (MainScreenView, vtable 0x400ffe20 [17]) : lea -32(sp),sp ; movem.l d2-d7/a2-a3,(sp) -> jmp lp_enc ; nop"), (1073852970, OS('679a:8:be792a6e18460b96'), 'lp_draw', 20217, 'début de MainScreenView::draw (vtable [4]) : link a6,#-64 ; movem.l d2-d7/a2-a5,(sp) -> jmp lp_draw ; nop'))
@@ -85,6 +83,6 @@ def main():
         print(f"  {OUT.name} {('est à jour' if ok else 'NE CORRESPOND PAS (autre binutils ?)')}")
         raise SystemExit(0 if ok else 1)
     OUT.write_text(text, encoding='utf-8')
-    print(f"  écrit : {OUT.relative_to(HERE.parents[2])} ({len(tweak['writes'])} écritures)")
+    print(f"  écrit : {OUT.relative_to(HERE.parent)} ({len(tweak['writes'])} écritures)")
 if __name__ == '__main__':
     main()

@@ -8,9 +8,7 @@ import gen_macro as gm
 import toolchain as gx
 import payload as gs
 import machine_list
-from paths import TWEAK_DIR
-
-DEV = TWEAK_DIR
+DEV = HERE.parent / 'tweaks' / 'model-cycles_OS1.13'
 OUT = DEV / '26-acid.json'
 SRC = HERE / 'machines' / 'acid'
 CFLAGS = ['-mcpu=54418', '-O2', '-malign-int', '-U_FORTIFY_SOURCE', '-ffreestanding', '-fno-builtin', '-fno-tree-loop-distribute-patterns', '-nostdlib', '-fno-pic', '-fno-common', '-ffunction-sections', '-fdata-sections', '-fomit-frame-pointer', '-Wall', '-Wextra', '-Werror']

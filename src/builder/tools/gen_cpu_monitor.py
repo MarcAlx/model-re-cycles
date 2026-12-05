@@ -13,9 +13,7 @@ import toolchain as gx
 import sprites
 import os_file as T
 SRC = HERE / 'machines' / 'cpu_monitor'
-from paths import TWEAK_DIR
-
-OUT = TWEAK_DIR / '61-cpu-monitor.json'
+OUT = HERE.parent / 'tweaks' / 'model-cycles_OS1.13' / '61-cpu-monitor.json'
 BASE = gx.BASE
 CAVES = {'.cm_isr': 1075129656, '.cm_cfg': 1075155644, '.cm_row': 1075156028, '.cm_open': 1075180428, '.cm_open2': 1075208172, '.cm_key': 1075219076, '.cm_render': 1075219876, '.cm_bar': 1075231960, '.cm_data': 1075239608, '.cm_vt': 1075247848, '.cm_vl': 1075194332, '.cm_turn': 1075189888, '.cm_r2l': 1075189672, '.cm_r2t': 1075186324, '.cm_r2h': 1075182444}
 HOOKS = ((1074108530, OS('59472:6:4ad90bd423a975c4'), 20153, 'cm_out', "fonction audio 0x4005979e : jsr 0x400567ba (étage de sortie) -> jsr cm_out (l'étage, puis la durée du bloc)"), (1073949422, OS('26aa0:6:10552f30e94896a1'), 20217, 'cm_cfg', 'fin du constructeur de Device Config (0x40032726) : moveml 24(sp),d2-d6/a2-fp -> jmp cm_cfg (une ligne de plus)'), (1074429334, OS('a7996:6:7b63b92cb3105816'), 20217, 'cm_vs', "boucle des voix 0x400a7d4a, début d'un tour : move.l d5,d0 ; asr.l d2,d0 ; moveq #1,d1 -> jmp cm_vs"), (1074429496, OS('a7a38:8:a380965b4fa89c28'), 20217, 'cm_ve', "boucle des voix, fin d'un tour : addq.l #1,d2 ; addi.l #128,d3 -> jmp cm_ve ; nop (la durée de la piste)"))
@@ -95,6 +93,6 @@ def main():
         print(f"  {OUT.name} {('est à jour' if ok else 'NE CORRESPOND PAS (autre binutils ?)')}")
         raise SystemExit(0 if ok else 1)
     OUT.write_text(text, encoding='utf-8')
-    print(f"  écrit : {OUT.relative_to(HERE.parents[2])} ({len(tweak['writes'])} écritures)")
+    print(f"  écrit : {OUT.relative_to(HERE.parent)} ({len(tweak['writes'])} écritures)")
 if __name__ == '__main__':
     main()

@@ -14,9 +14,7 @@ import toolchain as gx
 import sprites
 import os_file as T
 SRC = HERE / 'machines' / 'lfo2' / 'lfo2.S'
-from paths import TWEAK_DIR
-
-OUT = TWEAK_DIR / '69-lfo2.json'
+OUT = HERE.parent / 'tweaks' / 'model-cycles_OS1.13' / '69-lfo2.json'
 BASE = gx.BASE
 MASKS = (1075247304, 1075263560, 1075282088, 1075283176, 1075328440, 1075334648, 1075335944, 1075339080, 1075339832, 1075353112)
 ROOM = 272
@@ -147,6 +145,6 @@ def main():
         print(f"  {OUT.name} {('est à jour' if ok else 'NE CORRESPOND PAS (autre binutils ?)')}")
         raise SystemExit(0 if ok else 1)
     OUT.write_text(text, encoding='utf-8')
-    print(f"  écrit : {OUT.relative_to(HERE.parents[2])} ({len(tweak['writes'])} écritures)")
+    print(f"  écrit : {OUT.relative_to(HERE.parent)} ({len(tweak['writes'])} écritures)")
 if __name__ == '__main__':
     main()

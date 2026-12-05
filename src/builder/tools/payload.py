@@ -16,9 +16,7 @@ import gov_asm
 import os_dsp
 import machine_list
 import desc_bounds
-from paths import TWEAK_DIR
-
-DEV = TWEAK_DIR
+DEV = HERE.parent / 'tweaks' / 'model-cycles_OS1.13'
 BASE = gx.BASE
 LEGACY = {}
 MOVEQ_EXTRA = 10

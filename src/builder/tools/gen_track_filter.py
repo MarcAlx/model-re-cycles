@@ -15,9 +15,7 @@ import toolchain as gx
 import sprites
 import os_file as T
 SRC = HERE / 'machines' / 'track_filter'
-from paths import TWEAK_DIR
-
-OUT = TWEAK_DIR / '48-track-filter.json'
+OUT = HERE.parent / 'tweaks' / 'model-cycles_OS1.13' / '48-track-filter.json'
 OUT_TE = OUT.with_name('48-track-filter-te.json')
 REL = False
 BASE = gx.BASE
@@ -205,6 +203,6 @@ def main():
         print(f"  {out.name} {('est à jour' if ok else 'NE CORRESPOND PAS (autre binutils ?)')}")
         raise SystemExit(0 if ok else 1)
     out.write_text(text, encoding='utf-8')
-    print(f"  écrit : {out.relative_to(HERE.parents[2])} ({len(tweak['writes'])} écritures)")
+    print(f"  écrit : {out.relative_to(HERE.parent)} ({len(tweak['writes'])} écritures)")
 if __name__ == '__main__':
     main()

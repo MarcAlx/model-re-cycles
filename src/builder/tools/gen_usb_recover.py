@@ -6,9 +6,7 @@ HERE = pathlib.Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
 import sprites
 import usb_steady
-from paths import TWEAK_DIR
-
-DEV = TWEAK_DIR
+DEV = HERE.parent / 'tweaks' / 'model-cycles_OS1.13'
 OUT = DEV / '96-usb-recover.json'
 AT = 1075380068
 MARGIN = 9
@@ -41,6 +39,6 @@ def main():
         print(f"  {OUT.name} {('est à jour' if ok else 'NE CORRESPOND PAS')}")
         raise SystemExit(0 if ok else 1)
     OUT.write_text(text, encoding='utf-8')
-    print(f'  écrit : {OUT.relative_to(HERE.parents[2])} ({size} o de code)')
+    print(f'  écrit : {OUT.relative_to(HERE.parent)} ({size} o de code)')
 if __name__ == '__main__':
     main()

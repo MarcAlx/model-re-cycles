@@ -12,7 +12,7 @@ in `references/MCTE`.
 
 1. Clone this repository with its submodules.
 
-2. Download the official `model-cycles_OS1.13.syx` and `Syntakt_OS1.42.syx` from Elektron and place your
+2. Download the official `model-cycles_OS1.13.syx` from Elektron and place your
 own copy in `official-firmwares/`. Firmware images are not distributed here.
 
 3. Build the Linux toolchain image with Docker:
@@ -22,13 +22,14 @@ own copy in `official-firmwares/`. Firmware images are not distributed here.
 ```
 
 Docker Desktop (macOS) or Docker Engine (Linux) must be installed and running.
-The image uses Debian's `amd64` packages, which provide the m68k cross compiler;
-Docker Desktop runs that image through its compatibility layer on Apple Silicon.
-It includes binutils, Python 3 and the builder's Python dependencies.
-`scripts/build.sh` builds the image automatically if it is missing or has the
-wrong architecture. It uses only the local image and does not try to pull this
-project-specific image from Docker Hub. Generated JSON patches are written to
-`output/patches/` on the host.
+The `amd64` image uses GCC 13 `m68k-linux-gnu` for the MCTE generators and GCC
+16.2 `m68k-elf` for Mod Settings and Sidechain, matching the MCTE build setup.
+It also includes binutils, Python 3, Newlib headers, and the builder's Python
+dependencies. Docker Desktop runs the image through its compatibility layer on
+Apple Silicon. `scripts/build.sh` rebuilds the image if its architecture or
+toolchain versions do not match. It uses only the local image and does not try
+to pull this project-specific image from Docker Hub. Generated JSON patches are
+written to `output/patches/` on the host.
 
 ## Usage
 
@@ -43,13 +44,9 @@ under `output/syx/`.
 ./scripts/build.sh
 ```
 
-The JSON files are written to `output/patches/`. With a Syntakt OS present,
-the builder combines its five engines (OS 1.41 or 1.42) with MCTE's MACRO and
-ACID machines. MACRO is compiled from `deps/eurorack`; `EURORACK_DIR` can
-override that path. Without a Syntakt OS, the builder generates the full MCTE
-machine set. The full MCTE aggregate and Syntakt engines cannot be combined:
-they both replace the same machine table, and the Syntakt layout supports
-seven added machines (five Syntakt engines, MACRO and ACID). The generated JSON
+The JSON files are written to `output/patches/`. The builder generates the MCTE
+patch set, including its aggregate machine patch. MACRO is compiled from
+`deps/eurorack`; `EURORACK_DIR` can override that path. The generated JSON
 contains data derived from your firmware, so keep it local. Add `--check` to
 compare generated patches with the MCTE references.
 
@@ -61,16 +58,9 @@ compare generated patches with the MCTE references.
 
 This applies the compatible default patch set to
 `official-firmwares/model-cycles_OS1.13.syx` and writes
-`output/syx/model-re-cycles.syx`. When building with Syntakt machines,
-the same Syntakt OS file must remain in `official-firmwares/` so the patcher
-can copy the selected engine code into the Cycles firmware. The patcher checks
-the input OS, expected original bytes, patch conflicts, and rebuilt container
-integrity. The output firmware is local and should not be committed or
-redistributed.
-
-With the Syntakt machine set, `machine-click` and `midi-dump` are omitted from
-the default patches: `midi-dump` requires `machine-click`, which conflicts with
-the Syntakt machine-table replacement.
+`output/syx/model-re-cycles.syx`. The patcher checks the input OS, expected
+original bytes, patch conflicts, and rebuilt container integrity. The output
+firmware is local and should not be committed or redistributed.
 
 To list patches, run `python3 src/patcher/patch.py --list`. To choose particular
 patches, pass `--tweaks id1,id2` to `scripts/patch.sh`; `--all` includes

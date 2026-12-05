@@ -302,7 +302,7 @@ def _build_own(img, repo, md_syx, md_data, new, elfs, hot):
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument('--cycles', required=True, help='model-cycles_OS1.13.syx officiel')
-    ap.add_argument('--eurorack', required=True, help=f'checkout de {gm.EURORACK_REPO} avec son sous-module stmlib')
+    ap.add_argument('--eurorack', required=True, help=f'clone de {gm.EURORACK_REPO} au commit {gm.EURORACK_COMMIT[:7]}')
     ap.add_argument('--syntakt', help='Syntakt_OS1.42.syx (ou 1.41) officiel : aussi les versions avec ses moteurs')
     ap.add_argument('--only', help='un seul tweak (son id)')
     ap.add_argument('--t9', action='store_true', help='seulement les combinaisons avec les voix de model909 (T9_COMBOS, avec ou sans les 808)')

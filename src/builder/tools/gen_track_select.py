@@ -16,9 +16,7 @@ import toolchain as gx
 import sprites
 import os_file as T
 SRC = HERE / 'machines' / 'track_select'
-from paths import TWEAK_DIR
-
-DEV = TWEAK_DIR
+DEV = HERE.parent / 'tweaks' / 'model-cycles_OS1.13'
 OUT = DEV / '64-track-select.json'
 MS = DEV / '12-mod-settings.json'
 SC = DEV / '63-sidechain.json'
@@ -143,6 +141,6 @@ def main():
         print(f"  {OUT.name} {('est à jour' if ok else 'NE CORRESPOND PAS (autre compilateur ?)')}")
         raise SystemExit(0 if ok else 1)
     OUT.write_text(text, encoding='utf-8')
-    print(f"  écrit : {OUT.relative_to(HERE.parents[2])} ({len(tweak['writes'])} écritures)")
+    print(f"  écrit : {OUT.relative_to(HERE.parent)} ({len(tweak['writes'])} écritures)")
 if __name__ == '__main__':
     main()

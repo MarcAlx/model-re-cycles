@@ -30,30 +30,22 @@ if [ ! -f "$cycles" ]; then
     exit 1
 fi
 
-syntakt=
-for candidate in "$FIRMWARES"/Syntakt_OS*.syx; do
-    if [ -f "$candidate" ]; then
-        if [ -n "$syntakt" ]; then
-            printf 'More than one Syntakt OS found in %s; keep only the version to use.\n' "$FIRMWARES" >&2
-            exit 1
-        fi
-        syntakt=$candidate
-    fi
-done
-
-eurorack=${EURORACK_DIR:-$ROOT/deps/eurorack}
+default_eurorack=$(CDPATH= cd -- "$ROOT/deps/eurorack" && pwd)
+eurorack=${EURORACK_DIR:-$default_eurorack}
 if [ ! -d "$eurorack" ]; then
     printf 'Eurorack source directory not found: %s\n' "$eurorack" >&2
     exit 1
 fi
 eurorack=$(CDPATH= cd -- "$eurorack" && pwd)
-if [ -n "$syntakt" ]; then
-    set -- --syntakt /workspace/official-firmwares/"$(basename -- "$syntakt")" "$@"
-fi
 
 platform=$("$DOCKER" image inspect --format '{{.Os}}/{{.Architecture}}' "$IMAGE" 2>/dev/null || true)
-if [ "$platform" != linux/amd64 ]; then
-    printf 'Toolchain image %s is missing or is not linux/amd64; building it now.\n' "$IMAGE"
+has_toolchains=false
+if [ "$platform" = linux/amd64 ] && "$DOCKER" run --rm --pull=never --platform linux/amd64 "$IMAGE" \
+    sh -c 'command -v m68k-elf-gcc >/dev/null 2>&1 && m68k-linux-gnu-gcc -dumpversion 2>/dev/null | grep -q "^13"' >/dev/null 2>&1; then
+    has_toolchains=true
+fi
+if [ "$has_toolchains" != true ]; then
+    printf 'Toolchain image %s is missing or outdated; building it now.\n' "$IMAGE"
     if ! "$SCRIPT_DIR/init.sh"; then
         printf '%s\n' 'Could not build the Docker toolchain image; stopping before docker run.' >&2
         exit 1
@@ -65,15 +57,29 @@ if [ "$platform" != linux/amd64 ]; then
     exit 1
 fi
 
-exec "$DOCKER" run --rm \
-    --pull=never \
-    --platform linux/amd64 \
-    --user "$(id -u):$(id -g)" \
-    --volume "$ROOT:/workspace" \
-    --volume "$eurorack:/eurorack:ro" \
-    --workdir /workspace \
-    "$IMAGE" \
-    python3 /workspace/src/builder/build.py \
-    --cycles /workspace/official-firmwares/model-cycles_OS1.13.syx \
-    --eurorack /eurorack \
-    "$@"
+if [ "$eurorack" = "$default_eurorack" ]; then
+    exec "$DOCKER" run --rm \
+        --pull=never \
+        --platform linux/amd64 \
+        --user "$(id -u):$(id -g)" \
+        --volume "$ROOT:/workspace" \
+        --workdir /workspace \
+        "$IMAGE" \
+        python3 /workspace/src/builder/build.py \
+        --cycles /workspace/official-firmwares/model-cycles_OS1.13.syx \
+        --eurorack /workspace/deps/eurorack \
+        "$@"
+else
+    exec "$DOCKER" run --rm \
+        --pull=never \
+        --platform linux/amd64 \
+        --user "$(id -u):$(id -g)" \
+        --volume "$ROOT:/workspace" \
+        --volume "$eurorack:/eurorack:ro" \
+        --workdir /workspace \
+        "$IMAGE" \
+        python3 /workspace/src/builder/build.py \
+        --cycles /workspace/official-firmwares/model-cycles_OS1.13.syx \
+        --eurorack /eurorack \
+        "$@"
+fi

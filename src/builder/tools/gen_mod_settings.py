@@ -13,9 +13,7 @@ import toolchain as gx
 import sprites
 import os_file as T
 SRC = HERE / 'machines' / 'mod_settings'
-from paths import TWEAK_DIR
-
-DEV = TWEAK_DIR
+DEV = HERE.parent / 'tweaks' / 'model-cycles_OS1.13'
 OUT = DEV / '12-mod-settings.json'
 SIX = DEV / '11-6ch-usbup.json'
 BASE = gx.BASE
@@ -136,6 +134,6 @@ def main():
         print(f"  {OUT.name} {('is up to date' if ok else 'DOES NOT MATCH (another GCC?)')}")
         raise SystemExit(0 if ok else 1)
     OUT.write_text(text, encoding='utf-8')
-    print(f"  written: {OUT.relative_to(HERE.parents[2])} ({len(tweak['writes'])} writes)")
+    print(f"  written: {OUT.relative_to(HERE.parent)} ({len(tweak['writes'])} writes)")
 if __name__ == '__main__':
     main()
