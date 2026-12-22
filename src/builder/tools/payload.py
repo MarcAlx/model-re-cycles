@@ -16,6 +16,7 @@ import gov_asm
 import os_dsp
 import machine_list
 import desc_bounds
+import syntakt_engines as se
 DEV = HERE.parent / 'tweaks' / 'model-cycles_OS1.13'
 BASE = gx.BASE
 LEGACY = {}
@@ -32,6 +33,7 @@ HUGE_DATA = 212992
 XDESC = 0
 XD = None
 OWN_STUBS = 32768
+COMBINED_STUBS = 0x64000
 XKNOBS = (2, 3, 4, 5)
 XK0 = 24
 PARAM_ID = 1074112146
@@ -48,7 +50,7 @@ def set_base(pay):
     DATA_END = pay + LAYOUT['DESCN']
     gx.DST_CODE, gx.DST_SRAM, gx.DST_BRIDGE, gx.DST_END = (pay, DST_SRAM, DST_BRIDGE, DST_END)
 
-def set_rows(n):
+def set_rows(n, first=6):
     global DESCN, BIG_END, DATA, DATA_END
     DESCN, BIG_END = (PAY + LAYOUT['DESCN'], None)
     DATA, DATA_END = (PAY + LAYOUT['DATA'], PAY + LAYOUT['DESCN'])
@@ -58,7 +60,7 @@ def set_rows(n):
         globals()[k] = PAY + (ROWS8[k] if n > 7 else ROWS7.get(k, LAYOUT[k]) if n > 6 else LAYOUT[k])
     if n > 8 or (n > 7 and PAY == PAY_TG):
         global ROWSN, CCROWSN, RECS
-        nm = TG_FIRST + n
+        nm = first + n
         DESCN = PAY + BIG_AT
         ROWSN = DESCN + (g7.NDESC + 5 * n + XDESC) * g7.DSTRIDE + 31 & ~31
         CCROWSN = ROWSN + 32 * nm
@@ -613,6 +615,17 @@ def dispatch_asm(syms, rnd_at, drone=()):
 def own_code(tmp, machines, rnd_at, lay, tg, own):
     lo, hi = own['boot2']
     sram = []
+    if lay:
+        (s0, r0, n0), (s1, r1, n1) = lay['banks']
+        if s0 != gx.DST_CODE or s1 != s0 + n0 or n0 % 4 or n1 % 4:
+            raise SystemExit('!! SRAM staging layout mismatch')
+        sram = [
+            f"-DCHORD_AT={lay['chord_at']:#x}",
+            f'-DSRAM_RUN_AT={r0:#x}',
+            f'-DSRAM_LONGS={n0 // 4}',
+            f'-DSRAM2_RUN_AT={r1:#x}',
+            f'-DSRAM2_LONGS={n1 // 4}',
+        ]
     blobs = {}
     for name, at, defs in (('.stub', gx.CAVE, ['-DAPLIB', f'-DAFTER={lo:#x}', f"-DPAYLOAD_SRC={(tg['at'] if tg else BASE + gx.IMAGE_LEN):#x}", *([f"-DCHAIN_TO={tg['boot_extra_hook']:#x}"] if tg else [])]), ('.boot2', lo, ['-DBOOT2', *sram, *own.get('boot2_defs', ())])):
         o, elf, b = (tmp / f'{name[1:]}.o', tmp / f'{name[1:]}.elf', tmp / f'{name[1:]}.bin')
@@ -651,7 +664,8 @@ def assemble_detours(tmp, machines, syms, rnd_at, tg, text=None):
     gx.run([gx.CROSS + 'objcopy', '-O', 'binary', '-j', '.text', str(e), str(b)])
     ssyms = {p[-1]: int(p[0], 16) for p in (l.split() for l in gx.run([gx.CROSS + 'nm', str(e)]).splitlines()) if len(p) == 3}
     stubs = b.read_bytes()
-    if STUBS + len(stubs) > DATA:
+    stubs_limit = (PAY + 0x7a000) if STUBS == PAY + COMBINED_STUBS else (PAY + 0x20000) if STUBS == PAY + OWN_STUBS else DATA
+    if STUBS + len(stubs) > stubs_limit:
         raise SystemExit('!! détours trop grands')
     return (stubs, ssyms)
 END_LIMIT = 1075838976
@@ -663,7 +677,7 @@ def tweak_id(codes, generic=False, meter=False, tg=False):
 
 def build_tweak(img, st_img, codes, generic=False, meter=False, tg=None, own=None):
     first = TG_FIRST if tg else 6
-    machines = [dict({}[c], code=c, index=first + i) for i, c in enumerate(codes)]
+    machines = [dict(se.CATALOG[c], code=c, index=first + i) for i, c in enumerate(codes)]
     if own:
         machines += [dict(m, index=first + len(machines) + i) for i, m in enumerate(own['machines'])]
         for m in machines:
@@ -687,12 +701,17 @@ def build_tweak(img, st_img, codes, generic=False, meter=False, tg=None, own=Non
             XD['rows'][rank] = row
             XD['ranges'].append((rank, start, x0 + len(XD['descs']) - start))
         XD['total'] = XDESC = len(XD['descs'])
-    set_rows(n)
+    set_rows(n, first)
     global STUBS
-    STUBS = PAY + (OWN_STUBS if not codes else LAYOUT['STUBS'])
+    STUBS = PAY + (COMBINED_STUBS if (own and codes) else OWN_STUBS if not codes else LAYOUT['STUBS'])
     cur = tg['img'] if tg else img
     u32 = lambda va: struct.unpack_from('>I', cur, va - BASE)[0]
-    an, lay = ({'patches': []}, None)
+    if codes:
+        se.check_sram_map(img, st_img)
+        an = se.analyse(st_img, se.generation(codes), PAY, TABLES_AT)
+        lay = an['lay']
+    else:
+        an, lay = ({'patches': []}, None)
     size = (own['end'] if own else lay['end']) - gx.DST_CODE
     if BIG_END:
         size = max(BIG_END, own.get('high_end', 0)) - gx.DST_CODE
@@ -810,7 +829,7 @@ def build_tweak(img, st_img, codes, generic=False, meter=False, tg=None, own=Non
         w(CHORD_PTRS, b''.join((g7.be32(x) for x in ptrs)), b''.join((g7.be32(chord_moved(x, dict(chord_at=own['chord_at']))) for x in ptrs)))
     parts = [{'dest': f'{dst:#x}', 'syntakt': [f'{lo:#x}', f'{hi:#x}']} for lo, hi, dst in (lay['copies'] if codes else ())]
     for lo, hi, dst in gx.ST_SRAM_INIT if codes else ():
-        parts.append({'dest': f'{gx.move(dst):#x}', 'syntakt': [f'{lo:#x}', f'{hi:#x}']})
+        parts.append({'dest': f'{dst - 0x80000000 + DST_SRAM:#x}', 'syntakt': [f'{lo:#x}', f'{hi:#x}']})
     parts += [{'dest': f'{a:#x}', 'hex': '4e71'} for a in (lay['pads'] if codes else ())]
     for lo, hi in CHORD_BANKS if not own else ():
         src = next((s_ + lo - d_ for s_, e_, d_ in CY_SRAM_INIT if d_ <= lo and hi <= d_ + e_ - s_))

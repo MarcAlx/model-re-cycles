@@ -100,6 +100,40 @@ boot_stub:
 	subq.l	#1, %d0
 	bne.s	1b
 #endif
+#ifdef CHORD_AT
+	/* 2e etage avec les moteurs du Syntakt (notes/50) : les tables d'ondes de CHORD ne sont pas dans la
+	 * charge utile ; l'OS vient de les mettre en SRAM (0x4000045c), on les recopie a leur place dans la charge utile
+	 * avant que les deux zones recoivent le code du Syntakt */
+	lea	SRAM_RUN_AT, %a0
+	lea	CHORD_AT, %a1
+	move.l	#SRAM_LONGS, %d0
+7:	move.l	(%a0)+, (%a1)+
+	subq.l	#1, %d0
+	bne.s	7b
+	lea	SRAM2_RUN_AT, %a0
+	move.l	#SRAM2_LONGS, %d0
+8:	move.l	(%a0)+, (%a1)+
+	subq.l	#1, %d0
+	bne.s	8b
+#endif
+#ifdef SRAM_RUN_AT
+	/* gen_syntakt_engines.py (notes/28) : le debut de la charge utile (code et tables du Syntakt) passe en SRAM
+	 * interne, a la place des tables d'ondes de CHORD, apres l'initialisation de la SRAM par l'OS (0x4000045c) */
+	lea	PAYLOAD_DST, %a0
+	lea	SRAM_RUN_AT, %a1
+	move.l	#SRAM_LONGS, %d0
+2:	move.l	(%a0)+, (%a1)+
+	subq.l	#1, %d0
+	bne.s	2b
+#endif
+#ifdef SRAM2_RUN_AT
+	/* puis, a la suite dans la charge utile, la 2e zone (etats des voix du Syntakt, notes/29) */
+	lea	SRAM2_RUN_AT, %a1
+	move.l	#SRAM2_LONGS, %d0
+3:	move.l	(%a0)+, (%a1)+
+	subq.l	#1, %d0
+	bne.s	3b
+#endif
 #ifdef CHORD_KEEP_AT
 	/* cache de code en SRAM (notes/107), firmware sans le Syntakt : les tables d'ondes de CHORD que l'OS vient de
 	 * mettre en SRAM (0x4000045c) sont recopiees en SDRAM (CHORD_KEEP_AT), ou CHORD les lit desormais ; leurs deux

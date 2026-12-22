@@ -4,8 +4,11 @@ SysEx file and writes the rebuilt firmware image (default: output/syx/model-re-c
 
 Inspired by references/MCTE/firmware/patch.py and references/MCTE/firmware/tools/build.py.
 """
+from __future__ import annotations
+
 import argparse
 import array
+import collections
 import hashlib
 import json
 import pathlib
@@ -17,12 +20,20 @@ ROOT = HERE.parent.parent
 sys.path.insert(0, str(HERE))
 
 import aplib_grow  # noqa: E402
-from mtlib import aplib, container  # noqa: E402
+from mtlib import aplib, container, syx  # noqa: E402
 from mtlib.syx import BYTES_PER_MSG, unwrap, wrap  # noqa: E402
 
 DEFAULT_INPUT = ROOT / "official-firmwares" / "model-cycles_OS1.13.syx"
+DEFAULT_SYNTAKT = ROOT / "official-firmwares" / "Syntakt_OS1.42.syx"
 DEFAULT_OUTPUT = ROOT / "output" / "syx" / "model-re-cycles.syx"
-DEFAULT_TWEAKS_DIR = ROOT / "references" / "MCTE" / "firmware" / "tweaks" / "model-cycles_OS1.13"
+DEFAULT_TWEAKS_DIR = ROOT / "output" / "patches"
+
+SYNTAKT_OFFICIAL = {
+    "1.42": "ded3c59fdb909eb9e2c3307b30a486452c8fa6947b12c14e0ce35a187b7f37c1",
+    "1.41": "8e2488f462c4a5656396a895f113bcd415e9900fa8709340dccf45d4cb9ed19e",
+}
+SYNTAKT_DSP_SHA256 = "daf6451cf9587c0b628e901b7bb6b25f4e2633d448c534c0c181dd35ec783bc2"
+SYNTAKT_PRODUCT, SYNTAKT_V, SYNTAKT_C0 = (0x16, 0x35, 0x2C)
 
 MODS = [
     "rel-macro-acid-t9-t8-ubsaw-606-909-smp-gran-wave-rumbl-vacf-metl2-xmod-dx-growl-atmos-empty-bias-707-midi",
@@ -221,15 +232,53 @@ def apply_writes(main_os: bytes, chosen: list):
     return bytes(data), dirty
 
 
-def payload_runtime(t: dict, main_os: bytes) -> bytes:
+def load_syntakt_dsp(path: pathlib.Path, expect_info: dict | None = None) -> bytes:
+    if not path.is_file():
+        raise SystemExit(f"!! Syntakt OS firmware not found: {path}")
+    raw = path.read_bytes()
+    allowed = expect_info.get("os", SYNTAKT_OFFICIAL) if expect_info else SYNTAKT_OFFICIAL
+    if sha(raw) not in allowed.values():
+        raise SystemExit(f"!! {path} is not an official Syntakt OS ({' or '.join(allowed)})")
+    msgs = syx._split(raw)
+    if len(msgs) < 3:
+        raise SystemExit("!! not a valid Syntakt SysEx file")
+    head, data = msgs[0], msgs[1:-1]
+    if head[1:4] != syx.ELEKTRON or head[4] != SYNTAKT_PRODUCT:
+        raise SystemExit("!! not a Syntakt SysEx file")
+    streams = collections.defaultdict(list)
+    for n, m in enumerate(data):
+        if len(m) != syx.MSG_LEN or m[syx.CS_OFF] != syx.checksum(m, SYNTAKT_V, SYNTAKT_C0 - m[7]):
+            raise SystemExit(f"!! Syntakt packet {n}: invalid checksum")
+        streams[m[7]].append(m)
+    body = b"".join(syx.unpack7(m[syx.PAYLOAD_OFF:syx.PAYLOAD_END]) for k in sorted(streams) for m in streams[k])
+    c = container.parse(body)
+    sec_id = expect_info.get("section", 7) if expect_info else 7
+    s = next((sec for sec in c["sections"] if sec["id"] == sec_id), None)
+    if s is None:
+        raise SystemExit(f"!! Syntakt section {sec_id} not found")
+    chunk = c["blob"][s["off"]:s["off"] + s["size"]]
+    try:
+        img = aplib.depack(chunk)[0]
+    except Exception:
+        img = chunk
+    expect_sha = expect_info.get("section_sha256", SYNTAKT_DSP_SHA256) if expect_info else SYNTAKT_DSP_SHA256
+    if sha(img) != expect_sha:
+        raise SystemExit(f"!! unexpected Syntakt section {sec_id} SHA-256")
+    return img
+
+
+def payload_runtime(t: dict, main_os: bytes, st_img: bytes | None = None) -> bytes:
     ap_ = t["append"]
     dest, size = int(ap_["dest"], 16), ap_["size"]
     out = bytearray(size)
     for part in ap_["parts"]:
         at = int(part["dest"], 16) - dest
         if "syntakt" in part:
-            raise SystemExit(f"!! {t['id']}: syntakt payloads are not supported by this patcher")
-        if "cycles" in part:
+            if st_img is None:
+                raise SystemExit(f"!! {t['id']}: requires --syntakt Syntakt_OS1.42.syx")
+            lo, hi = (int(x, 16) for x in part["syntakt"])
+            chunk = st_img[lo - BASE:hi - BASE]
+        elif "cycles" in part:
             lo, hi = (int(x, 16) for x in part["cycles"])
             chunk = main_os[lo - BASE:hi - BASE]
         else:
@@ -251,7 +300,14 @@ def payload_image(t: dict, runtime: bytes) -> bytes:
     if "compress" in ap_:
         if ap_["compress"] != "aplib":
             raise SystemExit(f"!! {t['id']}: unsupported compression {ap_['compress']!r}")
-        return aplib_grow.pack(runtime)
+        if "syntakt" in ap_:
+            return aplib_grow.pack_dense(runtime)
+        chunk = aplib_grow.pack(runtime)
+        if ap_.get("stored") and len(chunk) != ap_["stored"]:
+            dense = aplib_grow.pack_dense(runtime)
+            if len(dense) <= len(chunk):
+                chunk = dense
+        return chunk
     if "pack" not in ap_:
         return runtime
     dest, out, kept = int(ap_["dest"], 16), bytearray(), bytearray(runtime)
@@ -264,7 +320,7 @@ def payload_image(t: dict, runtime: bytes) -> bytes:
     return bytes(out)
 
 
-def build_payload(chosen: list, main_os: bytes) -> bytes:
+def build_payload(chosen: list, main_os: bytes, st_img: bytes | None = None) -> bytes:
     apps = sorted((t for t in chosen if t.get("append")), key=lambda t: t["order"])
     if not apps:
         return b""
@@ -273,7 +329,7 @@ def build_payload(chosen: list, main_os: bytes) -> bytes:
         ap_ = t["append"]
         if BASE + len(main_os) + len(out) != int(ap_["at"], 16):
             raise SystemExit(f"!! {t['id']}: image does not end at {ap_['at']}")
-        rt = payload_runtime(t, main_os)
+        rt = payload_runtime(t, main_os, st_img)
         chunk = payload_image(t, rt)
         out += chunk
         print(f"  payload {t['id']}: {ap_['size']} B -> {len(chunk)} B ({len(ap_['reloc'])} relocs)")
@@ -282,9 +338,19 @@ def build_payload(chosen: list, main_os: bytes) -> bytes:
     return bytes(out)
 
 
+def default_tweak_ids(tweaks: dict) -> list[str]:
+    if MODS[0] in tweaks:
+        return list(MODS)
+    rel = [tid for tid in tweaks if tid.startswith("rel-syntakt-")] or [tid for tid in tweaks if tid.startswith("rel-")]
+    if len(rel) != 1:
+        raise SystemExit(f"!! expected one release machine tweak in tweaks-dir, found: {rel}")
+    return [rel[0], *MODS[1:]]
+
+
 def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("-i", "--input", default=str(DEFAULT_INPUT), help=f"official OS .syx (default: {DEFAULT_INPUT})")
+    ap.add_argument("--syntakt", default=str(DEFAULT_SYNTAKT), help=f"official Syntakt OS .syx (default: {DEFAULT_SYNTAKT})")
     ap.add_argument("-o", "--output", default=str(DEFAULT_OUTPUT), help=f"output .syx (default: {DEFAULT_OUTPUT})")
     ap.add_argument(
         "--tweaks-dir",
@@ -325,7 +391,7 @@ def main() -> int:
     if args.all:
         chosen = list(tweaks.values())
     else:
-        wanted = MODS if using_default_set else [x.strip() for x in args.tweaks.split(",") if x.strip()]
+        wanted = default_tweak_ids(tweaks) if using_default_set else [x.strip() for x in args.tweaks.split(",") if x.strip()]
         chosen = []
         for tid in wanted:
             if tid not in tweaks:
@@ -337,9 +403,12 @@ def main() -> int:
     for t in chosen:
         print(f"  + {t['id']}: {t['name']}")
 
+    st_needs = [t["append"].get("syntakt") for t in chosen if t.get("append") and ("syntakt" in t["append"] or any("syntakt" in p for p in t["append"]["parts"]))]
+    st_img = load_syntakt_dsp(pathlib.Path(args.syntakt).expanduser(), st_needs[0]) if st_needs else None
+
     patched, dirty = apply_writes(main_os, chosen)
     check_caves(main_os, chosen, args.force_cave, dirty, patched, dev.get("cave_refs_ok"))
-    payload = build_payload(chosen, main_os)
+    payload = build_payload(chosen, main_os, st_img)
     orig_len = len(patched)
     if payload:
         patched = patched + payload

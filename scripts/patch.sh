@@ -14,6 +14,11 @@ if [ ! -f "$cycles" ]; then
     exit 1
 fi
 
-set -- --input "$cycles" "$@"
+syntakt="$FIRMWARES/Syntakt_OS1.42.syx"
+if [ -f "$syntakt" ]; then
+    set -- --input "$cycles" --syntakt "$syntakt" "$@"
+else
+    set -- --input "$cycles" "$@"
+fi
 
 exec "$PYTHON" "$ROOT/src/patcher/patch.py" "$@"

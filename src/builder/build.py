@@ -18,6 +18,7 @@ TOOLS = HERE / "tools"
 WORK_ROOT = HERE / "tweaks"
 WORK = WORK_ROOT / "model-cycles_OS1.13"
 DEFAULT_OUT = ROOT / "output" / "patches"
+DEFAULT_SYNTAKT = ROOT / "official-firmwares" / "Syntakt_OS1.42.syx"
 REF = ROOT / "references" / "MCTE" / "firmware" / "tweaks" / "model-cycles_OS1.13"
 RUNS = [
     ('gen_mod_settings', (), '12-mod-settings.json'),
@@ -72,6 +73,7 @@ def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--cycles", required=True, help="the official model-cycles_OS1.13.syx from elektron.se")
     ap.add_argument("--eurorack", required=True, help="clone of pichenettes/eurorack (MACRO)")
+    ap.add_argument("--syntakt", default=str(DEFAULT_SYNTAKT), help="official Syntakt OS 1.42 .syx from elektron.se")
     ap.add_argument("--out", default=str(DEFAULT_OUT), help=f"output directory (default: {DEFAULT_OUT})")
     ap.add_argument("--check", action="store_true", help="compare with the MCTE reference tweaks")
     ap.add_argument("--ref", default=str(REF), help=argparse.SUPPRESS)
@@ -103,7 +105,7 @@ def main():
         for gen, extra, name in RUNS:
             cmd = [sys.executable, str(TOOLS / f"{gen}.py"), "--cycles", str(args.cycles), *extra]
             if gen == "gen_machines":
-                cmd += ["--eurorack", args.eurorack]
+                cmd += ["--eurorack", args.eurorack, "--syntakt", args.syntakt]
             run_env = dict(env)
             if gen == "gen_mod_settings" and has_m68k_elf:
                 run_env["M68K_CROSS"] = "m68k-elf-"
@@ -112,6 +114,8 @@ def main():
             made_names += [p.name for p in sorted(WORK.glob(name))]
 
         out_dir.mkdir(parents=True, exist_ok=True)
+        for old_p in out_dir.glob("24-*.json"):
+            old_p.unlink()
         shutil.copy2(WORK / "device.json", out_dir / "device.json")
         for fn in DATA_FILES:
             src = ref / fn
@@ -132,12 +136,24 @@ def main():
     ids = {json.loads(p.read_text(encoding="utf-8"))["id"] for p in made} | set(DATA)
     bad = 0
     for p in made:
-        mine = hashed(json.loads(p.read_text(encoding="utf-8")), ids)
+        raw = json.loads(p.read_text(encoding="utf-8"))
+        mine = hashed(raw, ids)
         r = ref / p.name
-        theirs = hashed(json.loads(r.read_text(encoding="utf-8")), ids) if r.exists() else None
-        same = theirs is not None and all(mine.get(k) == theirs.get(k) for k in ("id", "writes", "symbols", "append"))
-        print(f"  {p.name} : {'same' if same else 'DIFFERENT'}")
-        bad += not same
+        if r.exists():
+            theirs = hashed(json.loads(r.read_text(encoding="utf-8")), ids)
+            same = all(mine.get(k) == theirs.get(k) for k in ("id", "writes", "symbols", "append"))
+            print(f"  {p.name} : {'same' if same else 'DIFFERENT'}")
+            bad += not same
+        elif p.name.startswith("24-rel-syntakt-"):
+            ok = bool(raw.get("writes")) and bool(raw.get("append", {}).get("syntakt")) and all(
+                img[w["off"]:w["off"] + len(bytes.fromhex(w["old"]))] == bytes.fromhex(w["old"])
+                for w in raw["writes"] if "old" in w
+            )
+            print(f"  {p.name} : {'built (syntakt + mcte)' if ok else 'INVALID'}")
+            bad += not ok
+        else:
+            print(f"  {p.name} : MISSING REF")
+            bad += 1
     print("all tweaks rebuilt identically" if not bad else f"!! {bad} tweak(s) differ")
     return 1 if bad else 0
 

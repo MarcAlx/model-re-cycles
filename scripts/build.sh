@@ -30,6 +30,12 @@ if [ ! -f "$cycles" ]; then
     exit 1
 fi
 
+syntakt="$FIRMWARES/Syntakt_OS1.42.syx"
+if [ ! -f "$syntakt" ]; then
+    printf 'Missing official Syntakt OS: %s\n' "$syntakt" >&2
+    exit 1
+fi
+
 default_eurorack=$(CDPATH= cd -- "$ROOT/deps/eurorack" && pwd)
 eurorack=${EURORACK_DIR:-$default_eurorack}
 if [ ! -d "$eurorack" ]; then
@@ -67,6 +73,7 @@ if [ "$eurorack" = "$default_eurorack" ]; then
         "$IMAGE" \
         python3 /workspace/src/builder/build.py \
         --cycles /workspace/official-firmwares/model-cycles_OS1.13.syx \
+        --syntakt /workspace/official-firmwares/Syntakt_OS1.42.syx \
         --eurorack /workspace/deps/eurorack \
         "$@"
 else
@@ -80,6 +87,7 @@ else
         "$IMAGE" \
         python3 /workspace/src/builder/build.py \
         --cycles /workspace/official-firmwares/model-cycles_OS1.13.syx \
+        --syntakt /workspace/official-firmwares/Syntakt_OS1.42.syx \
         --eurorack /eurorack \
         "$@"
 fi

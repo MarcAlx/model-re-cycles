@@ -26,6 +26,10 @@ typedef unsigned short u16;
 typedef int s32;
 typedef unsigned int u32;
 
+#ifdef SC_DISABLED
+void sc_tick(void) {}
+#else
+
 #define CLOCK       (*(volatile u32 *)0x8000184c)                    /* blocs audio */
 #define SC_MAGIC    0x53434331                                       /* « SCC1 » */
 #ifndef SC_TAB
@@ -187,3 +191,4 @@ static void sc_run(void)
 			sc_load(i, a);
 	}
 }
+#endif

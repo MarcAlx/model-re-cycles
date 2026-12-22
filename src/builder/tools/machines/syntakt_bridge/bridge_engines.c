@@ -31,6 +31,181 @@ typedef short s16;
 typedef int s32;
 typedef unsigned int u32;
 
+#ifndef NO_ENGINES
+/* UPD_E, RND_E, ST_*_AT : adresses d'EXECUTION des fonctions du Syntakt (en SRAM, donnees par le generateur) */
+#define ST(a)       (a)
+#ifndef ST_SRAM
+#define ST_SRAM     0x43020000
+#endif
+#define SRAM(a)     ((a) - 0x80000000 + ST_SRAM)
+#define ST_VSTRIDE  1800
+typedef void (*update_fn)(s32, char *, const char *);
+typedef void (*render_fn)(s32 *, char *);
+
+static update_fn st_update(int e)
+{
+	switch (e) {
+#ifdef UPD_6
+	case 6: return (update_fn)ST(UPD_6);
+#endif
+#ifdef UPD_7
+	case 7: return (update_fn)ST(UPD_7);
+#endif
+#ifdef UPD_8
+	case 8: return (update_fn)ST(UPD_8);
+#endif
+#ifdef UPD_9
+	case 9: return (update_fn)ST(UPD_9);
+#endif
+#ifdef UPD_10
+	case 10: return (update_fn)ST(UPD_10);
+#endif
+	}
+	return 0;
+}
+
+static render_fn st_render(int e)
+{
+	switch (e) {
+#ifdef RND_6
+	case 6: return (render_fn)ST(RND_6);
+#endif
+#ifdef RND_7
+	case 7: return (render_fn)ST(RND_7);
+#endif
+#ifdef RND_8
+	case 8: return (render_fn)ST(RND_8);
+#endif
+#ifdef RND_9
+	case 9: return (render_fn)ST(RND_9);
+#endif
+#ifdef RND_10
+	case 10: return (render_fn)ST(RND_10);
+#endif
+	}
+	return 0;
+}
+#define ST_RESET    ((void (*)(char *))ST_RESET_AT)
+#define ST_PREP     ((void (*)(char *))ST_PREP_AT)
+#define ST_VINIT    ((void (*)(void))ST_VINIT_AT)
+
+#define CYC_VOICE0  0x42308828
+#define CYC_VSTRIDE 0x31c
+#define MARK_OFF    0x2c
+#define MARK        0x53445631
+
+#define V32(b, o)   (*(s32 *)((b) + (o)))
+#define P16(o)      (*(const s16 *)(p + (o)))
+
+static char params[6][0x40];
+static unsigned char need_reset[6];
+static unsigned char engine_of[6];
+static int ready;
+
+static char *st_voice(int i)
+{
+	switch (i) {
+	case 0: return (char *)ST_VOICE_0;
+	case 1: return (char *)ST_VOICE_1;
+	case 2: return (char *)ST_VOICE_2;
+	case 3: return (char *)ST_VOICE_3;
+	case 4: return (char *)ST_VOICE_4;
+	case 5: return (char *)ST_VOICE_5;
+	}
+	return (char *)SRAM(0x80000000) + ST_VSTRIDE * i;
+}
+
+static int voice_index(const char *v)
+{
+	return ((u32)v - CYC_VOICE0) / CYC_VSTRIDE;
+}
+
+static void st_init(void)
+{
+	int i;
+	for (i = 0; i < 8; i++) {
+		char *sh = st_voice(i);
+		ST_VINIT();
+		V32(sh, 0x56c) = SRAM(0x80008a60) + 0x30 * i;
+		ST_RESET(sh);
+	}
+	for (i = 0; i < 6; i++)
+		need_reset[i] = 1;
+	ready = 1;
+}
+
+static void update(int engine, s32 pmod, char *v, const char *p)
+{
+	int i = voice_index(v);
+	char *sh, *pp = params[i];
+	s16 *ps = (s16 *)pp;
+
+	if (V32(v, MARK_OFF) != MARK || engine_of[i] != engine) {
+		V32(v, MARK_OFF) = MARK;
+		engine_of[i] = engine;
+		need_reset[i] = 1;
+	}
+	if (!ready) {
+		if (!V32(v, 0x38))
+			return;
+		st_init();
+	}
+	sh = st_voice(i);
+	V32(sh, 0x34) = V32(v, 0x34);
+	V32(sh, 0x38) = V32(v, 0x38);
+	V32(sh, 0x3c) = V32(v, 0x3c);
+	if (V32(sh, 0x38) && need_reset[i]) {
+		ST_RESET(sh);
+		V32(sh, 0x38) = 1;
+		V32(sh, 0) = V32(sh, 4) = engine;
+		need_reset[i] = 0;
+	}
+	if (need_reset[i])
+		return;
+
+	pp[0x22] = engine;
+	ps[18] = P16(0x14);
+	ps[19] = P16(0x16);
+	ps[20] = P16(0x18);
+	ps[21] = P16(0x1a);
+	ps[22] = P16(0x1c);
+	ps[23] = P16(0x1e);
+	ps[24] = P16(0x20);
+	ps[25] = P16(0x24);
+	ps[26] = 0;
+#ifdef UPD_9
+	if (engine == 9) {
+		if (ps[19] < 0x2800)
+			ps[19] = 0x2800;
+		if (ps[19] > 0x5800)
+			ps[19] = 0x5800;
+		ps[23] = ps[23] ? PUNCH_ON_9 << 8 : 0;
+	}
+#endif
+#ifdef UPD_10
+	if (engine == 10)
+		ps[23] = (ps[23] ? PUNCH_ON_10 : PUNCH_OFF_10) << 8;
+#endif
+	V32(sh, 0x3ec) = ps[24];
+	ST_PREP(sh);
+	st_update(engine)(pmod + (((s32)P16(0x22) - 0x4000) << 3), sh, pp);
+}
+
+static void render(int engine, s32 *out, char *v)
+{
+	int i = voice_index(v), k;
+	char *sh = st_voice(i);
+
+	if (!ready || need_reset[i] || engine_of[i] != engine) {
+		for (k = 0; k < 32; k++)
+			out[k] = 0;
+		return;
+	}
+	st_render(engine)(out, sh);
+	V32(sh, 0x38) = V32(sh, 0x34);
+}
+#endif
+
 /* Regulateur de charge (notes/25). Le minuteur DMA 0 du Cycles compte a 135,168 MHz (l'OS divise ses ticks par
  * 135 168 pour des millisecondes) : un bloc de 32 echantillons dure 90 112 ticks. La sonde de la fonction audio
  * (0x4005979e, appelee par l'interruption, detours) appelle audio_end() a chaque bloc ; le detour de la boucle
@@ -166,4 +341,25 @@ void audio_end(void)
 	gov_period = period;
 	govern();
 }
+
+#ifndef NO_ENGINES
+#define ENTRIES(E) \
+	void bridge_update_##E(s32 pmod, char *v, const char *p) { update(E, pmod, v, p); } \
+	void bridge_render_##E(s32 *out, char *v) { render(E, out, v); }
+#ifdef UPD_6
+ENTRIES(6)
+#endif
+#ifdef UPD_7
+ENTRIES(7)
+#endif
+#ifdef UPD_8
+ENTRIES(8)
+#endif
+#ifdef UPD_9
+ENTRIES(9)
+#endif
+#ifdef UPD_10
+ENTRIES(10)
+#endif
+#endif
 
