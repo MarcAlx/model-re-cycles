@@ -1,3 +1,4 @@
+docs/manual/official/*.pdf
 official-firmwares/*.syx
 /output/patches/
 /output/syx/
@@ -6,3 +7,4 @@ official-firmwares/*.syx
 /output/digiemu-docker-home/
 /output/digiemu-docker-venv/
 __pycache__/
+tools/apps/*.dmg
