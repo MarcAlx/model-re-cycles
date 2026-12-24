@@ -5,7 +5,7 @@ SCRIPT_DIR=$(CDPATH= cd -- "$(dirname -- "$0")" && pwd)
 ROOT=$(CDPATH= cd -- "$SCRIPT_DIR/.." && pwd)
 IMAGE=model-re-cycles-builder:latest
 FIRMWARE="$ROOT/output/syx/model-re-cycles.syx"
-BASELINE="$ROOT/official-firmwares/model-cycles_OS1.13.syx"
+BASELINE="$ROOT/tools/official-firmwares/model-cycles_OS1.13.syx"
 DOCKER=${DOCKER:-$(command -v docker 2>/dev/null || true)}
 
 if [ -z "$DOCKER" ]; then
@@ -61,5 +61,5 @@ exec "$DOCKER" run --rm \
             python -m emu.portable \
             --home /workspace/output/digiemu-docker-home \
             --check /workspace/output/syx/model-re-cycles.syx \
-            --baseline /workspace/official-firmwares/model-cycles_OS1.13.syx
+            --baseline /workspace/tools/official-firmwares/model-cycles_OS1.13.syx
     '

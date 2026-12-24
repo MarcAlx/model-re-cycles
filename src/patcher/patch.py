@@ -23,8 +23,8 @@ import aplib_grow  # noqa: E402
 from mtlib import aplib, container, syx  # noqa: E402
 from mtlib.syx import BYTES_PER_MSG, unwrap, wrap  # noqa: E402
 
-DEFAULT_INPUT = ROOT / "official-firmwares" / "model-cycles_OS1.13.syx"
-DEFAULT_SYNTAKT = ROOT / "official-firmwares" / "Syntakt_OS1.42.syx"
+DEFAULT_INPUT = ROOT / "tools" / "official-firmwares" / "model-cycles_OS1.13.syx"
+DEFAULT_SYNTAKT = ROOT / "tools" / "official-firmwares" / "Syntakt_OS1.42.syx"
 DEFAULT_OUTPUT = ROOT / "output" / "syx" / "model-re-cycles.syx"
 DEFAULT_TWEAKS_DIR = ROOT / "output" / "patches"
 

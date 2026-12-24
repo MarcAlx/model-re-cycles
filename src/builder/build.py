@@ -18,7 +18,7 @@ TOOLS = HERE / "tools"
 WORK_ROOT = HERE / "tweaks"
 WORK = WORK_ROOT / "model-cycles_OS1.13"
 DEFAULT_OUT = ROOT / "output" / "patches"
-DEFAULT_SYNTAKT = ROOT / "official-firmwares" / "Syntakt_OS1.42.syx"
+DEFAULT_SYNTAKT = ROOT / "tools" / "official-firmwares" / "Syntakt_OS1.42.syx"
 REF = ROOT / "references" / "MCTE" / "firmware" / "tweaks" / "model-cycles_OS1.13"
 RUNS = [
     ('gen_mod_settings', (), '12-mod-settings.json'),

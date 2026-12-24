@@ -20,13 +20,13 @@ extract_firmware() {
     url=$1
     archive_name=$2
     firmware_name=$3
-    destination="$ROOT/official-firmwares/$firmware_name"
+    destination="$ROOT/tools/official-firmwares/$firmware_name"
 
     if [ -s "$destination" ]; then
         return
     fi
 
-    mkdir -p "$ROOT/official-firmwares"
+    mkdir -p "$ROOT/tools/official-firmwares"
     temp_dir=$(mktemp -d "${TMPDIR:-/tmp}/model-re-cycles-init.XXXXXX")
     trap 'rm -rf "$temp_dir"' EXIT HUP INT TERM
     archive="$temp_dir/$archive_name"

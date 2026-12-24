@@ -3,7 +3,7 @@ set -eu
 
 SCRIPT_DIR=$(CDPATH= cd -- "$(dirname -- "$0")" && pwd)
 ROOT=$(CDPATH= cd -- "$SCRIPT_DIR/.." && pwd)
-FIRMWARES="$ROOT/official-firmwares"
+FIRMWARES="$ROOT/tools/official-firmwares"
 IMAGE=model-re-cycles-builder:latest
 DOCKER=${DOCKER:-$(command -v docker 2>/dev/null || true)}
 
@@ -72,8 +72,8 @@ if [ "$eurorack" = "$default_eurorack" ]; then
         --workdir /workspace \
         "$IMAGE" \
         python3 /workspace/src/builder/build.py \
-        --cycles /workspace/official-firmwares/model-cycles_OS1.13.syx \
-        --syntakt /workspace/official-firmwares/Syntakt_OS1.42.syx \
+        --cycles /workspace/tools/official-firmwares/model-cycles_OS1.13.syx \
+        --syntakt /workspace/tools/official-firmwares/Syntakt_OS1.42.syx \
         --eurorack /workspace/deps/eurorack \
         "$@"
 else
@@ -86,8 +86,8 @@ else
         --workdir /workspace \
         "$IMAGE" \
         python3 /workspace/src/builder/build.py \
-        --cycles /workspace/official-firmwares/model-cycles_OS1.13.syx \
-        --syntakt /workspace/official-firmwares/Syntakt_OS1.42.syx \
+        --cycles /workspace/tools/official-firmwares/model-cycles_OS1.13.syx \
+        --syntakt /workspace/tools/official-firmwares/Syntakt_OS1.42.syx \
         --eurorack /eurorack \
         "$@"
 fi

@@ -3,7 +3,7 @@ set -eu
 
 SCRIPT_DIR=$(CDPATH= cd -- "$(dirname -- "$0")" && pwd)
 ROOT=$(CDPATH= cd -- "$SCRIPT_DIR/.." && pwd)
-FIRMWARES="$ROOT/official-firmwares"
+FIRMWARES="$ROOT/tools/official-firmwares"
 PYTHON=${PYTHON:-python3}
 
 mkdir -p "$ROOT/output/syx"
