@@ -1,10 +1,5 @@
 docs/manual/official/*.pdf
-/output/patches/
-/output/syx/
-/output/digiemu/
-/output/digiemu-venv/
-/output/digiemu-docker-home/
-/output/digiemu-docker-venv/
+/output/*
 __pycache__/
 tools/official-firmwares/*.syx
 tools/apps/*.dmg

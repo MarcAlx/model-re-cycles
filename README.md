@@ -1,5 +1,7 @@
 # model:re:cycles
 
+![Boot screen with the version at the top right](./docs/manual/model-re-cycles/img/boot-screen.png)
+
 A firmware mod for the [Elektron Model:Cycles](https://www.elektron.se/explore/modelcycles), adding machines and effects and changing parts of the user interface. Check the full manual [here](./docs/manual/model:re:cycles/manual.md).
 
 **This project is unofficial and is not endorsed by [Elektron](https://www.elektron.se). Official firmware files and pre-built `.syx` files are not stored in this repository.**
@@ -89,6 +91,17 @@ Run the headless Model:Cycles emulator check from the Docker image:
 ```
 
 The script prepares digiemu's Python 3.12 environment and patched Unicorn engine inside Docker, then boots and checks the modified firmware against the official OS. The report and emulator data are written under `output/digiemu-docker-home/`; the Python environment is in `output/digiemu-docker-venv/`. The first run may take several minutes while Docker installs dependencies and the emulator boots.
+
+### 4. (optional) Preview/update boot-screen image
+
+To update `docs/manual/model-re-cycles/img/boot-screen.png` run:
+
+```sh
+./scripts/render-boot-preview.sh
+```
+
+> [!NOTE]
+> This script create a gif of the bootanim to `output/bootanim`.
 
 ### 4. Install firmware
 

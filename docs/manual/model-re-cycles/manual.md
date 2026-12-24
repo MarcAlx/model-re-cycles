@@ -301,15 +301,14 @@ runs, PAGE turns the page as on the stock OS. (Trig preview is drumkilla's mod, 
 
 ## Boot animation
 
-At power-on the screen shows the logo (four rounded squares popping in), then “modded cycles” and “techno edition”
-typing themselves on two lines, instead of the tile animation, and last the version of the Techno Edition you
-installed (“v1.13”) at the top right, next to the logo. The finished screen holds
-about a second longer than the stock animation. Holding FUNC at power-on still opens the startup menu.
+At power-on the screen shows the logo (four rounded squares popping in), then the project name from `metadata.json`
+types itself just below the logo. The configured release version types itself on the next line, centered under the
+project name. Holding FUNC at power-on still opens the startup menu.
 
-![Boot screen with the version at the top right](img/boot-screen.png)
+![Boot screen with the version at the top right](./img/boot-screen.png)
 
 Wherever the machine or Elektron Transfer shows the OS version, it still reads 1.13: that is the Elektron OS the
-mods are built on, and Transfer relies on it. It is a coincidence that the Techno Edition reached 1.13 too.
+mods are built on, and Transfer relies on it. The splash screen shows the project release version from `metadata.json`.
 
 ## LFO polarity
 
