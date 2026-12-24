@@ -5,7 +5,8 @@ It is inspired by Modded Cycles Techno Edition (MCTE): many of the standard
 firmware changes and machine additions follow or adapt MCTE work. The project
 generates JSON patch descriptions from the user's official firmware files;
 those JSON files are then applied to produce a modified `.syx` firmware.
-Official firmware files are not included in the repository.
+Official firmware files are not included in the repository. 
+Every comment should be in english.
 
 ## Structure
 
