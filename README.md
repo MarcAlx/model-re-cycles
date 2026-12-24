@@ -28,7 +28,7 @@ Basically using this repo consists in 6 major steps
 5. Running `output/syx/model-re-cycles.syx` in digiemu
 6. Install `output/syx/model-re-cycles.syx` on the Model:Cycles.
 
-Everything here was possible thanks to the work of [m_reilly](https://github.com/mbreilly) on [MCTE](https://github.com/mbreilly/Modded_cycles_techno_edition) and [18nelli18](https://github.com/18nelli18) on [Modded-Cycles](https://github.com/18nelli18/Modded-Cycles). Check all license in this README section: [License and attribution](#license-and-attribution)
+_Everything here was possible thanks to the work of [m_reilly](https://github.com/mbreilly) on [MCTE](https://github.com/mbreilly/Modded_cycles_techno_edition) and [18nelli18](https://github.com/18nelli18) on [Modded-Cycles](https://github.com/18nelli18/Modded-Cycles). Check all license in this README section: [License and attribution](#license-and-attribution)_
 
 **Core philosophy**
 
@@ -71,11 +71,7 @@ The JSON files are written to `output/patches/`. The builder generates the patch
 ./scripts/patch.sh
 ```
 
-This applies the compatible default patch set to
-`tools/official-firmwares/model-cycles_OS1.13.syx` and writes
-`output/syx/model-re-cycles.syx`. The patcher checks the input OS, expected
-original bytes, patch conflicts, and rebuilt container integrity. The output
-firmware is local and should not be committed or redistributed.
+This applies the compatible default patch set to `tools/official-firmwares/model-cycles_OS1.13.syx` and writes `output/syx/model-re-cycles.syx`. The patcher checks the input OS, expected original bytes, patch conflicts, and rebuilt container integrity. The output firmware is local and should not be committed or redistributed.
 
 ### 3. Test the firmware in digiemu
 
@@ -85,11 +81,7 @@ Run the headless Model:Cycles emulator check from the Docker image:
 ./scripts/test.sh
 ```
 
-The script prepares digiemu's Python 3.12 environment and patched Unicorn engine
-inside Docker, then boots and checks the modified firmware against the official
-OS. The report and emulator data are written under `output/digiemu-docker-home/`;
-the Python environment is in `output/digiemu-docker-venv/`. The first run may
-take several minutes while Docker installs dependencies and the emulator boots.
+The script prepares digiemu's Python 3.12 environment and patched Unicorn engine inside Docker, then boots and checks the modified firmware against the official OS. The report and emulator data are written under `output/digiemu-docker-home/`; the Python environment is in `output/digiemu-docker-venv/`. The first run may take several minutes while Docker installs dependencies and the emulator boots.
 
 ### 4. Install firmware
 
@@ -158,6 +150,4 @@ This repository's original files use Apache License 2.0; see [LICENSE](LICENSE).
 | [model909](src/builder/tools/machines/t9/LICENSE-model909) | DMDaudio | MIT | [GitHub](https://github.com/DMDaudio/model909) |
 | [bias](src/builder/tools/machines/bias/LICENSE) | 100demons | MIT | [GitHub](https://github.com/100demons/bias) |
 
-This work is based on MCTE and Modded-Cycles, both distributed under the MIT
-License, along with the upstream components listed above. Their license texts
-and attributions are retained with the corresponding source files.
+This work is based on MCTE and Modded-Cycles, both distributed under the MIT License, along with the upstream components listed above. Their license texts and attributions are retained with the corresponding source files.
