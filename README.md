@@ -1,42 +1,61 @@
-# model re:cycles
+# model:re:cycles
 
-An experimental, source based Model:Cycles OS 1.13 modding workspace. MCTE's C
-and assembly changes are built into JSON patch files by Python, then a separate
-Python patcher applies those files to your own official firmware image.
+A firmware mod for the [Elektron Model:Cycles](https://www.elektron.se/explore/modelcycles), adding machines and effects and changing parts of the user interface.
 
-The adapted sources and JSON builder are in `src/builder/`; the firmware patcher
-is in `src/patcher/`. Upstream MCTE remains available as an untouched reference
-in `references/MCTE`.
+**This project is unofficial and is not endorsed by [Elektron](https://www.elektron.se). Official firmware files and pre-built `.syx` files are not stored in this repository.**
+
+**Main features**
+
+- **34 machines**: Elektron's six, plus 28 added ones: Elektron Syntakt (SD VINTAGE, CP VINTAGE, SY TOY, SY BITS, SY SWARM), classic drum machines (909, 808, 606, 707 percussion), a rumble kick, modal
+  metal, an additive drum voice, acid and growl basses, Braids, virtual-analog, cross-mod, 6-operator FM, a pad, a
+  supersaw, a sampler, granular and wavetable engine that play your own samples, and a MIDI machine that plays your
+  other gear.
+- **A filter and an insert effect on every track**, a sidechain, a master DJ EQ, 6-channel USB audio, an LFO
+  polarity switch, Turing Machine LFO waves for looping melodies, a second LFO on every track, an arpeggiator with chords, gate and latch, a CPU monitor and CPU budget, and quality-of-life
+  changes to the screens.
+
+> [!CAUTION]
+> Everything here is highly exprimental with no guarantee over quality, reliability. Using this tool is at your own risk, it may void your warranty and elektron will probably not help you in any kind of way. If you don't know what you are doing pass your way.
+
+This repo doesn't provide a web flasher, making work requires you some knowledge and patience. Read this readme carrefully.
+
+Basically using this repo consists in 6 major steps 
+
+1. Run `./scripts/init.sh` to download the required files and prepare the toolchain.
+2. Run `./scripts/build.sh` to create JSON patches.
+3. Run `./scripts/patch.sh` to apply the patches to the official OS.
+4. Run `./scripts/test.sh` to check the modified firmware in digiemu. (this may print fail, still under investigations @see [roadmap](#roadmap))
+5. Running `output/syx/model-re-cycles.syx` in digiemu
+6. Install `output/syx/model-re-cycles.syx` on the Model:Cycles.
+
+Everything here was possible thanks to the work of [m_reilly](https://github.com/mbreilly) on [MCTE](https://github.com/mbreilly/Modded_cycles_techno_edition) and [18nelli18](https://github.com/18nelli18) on [Modded-Cycles](https://github.com/18nelli18/Modded-Cycles). Check all license in this README section: [License and attribution](#license-and-attribution)
+
+**Core philosophy**
+
+- No Elektron firmware data stored here, including in JSON patches
+- No web flasher
+- Clean, structured repository
+- No optional (it's all or nothing)
+- Self documented
+- Simplicity: no complex workflow/tooling/structure
 
 ## Getting started
 
+_n.b toolchain mainly tested on macOS_
+
 1. Clone this repository with its submodules.
 
-2. Download the official `model-cycles_OS1.13.syx` from Elektron and place your
-own copy in `official-firmwares/`. Firmware images are not distributed here.
-
-3. Build the Linux toolchain image with Docker:
+2. Download the required files (apps, manuals, firmwares) and prepare the toolchain:
 
 ```sh
 ./scripts/init.sh
 ```
 
-Docker Desktop (macOS) or Docker Engine (Linux) must be installed and running.
-The `amd64` image uses GCC 13 `m68k-linux-gnu` for the MCTE generators and GCC
-16.2 `m68k-elf` for Mod Settings and Sidechain, matching the MCTE build setup.
-It also includes binutils, Python 3, Newlib headers, and the builder's Python
-dependencies. Docker Desktop runs the image through its compatibility layer on
-Apple Silicon. `scripts/build.sh` rebuilds the image if its architecture or
-toolchain versions do not match. It uses only the local image and does not try
-to pull this project-specific image from Docker Hub. Generated JSON patches are
-written to `output/patches/` on the host.
+_n.b Docker Desktop (macOS) or Docker Engine (Linux) must be installed and running._
 
 ## Usage
 
-The two scripts find the official firmware files in `official-firmwares/`.
-Run the build step first to generate JSON patches, then run the patch step to
-apply them to the official Model:Cycles OS 1.13 and write one modified `.syx`
-under `output/syx/`.
+_n.b toolchain mainly tested on macOS_
 
 ### 1. Generate JSON patches
 
@@ -44,11 +63,7 @@ under `output/syx/`.
 ./scripts/build.sh
 ```
 
-The JSON files are written to `output/patches/`. The builder generates the MCTE
-patch set, including its aggregate machine patch. MACRO is compiled from
-`deps/eurorack`; `EURORACK_DIR` can override that path. The generated JSON
-contains data derived from your firmware, so keep it local. Add `--check` to
-compare generated patches with the MCTE references.
+The JSON files are written to `output/patches/`. The builder generates the patch set as json files.
 
 ### 2. Apply the JSON patches
 
@@ -57,15 +72,10 @@ compare generated patches with the MCTE references.
 ```
 
 This applies the compatible default patch set to
-`official-firmwares/model-cycles_OS1.13.syx` and writes
+`tools/official-firmwares/model-cycles_OS1.13.syx` and writes
 `output/syx/model-re-cycles.syx`. The patcher checks the input OS, expected
 original bytes, patch conflicts, and rebuilt container integrity. The output
 firmware is local and should not be committed or redistributed.
-
-To list patches, run `python3 src/patcher/patch.py --list`. To choose particular
-patches, pass `--tweaks id1,id2` to `scripts/patch.sh`; `--all` includes
-experimental variants that may conflict. To change the output filename, pass
-`--output path/to/file.syx`.
 
 ### 3. Test the firmware in digiemu
 
@@ -83,11 +93,47 @@ take several minutes while Docker installs dependencies and the emulator boots.
 
 ### 4. Install firmware
 
-Back up projects and samples first. Install the resulting `.syx` using Elektron
-Transfer or the device's OS upgrade procedure. Follow Elektron's update
-instructions and do not interrupt an update in progress. This repository does
-not provide a separate recovery procedure; the device's startup menu can be
-used to reinstall an official OS.
+1. Back up your projects, patterns, and presets using [Elektron Transfer](https://www.elektron.se/support-downloads/transfer).
+2. In Elektron Transfer, open the `SYSEX TRANSFER` page and follow the on-screen instructions to send `output/syx/model-re-cycles.syx`.
+
+### Misc
+
+#### Going back to the official firmware
+
+First set any track to one of the six first stock machines. Then use [Elektron Transfer](https://www.elektron.se/support-downloads/transfer) to send the original `model-cycles_OS1.13.syx` from its `SYSEX TRANSFER` page.
+
+#### Troubleshooting
+
+If a Model:Cycles ever stops starting, it can always be recovered from its startup menu (`FUNC` + power on, then `TRIG 4`). That menu only listens to the **MIDI IN** port.
+
+1. Turn the Model:Cycles off. Connect the MIDI interface output to its MIDI IN.
+
+2. Hold FUNC and turn the machine on: the STARTUP MENU appears.
+
+3. Press TRIG 4 (OS UPGRADE). The screen shows READY TO RECEIVE.
+
+4. In [Elektron Transfer](https://www.elektron.se/support-downloads/transfer), choose `Recovery Mode` on the `SYSEX TRANSFER` page and follow the on-screen instructions.
+
+## Repo structure
+
+```
+📂 deps → required sub dependencies needed to build the project
+📂 docs → both official and project documentations
+📂 output → where build results are stored (built by both `build.sh` and `patch.sh`)
+📂 references → any projects worth inspiring (inited by `git submodules`)
+📂 scripts → scripts used to interact with the project
+📂 src → source code (machines, tweaks, FX...)
+📂 tools → any tools and firmwares needed to work (downloaded by `init.sh` and inited by `git submodules`)
+📄 .gitignore → files excluded from git
+📄 .gitmodules → information to get subprojects
+📄 AGENTS.md → information for AI agents
+📄 LICENSE → copyright and licensing info
+📄 README.md → this file
+```
+
+## Roadmap
+
+1. Investigate the failure at the end of `./scripts/test.sh`. n.b original MCTE also fails in digiemu `Check Firmware`.
 
 ## License and attribution
 

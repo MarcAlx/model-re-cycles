@@ -18,11 +18,13 @@ Official firmware files are not included in the repository.
   `mtlib/` package handles SysEx containers and compression.
 - `scripts/` provides the build, patch, test, and toolchain setup entry points.
   The Docker image supplies the cross-compilers and Python build environment.
+- `docs/manual/official/` and `tools/apps/` hold files downloaded by
+  `scripts/init.sh`.
 - `deps/eurorack/` supplies the Eurorack/Braids sources used to compile MCTE's
   MACRO machine; the build also needs its `stmlib` submodule.
 - `references/MCTE/` holds upstream reference patches used for comparison.
-- `official-firmwares/` is the user's local location for the official
-  Model:Cycles OS file.
+- `tools/official-firmwares/` is the user's local location for the official
+  Model:Cycles OS and Syntakt OS files.
 - `output/` contains generated patch JSON, modified firmware, and emulator
   artifacts. It is local build output.
 
@@ -33,18 +35,53 @@ aggregate MCTE machine patch includes MACRO and ACID; MACRO is compiled from
 `deps/eurorack` and its `stmlib` submodule. Keep changes compatible with the
 MCTE reference patches and the existing builder/patcher split.
 
+## Syntakt integration
+
+Five Syntakt DSP machines (**SD VINTAGE** / `SDVtg`, **CP VINTAGE** / `CPVtg`,
+**SY TOY** / `SYToy`, **SY BITS** / `SYBit`, **SY SWARM** / `SYSwm`) are
+integrated **in addition to** the 22 MCTE machines (33 total: 6 stock +
+5 Syntakt + 22 MCTE), keeping the two-step JSON patch workflow with no Elektron
+bytes stored in the JSON files.
+
+- **Extraction & relocation**: `src/builder/tools/os_dsp.py` unpacks and
+  SHA-256-verifies section 7 of `tools/official-firmwares/Syntakt_OS1.42.syx` (or
+  1.41). `src/builder/tools/syntakt_engines.py` analyzes, relocates, and builds
+  the SRAM/SDRAM layout for the 5 engines.
+- **Boot & bridge**: `src/builder/tools/machines/syntakt_bridge/` (`stub.S`
+  stage 2 `BOOT2` and `bridge_engines.c`) decompresses the payload to
+  `0x43000000`, moves stock `CHORD` wavetables out of internal SRAM into SDRAM
+  (`CHORD_AT`), copies Syntakt code, tables, and voice states into `CHORD_BANKS`
+  in SRAM, and dispatches engines 6–10. In `compile_gov`
+  (`src/builder/tools/gen_machines.py`), Syntakt source addresses are mapped
+  through `lay['move']` (not `lay['run']`). Because Syntakt occupies
+  `CHORD_BANKS`, `sram_cache` is compiled with `-DSC_DISABLED` (`sc_tick` is a
+  no-op `rts`).
+- **Payload compression**: `src/builder/tools/aplib_grow.py` and
+  `src/patcher/aplib_grow.py` add `pack_dense()` (bit-cost-aware, lazy-matching
+  Elektron aPLib packer verified by `aplib.depack`), fitting the combined
+  918 912 B payload in 329 944 B compressed (ending at `0x401faa18`, 21 992 B
+  below the `0x40200000` limit). Plain `aplib_grow.pack()` is kept for MCTE
+  reference builds.
+- **Patcher & scripts**: `src/builder/build.py` and `scripts/build.sh` pass
+  `--syntakt tools/official-firmwares/Syntakt_OS1.42.syx` and clean stale `24-*.json`
+  files before writing `output/patches/`. `src/patcher/patch.py` and
+  `scripts/patch.sh` default to `output/patches/`, resolve `"syntakt": [lo, hi]`
+  payload parts from `--syntakt`, use `pack_dense()` for Syntakt payloads, and
+  keep compatibility with `--tweaks-dir references/MCTE/...`.
+
 Typical workflow:
 
-1. Put the official Model:Cycles OS 1.13 in `official-firmwares/`.
+1. Put the official Model:Cycles OS 1.13 (`model-cycles_OS1.13.syx`) and
+   Syntakt OS 1.42 (`Syntakt_OS1.42.syx`) in `tools/official-firmwares/`.
 2. Run `./scripts/build.sh` to generate JSON patches.
 3. Run `./scripts/patch.sh` to create `output/syx/model-re-cycles.syx`.
 4. Run `./scripts/test.sh` to boot the resulting firmware in digiemu.
 
 ## Protected content
 
-Do not edit these folders or their contents:
+Do not edit these folders or their contents. `scripts/init.sh` downloads the
+official firmware files into `tools/official-firmwares/`:
 
-- `official-firmwares/`
+- `tools/`, except `tools/official-firmwares/`
 - `references/`
-- `tools/`
 - `deps/`
