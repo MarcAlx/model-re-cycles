@@ -66,6 +66,9 @@ def render():
                 image.putpixel((x0 + x, y0 + y), color)
 
     text_chars = []
+    unsupported = sorted({ch for line in lines for ch in line if ch not in font})
+    if unsupported:
+        raise SystemExit(f"Boot preview font is missing glyphs: {', '.join(unsupported)}")
     for line, y in zip(lines, line_y):
         glyphs = [font[ch] for ch in line]
         line_width = sum(max(map(len, glyph)) for glyph in glyphs) + len(line) - 1
