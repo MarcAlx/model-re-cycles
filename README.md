@@ -46,7 +46,7 @@ Basically using this repo consists in 6 major steps:
 ## Getting started
 
 > [!TIP]
-> toolchain mainly tested on macOS_
+> toolchain mainly tested on macOS
 
 1. Clone this repository with its submodules.
 
@@ -56,12 +56,13 @@ Basically using this repo consists in 6 major steps:
 ./scripts/init.sh
 ```
 
-_n.b Docker Desktop (macOS) or Docker Engine (Linux) must be installed and running._
+> [!NOTE]
+>  n.b Docker Desktop (macOS) or Docker Engine (Linux) must be installed and running.
 
 ## Usage
 
 > [!TIP]
-> toolchain mainly tested on macOS_
+> toolchain mainly tested on macOS
 
 ### 1. Generate JSON patches
 
