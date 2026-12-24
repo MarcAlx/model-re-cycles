@@ -11,7 +11,7 @@ The firmware is based on Elektron’s Model:Cycles OS 1.13 and adds the followin
 
 | Mod | What you get | Where |
 | --- | --- | --- |
-| **27 added machines** | SD VINTAGE, CP VINTAGE, SY TOY, SY BITS and SY SWARM, plus 909BD, 808BD, RUMBL, 909, 606, 808, METL2, BIAS, ACID, GROWL, MACRO, VACF, XMOD, DX, ATMOS, SAMPLER, GRANULAR, WAVETABLE, EMPTY, MIDI, UBSAW and 707, after Elektron's six (33 in total). | Ch. 6 |
+| **27 added machines** | SD VINTAGE, CP VINTAGE, SY TOY, SY BITS and SY SWARM, plus RUMBL, 808BD, 909BD, 606, 707, 808, 909, BIAS, ACID, GROWL, MACRO, VACF, XMOD, UBSAW, DX, ATMOS, METL2, SAMPLER, GRANULAR, WAVETABLE, EMPTY and MIDI, after Elektron's six (33 in total). | Ch. 6 |
 | **Machine selection** | A MACHINES list with each machine's icon and name; press LEVEL/DATA to load (Mch Clk); machines that would overload the CPU are greyed out. | Ch. 3, 8 |
 | **Knob layer** | Double-tap PUNCH and the knobs play the extras, the filter and the insert FX; the PUNCH LED blinks. Punch itself moves to a long press. | Ch. 3, 8 |
 | **Extra parameters** | Up to four more parameters per added machine, on the knob layer's PITCH / DECAY / COLOR / SHAPE. The drum machines get Accent and Drift, after the real 909, 808 and 606. | Ch. 5 |
@@ -134,28 +134,28 @@ added machine.
 | 9 | SY TOY | Syntakt |
 | 10 | SY BITS | Syntakt |
 | 11 | SY SWARM | Syntakt |
-| 12 | 909BD | Kick |
+| 12 | RUMBL | Kick |
 | 13 | 808BD | Kick |
-| 14 | RUMBL | Kick |
-| 15 | 909 | Drums |
-| 16 | 606 | Drums |
+| 14 | 909BD | Kick |
+| 15 | 606 | Drums |
+| 16 | 707 | Percussion |
 | 17 | 808 | Hats & cymbal |
-| 18 | METL2 | Metal |
+| 18 | 909 | Drums |
 | 19 | BIAS | Percussion |
 | 20 | ACID | Bass |
 | 21 | GROWL | Bass |
 | 22 | MACRO | Synth |
 | 23 | VACF | Synth |
 | 24 | XMOD | Synth |
-| 25 | DX | Synth |
-| 26 | ATMOS | Pad |
-| 27 | SAMPLER | Sample |
-| 28 | GRANULAR | Sample |
-| 29 | WAVETABLE | Sample |
-| 30 | EMPTY | Utility |
-| 31 | MIDI | Utility |
-| 32 | UBSAW | Synth |
-| 33 | 707 | Percussion |
+| 25 | UBSAW | Synth |
+| 26 | DX | Synth |
+| 27 | ATMOS | Pad |
+| 28 | METL2 | Organic |
+| 29 | SAMPLER | Sample |
+| 30 | GRANULAR | Sample |
+| 31 | WAVETABLE | Sample |
+| 32 | EMPTY | Utility |
+| 33 | MIDI | Utility |
 
 ## Main knobs of the added machines
 
@@ -168,28 +168,28 @@ The stock machines (1–6) keep Elektron's knobs. CC numbers are those the Model
 | 9 | **SY TOY** (`SYToy`) | Form | Impact | Bright | Partial Decay |
 | 10 | **SY BITS** (`SYBit`) | Detune | Balance | Rate Redux | Waveform |
 | 11 | **SY SWARM** (`SYSwm`) | Noise Mod | Detune Anim | Detune | Osc Mix |
-| 12 | **909BD** | BD Attack | BD Shape | BD Sweep | Sweep Time |
+| 12 | **RUMBL** | Tail | Damp | Drive | Hold |
 | 13 | **808BD** | BD Tone | BD Drop | Drop Time | Accent |
-| 14 | **RUMBL** | Tail | Damp | Drive | Hold |
-| 15 | **909** | Tone/ Noise | Voice | Sweep/ Spread | Time/ Burst |
-| 16 | **606** | Tone | Voice | Sweep | Noise |
+| 14 | **909BD** | BD Attack | BD Shape | BD Sweep | Sweep Time |
+| 15 | **606** | Tone | Voice | Sweep | Noise |
+| 16 | **707** | Tone | Voice | Snap | Spread |
 | 17 | **808** | Color/ Tone | Voice HPF | Res/Hi Decay | Noise/ Spread |
-| 18 | **METL2** | Struct | Bright | Position | Exciter |
+| 18 | **909** | Tone/ Noise | Voice | Sweep/ Spread | Time/ Burst |
 | 19 | **BIAS** | Harm | Morph | Spread | Fold |
 | 20 | **ACID** | Cutoff | Reso | Env Mod | Drive |
 | 21 | **GROWL** | Detune | Growl Rate | Growl Depth | Tone |
 | 22 | **MACRO** | Timbre | Model | Color | Env Timbre |
 | 23 | **VACF** | Cutoff | Reso | Env Mod | Wave |
 | 24 | **XMOD** | Timbre | Mod Ratio | Mod Wave | Algo |
-| 25 | **DX** | Patch | Bright | Env Time | Algo |
-| 26 | **ATMOS** | Color | Chord | Drift | Space |
-| 27 | **SAMPLER** | Start | End | Mode | Lofi |
-| 28 | **GRANULAR** | Position | Size | Density | Spray |
-| 29 | **WAVETABLE** | Position | Warp | Env | Env Speed |
-| 30 | **EMPTY** |  |  |  |  |
-| 31 | **MIDI** | CC A | CC B | CC C | CC D |
-| 32 | **UBSAW** | Detune | Mix | Chord | Chord Level |
-| 33 | **707** | Tone | Voice | Snap | Spread |
+| 25 | **UBSAW** | Detune | Mix | Chord | Chord Level |
+| 26 | **DX** | Patch | Bright | Env Time | Algo |
+| 27 | **ATMOS** | Color | Chord | Drift | Space |
+| 28 | **METL2** | Struct | Bright | Position | Exciter |
+| 29 | **SAMPLER** | Start | End | Mode | Lofi |
+| 30 | **GRANULAR** | Position | Size | Density | Spray |
+| 31 | **WAVETABLE** | Position | Warp | Env | Env Speed |
+| 32 | **EMPTY** |  |  |  |  |
+| 33 | **MIDI** | CC A | CC B | CC C | CC D |
 
 ## Extra parameters of the added machines
 
@@ -197,28 +197,28 @@ Double-tap PUNCH for the knob layer and turn the knob (or hold MACHINES and turn
 
 | # | Machine | + PITCH · CC 20 | + DECAY · CC 21 | + COLOR · CC 22 | + SHAPE · CC 23 |
 | --- | --- | --- | --- | --- | --- |
-| 12 | **909BD** | Accent `ACC` | Tune Decay `TDEC` | Click `CLIK` | Tone `TONE` |
+| 12 | **RUMBL** | Sweep `SWP` | Sweep Time `STIM` | Rumble Level `RLVL` | Tail Pitch `TPIT` |
 | 13 | **808BD** | Drift `DRFT` | Tail `TAIL` | Click `CLIK` | — |
-| 14 | **RUMBL** | Sweep `SWP` | Sweep Time `STIM` | Rumble Level `RLVL` | Tail Pitch `TPIT` |
-| 15 | **909** | Accent `ACC` | Range/ Tail `TAIL` | Drift `DRFT` | Tone `TONE` |
-| 16 | **606** | Drift `DRFT` | Long Decay `LONG` | Sweep `SWP` | Accent Level `ACC` |
+| 14 | **909BD** | Accent `ACC` | Tune Decay `TDEC` | Click `CLIK` | Tone `TONE` |
+| 15 | **606** | Drift `DRFT` | Long Decay `LONG` | Sweep `SWP` | Accent Level `ACC` |
+| 16 | **707** | Drift `DRFT` | Long Decay `LONG` | — | Accent Level `ACC` |
 | 17 | **808** | Metal Tune `TUNE` | Drift `DRFT` | Filter/ Curve `FCRV` | Accent Level `ACC` |
-| 18 | **METL2** | Dent `DENT` | Scrape `SCRP` | Hi Damp `HDMP` | Drive `DRV` |
+| 18 | **909** | Accent `ACC` | Range/ Tail `TAIL` | Drift `DRFT` | Tone `TONE` |
 | 19 | **BIAS** | Liquid `LIQ` | Liq Time `LQTM` | Strike `STRK` | Drive `DRV` |
 | 20 | **ACID** | Slide Time `SLID` | Filter FM `FFM` | Muffler `MUFF` | Accent `ACC` |
 | 21 | **GROWL** | Sub Level `SUB` | Attack `ATK` | Noise `NOIS` | Drive `DRV` |
 | 22 | **MACRO** | Attack `ATK` | Env Color `ENVC` | Lofi Bits `BITS` | Lofi Rate `RATE` |
 | 23 | **VACF** | Sync `SYNC` | Detune `DET` | Sub `SUB` | Drive `DRV` |
 | 24 | **XMOD** | Car Wave `CWAV` | Mod Env `MENV` | Detune `DET` | Crush `CRSH` |
-| 25 | **DX** | Feedback `FB` | Op6 Ratio `OP6R` | Vel Sens `VELS` | Detune `DET` |
-| 26 | **ATMOS** | Swell `SWEL` | Air `AIR` | Wobble `WOBL` | Width `WIDE` |
-| 27 | **SAMPLER** | Fine `FINE` | Attack `ATK` | Loop Start `LPST` | Drive `DRV` |
-| 28 | **GRANULAR** | Spread `SPRD` | Window `WIN` | Scan `SCAN` | Reverse `REV` |
-| 29 | **WAVETABLE** | Sub `SUB` | Detune `DET` | Crush `CRSH` | Drive `DRV` |
-| 30 | **EMPTY** | — | — | — | — |
-| 31 | **MIDI** | CC A Number `CCA#` | CC B Number `CCB#` | CC C Number `CCC#` | CC D Number `CCD#` |
-| 32 | **UBSAW** | Low Cut `LCUT` | Drift `DRFT` | — | — |
-| 33 | **707** | Drift `DRFT` | Long Decay `LONG` | — | Accent Level `ACC` |
+| 25 | **UBSAW** | Low Cut `LCUT` | Drift `DRFT` | — | — |
+| 26 | **DX** | Feedback `FB` | Op6 Ratio `OP6R` | Vel Sens `VELS` | Detune `DET` |
+| 27 | **ATMOS** | Swell `SWEL` | Air `AIR` | Wobble `WOBL` | Width `WIDE` |
+| 28 | **METL2** | Dent `DENT` | Scrape `SCRP` | Hi Damp `HDMP` | Drive `DRV` |
+| 29 | **SAMPLER** | Fine `FINE` | Attack `ATK` | Loop Start `LPST` | Drive `DRV` |
+| 30 | **GRANULAR** | Spread `SPRD` | Window `WIN` | Scan `SCAN` | Reverse `REV` |
+| 31 | **WAVETABLE** | Sub `SUB` | Detune `DET` | Crush `CRSH` | Drive `DRV` |
+| 32 | **EMPTY** | — | — | — | — |
+| 33 | **MIDI** | CC A Number `CCA#` | CC B Number `CCB#` | CC C Number `CCC#` | CC D Number `CCD#` |
 
 # Everyday use
 
@@ -1205,28 +1205,28 @@ DX 10.5 %, ATMOS 16.5 %.
 | 9 | **SYToy** | ≈ 7 % | 7.5 % |
 | 10 | **SYBit** | ≈ 7 % | 8.0 % |
 | 11 | **SYSwm** | ≈ 7 % | 11.5 % |
-| 12 | **909BD** | 4.3 % | 9.0 % |
+| 12 | **RUMBL** | 5.8 % | 9.0 % |
 | 13 | **808BD** | 1.8 % | 4.5 % |
-| 14 | **RUMBL** | 5.8 % | 9.0 % |
-| 15 | **909** | 8.3 % | 20.5 % |
-| 16 | **606** | 6.2 % | 9.5 % |
+| 14 | **909BD** | 4.3 % | 9.0 % |
+| 15 | **606** | 6.2 % | 9.5 % |
+| 16 | **707** | ≈ 5 % | 14.0 % |
 | 17 | **808** | 5.0 % | 16 % |
-| 18 | **METL2** | 6.5 % | 9.0 % |
+| 18 | **909** | 8.3 % | 20.5 % |
 | 19 | **BIAS** | 2.5 % | 6.0 % |
 | 20 | **ACID** | 5.5 % | 9.0 % |
 | 21 | **GROWL** | 4.8 % | 7.0 % |
 | 22 | **MACRO** | 4.0 % | 15 % |
 | 23 | **VACF** | 6.8 % | 14.0 % |
 | 24 | **XMOD** | 5.1 % | 7.0 % |
-| 25 | **DX** | 6.5 % | 10.5 % |
-| 26 | **ATMOS** | 10.2 % | 16.5 % |
-| 27 | **SAMPLER** | 2.6 % | 4.5 % |
-| 28 | **GRANULAR** | 4.5 % | 8.0 % |
-| 29 | **WAVETABLE** | 3.3 % | 6.0 % |
-| 30 | **EMPTY** | 0.4 % | 0 % |
-| 31 | **MIDI** | 0.4 % | 0 % |
-| 32 | **UBSAW** | 4.6 % | 7.5 % |
-| 33 | **707** | ≈ 5 % | 14.0 % |
+| 25 | **UBSAW** | 4.6 % | 7.5 % |
+| 26 | **DX** | 6.5 % | 10.5 % |
+| 27 | **ATMOS** | 10.2 % | 16.5 % |
+| 28 | **METL2** | 6.5 % | 9.0 % |
+| 29 | **SAMPLER** | 2.6 % | 4.5 % |
+| 30 | **GRANULAR** | 4.5 % | 8.0 % |
+| 31 | **WAVETABLE** | 3.3 % | 6.0 % |
+| 32 | **EMPTY** | 0.4 % | 0 % |
+| 33 | **MIDI** | 0.4 % | 0 % |
 | Added on top | Cost per track |
 | --- | --- |
 | Filter | LP / HP / BP 1.2 %, LP24 / HP24 1.7 % per filtered track; OFF costs nothing |
