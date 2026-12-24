@@ -25,6 +25,7 @@ The firmware is based on Elektron’s Model:Cycles OS 1.13 and adds the followin
 | **LFO polarity** | FUNC + LFO › Pol: BI (stock) or UNI per track, so the LFO only moves one way. | Ch. 3 |
 | **Turing Machine LFO** | WAVE T3 … T16: a random loop of 3 to 16 steps that repeats and mutates (Sph), for melodies made on the fly. | Ch. 3 |
 | **LFO 2** | A second LFO on every track: press LFO twice. Its own speed, multiplier, wave, destination and depth. | Ch. 3 |
+| **Latching mute** | Hold TRK and tap FUNC to keep mute mode on; press T1–T6 to toggle tracks. | Ch. 3 |
 | **Trk Trg** | Track buttons can select a track without playing it. | Ch. 3, 8 |
 | **CPU management** | A CPU charge per machine and a budget on the MACHINES list (CPU Lim); the send delay and reverb rest when nothing is sent to them; the machines that play run from fast internal memory; a CPU monitor with each track's share. | Ch. 8, 11 |
 | **Screens** | A three-line sound browser with scrolling names, level and pan as numbers, and a boot animation. | Ch. 3 |
@@ -116,6 +117,7 @@ added machine.
 | SETTINGS › Mods › CPU Lim | Settings | The limit for greying out machines: 80 % (default), 85, 90, 95, OFF, 60 … 75. |
 | SETTINGS › Device › Transfer | Settings | CYC (normal) or SMP (Elektron Transfer sees a Model:Samples, to send samples). Back to CYC at each power-on. |
 | SETTINGS › Device › CPU | Settings | Opens the CPU monitor. Turn LEVEL/DATA right for each track's share, left to go back. |
+| Hold `TRK`, tap `FUNC` | Any track | Latching mute: mute mode stays on (FUNC lit); T1–T6 mute and unmute. Tap FUNC alone to leave. |
 | Hold trig + `PAGE` | Sequencer stopped or paused | Trig preview: that step plays; the page does not turn. |
 | Hold `FUNC` at power-on, then `TRIG 4` | Startup | Startup menu, OS UPGRADE over MIDI IN (recovery). |
 
@@ -299,6 +301,14 @@ own note, length, p-locks and sound lock, so you can check a step without starti
 and the trig stays. It plays whatever the trig condition or probability, and also on a muted track. While the sequencer
 runs, PAGE turns the page as on the stock OS. (Trig preview is drumkilla's mod, MIT licence, since 1.6.3.)
 
+## Latching mute
+
+On the stock OS, mute a track by holding `FUNC` and pressing its track button. To leave mute mode on, hold `TRK` and tap
+`FUNC`: `FUNC` stays lit, and each press of `T1`…`T6` mutes or unmutes that track. A short tap on `FUNC` by itself
+leaves mute mode. Holding `FUNC` to turn a knob faster, or using `FUNC` with another button, does not leave it. Holding
+`FUNC` and pressing a track button still works as on the stock OS. A drone on GATE (ATMOS) also goes quiet when its
+track is muted this way.
+
 ## Boot animation
 
 At power-on the screen shows the logo (four rounded squares popping in), then the project name from `metadata.json`
@@ -355,8 +365,9 @@ the same speeds, the same waves (Turing T3 … T16 included) and the same list o
 - Give LFO 2 its own destination, for example LFO 1 slow on COLOR and LFO 2 fast on Filter Cutoff. Both on the same
 destination add up.
 - LFO 2 saves with the sound, the kit and the pattern, and takes p-locks: hold a trig and turn a knob on the LFO 2
-page. LFO 2 is stored next to LFO 1's MULT, WAVE, DEST and MODE, so a p-lock of an LFO 2 setting also keeps LFO 1's
-value of the same pair on that trig.
+page. Each LFO locks only its own settings: a lock on the LFO 2 page leaves LFO 1 free on that trig, and the other way
+round. Clearing a lock on one page keeps the other page's locks. A lock of LFO 2's MULT also locks its WAVE and DEST,
+which share storage.
 - Sounds made before (or on the stock OS) load with LFO 2 off: no destination, depth 0. The stock OS ignores LFO 2
 and forgets it the next time the sound is saved there.
 - MIDI: CC 111 Speed, 112 Multiplier, 113 Wave, 114 Destination, 115 Depth on the track's channel, both ways; the
@@ -972,7 +983,7 @@ On a SAMPLER, GRANULAR or WAVETABLE track, open the browser (`FUNC` + `MACHINES`
 Each step of a SAMPLER, GRANULAR or WAVETABLE track can play its own sample, like a sound lock on the stock Cycles. Hold the trig, press `FUNC` + `MACHINES`, and open a sample file the way you load one (keep holding the trig). That step now plays the new sample; the other steps keep the track's sample. The step's trig turns into a locked trig.
 
 - **P-locks still work.** Lock Start, End, Pitch, Mode and the rest on that step: they apply to the locked sample.
-- **The sound is copied when you lock.** The step keeps the track's sound as it was at that moment (filter, envelope, effects) with the new sample. Turning the track's knobs later does not change locked steps, as with any sound lock; lock the step again to take the new settings.
+- **Locked steps follow the track.** A locked step plays the track's sound as it is now, with only the sample changed: turn LEVEL, PITCH, the filter or any other track knob and locked steps follow. P-locks on the step still win over the track's settings. If the track is changed to a machine without samples, its locked steps play the sound saved with the lock.
 - **Memory.** Locked samples share about 23 MB (about 4 minutes of mono sound) on top of the six tracks' own samples. A sample already loaded on a track is not stored twice. When the memory is full, samples the playing pattern no longer uses are dropped first; if every one is still in use, the window says *Lock memory full* and nothing is locked. Use shorter samples, or remove locks you no longer need.
 - **After loading a project or changing pattern** the Cycles reads the locked samples in the background. Until a sample is read, its step plays the track's sample (usually only the first time round).
 - To undo a lock, hold the trig and open the track's own sample again, or remove the trig and enter it again.

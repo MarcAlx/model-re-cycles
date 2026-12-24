@@ -21,6 +21,7 @@ DEFAULT_OUT = ROOT / "output" / "patches"
 DEFAULT_SYNTAKT = ROOT / "tools" / "official-firmwares" / "Syntakt_OS1.42.syx"
 REF = ROOT / "references" / "MCTE" / "firmware" / "tweaks" / "model-cycles_OS1.13"
 RUNS = [
+    ('gen_latching_mute', (), '01-latching-mute.json'),
     ('gen_mod_settings', (), '12-mod-settings.json'),
     ('gen_sidechain', (), '63-sidechain.json'),
     ('gen_track_select', (), '64-track-select.json'),

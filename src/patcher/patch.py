@@ -37,6 +37,7 @@ SYNTAKT_PRODUCT, SYNTAKT_V, SYNTAKT_C0 = (0x16, 0x35, 0x2C)
 
 MODS = [
     "rel-macro-acid-t9-t8-ubsaw-606-909-smp-gran-wave-rumbl-vacf-metl2-xmod-dx-growl-atmos-empty-bias-707-midi",
+    "latching-mute",
     "browser-scroll",
     "trig-preview",
     "boot-anim-te",
