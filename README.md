@@ -8,7 +8,7 @@ A firmware mod for the [Elektron Model:Cycles](https://www.elektron.se/explore/m
 
 **Main features**
 
-- **34 machines**: Elektron's six, plus 28 added ones: Elektron Syntakt (SD VINTAGE, CP VINTAGE, SY TOY, SY BITS, SY SWARM), classic drum machines (909, 808, 606, 707 percussion), a rumble kick, modal
+- **34 machines**: Elektron's six, plus 27 added ones: Elektron Syntakt (SD VINTAGE, CP VINTAGE, SY TOY, SY BITS, SY SWARM), classic drum machines (909, 808, 606, 707 percussion), a rumble kick, modal
   metal, an additive drum voice, acid and growl basses, Braids, virtual-analog, cross-mod, 6-operator FM, a pad, a
   supersaw, a sampler, granular and wavetable engine that play your own samples, and a MIDI machine that plays your
   other gear.
