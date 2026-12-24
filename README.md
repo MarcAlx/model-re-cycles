@@ -15,7 +15,7 @@ A firmware mod for the [Elektron Model:Cycles](https://www.elektron.se/explore/m
   changes to the screens.
 
 > [!CAUTION]
-> Everything here is highly exprimental with no guarantee over quality, reliability. Using this tool is at your own risk, it may void your warranty and elektron will probably not help you in any kind of way. If you don't know what you are doing pass your way.
+> Everything here is highly exprimental with no guarantee over quality, reliability, stability. Using this tool is at your own risk, it may void your warranty and elektron will probably not help you in any kind of way. If you don't know what you are doing pass your way.
 
 This repo doesn't provide a web flasher, making work requires you some knowledge and patience. Read this readme carrefully.
 
@@ -28,7 +28,11 @@ Basically using this repo consists in 6 major steps:
 5. Running `output/syx/model-re-cycles.syx` in digiemu
 6. Install `output/syx/model-re-cycles.syx` on the Model:Cycles.
 
-_Everything here was possible thanks to the work of [m_reilly](https://github.com/mbreilly) on [MCTE](https://github.com/mbreilly/Modded_cycles_techno_edition) and [18nelli18](https://github.com/18nelli18) on [Modded-Cycles](https://github.com/18nelli18/Modded-Cycles). Check all license in this README section: [License and attribution](#license-and-attribution)_
+> [!NOTE]  
+> Everything here was possible thanks to the work of [m_reilly](https://github.com/mbreilly) on [MCTE](https://github.com/mbreilly/Modded_cycles_techno_edition) and [18nelli18](https://github.com/18nelli18) on [Modded-Cycles](https://github.com/18nelli18/Modded-Cycles). Check all license in this README section: [License and attribution](#license-and-attribution)
+
+> [!IMPORTANT]  
+> Despite being developped by AI Agents, this project is organised and supervised by a human. AI here is used as a tool to achieve technical goals, not as a creative director.
 
 **Core philosophy**
 
@@ -41,7 +45,8 @@ _Everything here was possible thanks to the work of [m_reilly](https://github.co
 
 ## Getting started
 
-_n.b toolchain mainly tested on macOS_
+> [!TIP]
+> toolchain mainly tested on macOS_
 
 1. Clone this repository with its submodules.
 
@@ -55,7 +60,8 @@ _n.b Docker Desktop (macOS) or Docker Engine (Linux) must be installed and runni
 
 ## Usage
 
-_n.b toolchain mainly tested on macOS_
+> [!TIP]
+> toolchain mainly tested on macOS_
 
 ### 1. Generate JSON patches
 
