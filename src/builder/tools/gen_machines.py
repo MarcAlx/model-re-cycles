@@ -5,6 +5,7 @@ import pathlib
 import sys
 import tempfile
 HERE = pathlib.Path(__file__).resolve().parent
+CONFIG = HERE.parent / 'config' / 'machine_order.jsonc'
 sys.path.insert(0, str(HERE))
 sys.path.insert(0, str(HERE / 'emu'))
 sys.path.insert(0, str(HERE / 'machines' / 'md'))
@@ -132,7 +133,6 @@ NW = ({'name': 'UBSAW', 'id': 'ubsaw', 'dir': 'ubersaw', 'src': ('ubersaw.c',), 
 OWN_T9 = ({'name': '909BD', 'image': 0, 'decay': 64, 'update': 't9_bd_update', 'render': 't9_bd_render', 'knobs': (('BD Attack', 'ATCK', 64), ('BD Shape', 'SHPE', 64), ('BD Sweep', 'SWP', 64), ('Sweep Time', 'STIM', 64))},)
 OWN_T8 = ({'name': '808BD', 'image': 0, 'decay': 64, 'update': 'tr808_bd_update', 'render': 'tr808_render32', 'knobs': (('BD Tone', 'TONE', 64), ('BD Drop', 'DROP', 64), ('Drop Time', 'DTIM', 64), ('Accent', 'ACC', 0))}, {'name': '808', 'image': 2, 'decay': 32, 'update': 'tr808_mt_update', 'render': 'tr808_mt_render', 'knobs': (('Color/ Tone', 'TONE', 64), ('Voice HPF', 'HPF', 32), ('Res/Hi Decay', 'RES', 64), ('Noise/ Spread', 'NOIS', 0))})
 PERC_KEEP = ('t9_perc_update', 't9_perc_render')
-SYNTAKT_CODES = ('sd', 'cp', 'toy', 'bits', 'swarm')
 CHARGES = {'KICK': 75, 'SNARE': 75, 'METAL': 70, 'PERC': 65, 'TONE': 60, 'CHORD': 85, 'SDVtg': 90, 'CPVtg': 95, 'SYToy': 75, 'SYBit': 80, 'SYSwm': 115, '909BD': 90, '808BD': 45, 'RUMBL': 90, '909': 205, '606': 95, '808': 160, 'METL2': 90, 'ACID': 90, 'GROWL': 70, 'MACRO': 150, 'VACF': 140, 'UBSAW': 75, 'XMOD': 70, 'DX': 105, 'ATMOS': 165, 'SMP': 45, 'GRAN': 80, 'WAVE': 60, 'EMPTY': 0, 'BIAS': 60, 'MIDI': 0, '707': 140}
 BASE_LOAD = 310
 USB_LOAD = 80
@@ -146,13 +146,72 @@ SCL_HOOKS = ((1073936434, OS('2f432:6:ba395f74417fb664'), '4ef9{scl_mode}'),)
 
 def own_md():
     return () + OWN_T9 + OWN_T8
-OWN_ORDER = ('909BD', '808BD', 'RUMBL', '909', '606', '808', 'METL2', 'BIAS', 'ACID', 'GROWL', 'MACRO', 'VACF', 'XMOD', 'DX', 'ATMOS', 'SMP', 'GRAN', 'WAVE', 'EMPTY', 'MIDI', 'UBSAW', '707')
 OWN_ICONS = {'ACID': 'bass', 'GROWL': 'bass', 'ATMOS': 'drone', 'SMP': 'bars', 'GRAN': 'bars', 'WAVE': 'bars', 'EMPTY': 'empty', 'MIDI': 'midi'}
 OWN_STOCK_IMAGE = {'606': 3}
 
-def own_order():
-    made = ['MACRO', 'ACID'] + [m['name'] for m in own_md()] + [m['name'] for m in own_xb() + tuple(NW)]
-    return [n for n in OWN_ORDER if n in made] + [n for n in made if n not in OWN_ORDER]
+def _strip_jsonc_comments(source):
+    out = []
+    i = 0
+    quoted = escaped = False
+    while i < len(source):
+        c = source[i]
+        if quoted:
+            out.append(c)
+            if escaped:
+                escaped = False
+            elif c == '\\':
+                escaped = True
+            elif c == '"':
+                quoted = False
+            i += 1
+        elif c == '"':
+            quoted = True
+            out.append(c)
+            i += 1
+        elif source.startswith('//', i):
+            end = source.find('\n', i)
+            i = len(source) if end < 0 else end
+        elif source.startswith('/*', i):
+            end = source.find('*/', i + 2)
+            if end < 0:
+                raise SystemExit(f'!! commentaire non terminé dans {CONFIG}')
+            i = end + 2
+        else:
+            out.append(c)
+            i += 1
+    return ''.join(out)
+
+def load_machine_order():
+    try:
+        data = json.loads(_strip_jsonc_comments(CONFIG.read_text(encoding='utf-8')))
+    except (OSError, json.JSONDecodeError) as e:
+        raise SystemExit(f'!! configuration des machines invalide ({CONFIG}) : {e}')
+    if not isinstance(data, list):
+        raise SystemExit(f'!! {CONFIG} doit contenir un tableau JSON')
+    syn_by_name = {m['name']: code for code, m in se.CATALOG.items()}
+    own_available = {'MACRO', 'ACID'} | {m['name'] for m in own_md() + tuple(own_xb()) + tuple(NW)}
+    seen = set()
+    for row in data:
+        if not isinstance(row, dict) or set(row) != {'type', 'name'}:
+            raise SystemExit(f'!! entrée attendue dans {CONFIG} : {{"type": "syntakt|own", "name": "..."}}')
+        kind, name = row['type'], row['name']
+        if kind not in ('syntakt', 'own') or not isinstance(name, str):
+            raise SystemExit(f'!! type ou nom invalide dans {CONFIG} : {row!r}')
+        key = (kind, name)
+        if key in seen:
+            raise SystemExit(f'!! entrée en double dans {CONFIG} : {name}')
+        seen.add(key)
+        if (kind == 'syntakt' and name not in syn_by_name) or (kind == 'own' and name not in own_available):
+            raise SystemExit(f'!! machine inconnue dans {CONFIG} : {kind} {name}')
+    expected_own = own_available
+    configured_own = {name for kind, name in seen if kind == 'own'}
+    if configured_own != expected_own:
+        raise SystemExit(f'!! la table {CONFIG} doit contenir chaque machine own exactement une fois; manquantes: {sorted(expected_own - configured_own)}, en trop: {sorted(configured_own - expected_own)}')
+    expected_syn = set(syn_by_name)
+    configured_syn = {name for kind, name in seen if kind == 'syntakt'}
+    if configured_syn != expected_syn:
+        raise SystemExit(f'!! la table {CONFIG} doit contenir chaque machine Syntakt exactement une fois; manquantes: {sorted(expected_syn - configured_syn)}, en trop: {sorted(configured_syn - expected_syn)}')
+    return data
 OWN_BOOT2 = 4096
 EXTRAS = {'MACRO': (('Attack', 'ATK', 0), ('Env Color', 'ENVC', 0), ('Lofi Bits', 'BITS', 0), ('Lofi Rate', 'RATE', 0)), 'ACID': (('Slide Time', 'SLID', 0), ('Filter FM', 'FFM', 0), ('Muffler', 'MUFF', 0), ('Accent', 'ACC', 0)), '909BD': (('Accent', 'ACC', 0), ('Tune Decay', 'TDEC', 0), ('Click', 'CLIK', 0), ('Tone', 'TONE', 0)), '909TM': (('Drive', 'DRV', 0), ('Tune Range', 'TRNG', 0), ('Crush', 'CRSH', 0), ('Drive Tone', 'TONE', 0)), '909RC': (('Drive', 'DRV', 0), ('Clap Tail', 'TAIL', 0), ('Crush', 'CRSH', 0), ('Drive Tone', 'TONE', 0)), '909': (('Accent', 'ACC', 0), ('Range/ Tail', 'TAIL', 0), ('Drift', 'DRFT', 0), ('Tone', 'TONE', 0)), '808BD': (('Drift', 'DRFT', 0), ('Tail', 'TAIL', 0), ('Click', 'CLIK', 0), None), '808HH': (('Metal Tune', 'TUNE', 0), ('Drive', 'DRV', 0), ('Open Closed Filter', 'FILT', 0), ('Accent Level', 'ACC', 0)), '808CY': (('Metal Tune', 'TUNE', 0), ('Drive', 'DRV', 0), ('Decay Curve', 'CURV', 0), ('Accent Level', 'ACC', 0)), '808': (('Metal Tune', 'TUNE', 0), ('Drift', 'DRFT', 0), ('Filter/ Curve', 'FCRV', 0), ('Accent Level', 'ACC', 0)), 'UBSAW': (('Low Cut', 'LCUT', 0), ('Drift', 'DRFT', 0), None, None), '606': (('Drift', 'DRFT', 0), ('Long Decay', 'LONG', 0), ('Sweep', 'SWP', 0), ('Accent Level', 'ACC', 0)), 'SMP': (('Fine', 'FINE', 0), ('Attack', 'ATK', 0), ('Loop Start', 'LPST', 0), ('Drive', 'DRV', 0)), 'GRAN': (('Spread', 'SPRD', 0), ('Window', 'WIN', 0), ('Scan', 'SCAN', 0), ('Reverse', 'REV', 0)), 'WAVE': (('Sub', 'SUB', 0), ('Detune', 'DET', 0), ('Crush', 'CRSH', 0), ('Drive', 'DRV', 0)), 'RUMBL': (('Sweep', 'SWP', 0), ('Sweep Time', 'STIM', 0), ('Rumble Level', 'RLVL', 0), ('Tail Pitch', 'TPIT', 0)), 'VACF': (('Sync', 'SYNC', 0), ('Detune', 'DET', 0), ('Sub', 'SUB', 0), ('Drive', 'DRV', 0)), 'METL2': (('Dent', 'DENT', 0), ('Scrape', 'SCRP', 0), ('Hi Damp', 'HDMP', 0), ('Drive', 'DRV', 0)), 'XMOD': (('Car Wave', 'CWAV', 0), ('Mod Env', 'MENV', 0), ('Detune', 'DET', 0), ('Crush', 'CRSH', 0)), 'GROWL': (('Sub Level', 'SUB', 0), ('Attack', 'ATK', 0), ('Noise', 'NOIS', 0), ('Drive', 'DRV', 0)), 'ATMOS': (('Swell', 'SWEL', 0), ('Air', 'AIR', 0), ('Wobble', 'WOBL', 0), ('Width', 'WIDE', 0)), 'DX': (('Feedback', 'FB', 0), ('Op6 Ratio', 'OP6R', 0), ('Vel Sens', 'VELS', 0), ('Detune', 'DET', 0)), 'BIAS': (('Liquid', 'LIQ', 0), ('Liq Time', 'LQTM', 0), ('Strike', 'STRK', 0), ('Drive', 'DRV', 0)), '707': (('Drift', 'DRFT', 0), ('Long Decay', 'LONG', 0), None, ('Accent Level', 'ACC', 0)), 'MIDI': (('CC A Number', 'CCA#', 0), ('CC B Number', 'CCB#', 0), ('CC C Number', 'CCC#', 0), ('CC D Number', 'CCD#', 0))}
 MIDI_CC = (74, 71, 1, 10)
@@ -223,8 +282,10 @@ def _build_own(img, repo, md_syx, md_data, new, elfs, hot, st_img=None, syntakt_
     md = [dict(m, label=m['name'], update=syms[m['update']], render=syms[render_of(m)]) for m in OWN_T9 + OWN_T8]
     kx = ()
     xbm = own_xb()
-    syntakt_machines = [dict(se.CATALOG[c], code=c) for c in syntakt_codes]
-    order = [m['name'] for m in syntakt_machines] + own_order()
+    configured = load_machine_order()
+    syn_by_name = {m['name']: code for code, m in se.CATALOG.items()}
+    order = [row['name'] for row in configured if row['type'] == 'own' or syntakt_codes]
+    syntakt_machines = [dict(se.CATALOG[syn_by_name[row['name']]], code=syn_by_name[row['name']]) for row in configured if row['type'] == 'syntakt'] if syntakt_codes else []
     rank = {nm: i for i, nm in enumerate(order)}
     macro_shape = 76 + 5 * rank['MACRO'] + 1
     shape_b = 0
@@ -268,7 +329,7 @@ def _build_own(img, repo, md_syx, md_data, new, elfs, hot, st_img=None, syntakt_
     (c1, e1), (c2, e2) = sc.CHORD_BANKS
     boot2 = (((lay['end'] + 15) & ~15, pay + gms.MACRO_AT) if lay else (pay + OWN_BOOT2, pay + gs.OWN_STUBS))
     own = dict(machines=machines, bridge=bridge, end=end, xdesc=xd, boot2=boot2, parts=parts, boot2_defs=() + ((f'-DCHORD_KEEP_AT={sc.CHORD_AT:#x}', f'-DCHORD_SRC1={c1:#x}', f'-DCHORD_LONGS1={(e1 - c1) // 4}', f'-DCHORD_SRC2={c2:#x}', f'-DCHORD_LONGS2={(e2 - c2) // 4}') if elfs else ()), ui=ui, high_end=sc.SC_TAB + len(sc_blob) if elfs else hend, chord_at=lay['chord_at'] if lay else (sc.CHORD_AT if elfs else None))
-    out, ndesc = gs.build_tweak(img, st_img, list(syntakt_codes), own=own)
+    out, ndesc = gs.build_tweak(img, st_img, list(syntakt_codes), own=own, machine_order=order)
     if gs.BIG_END and gs.BIG_END > pay + OWN_HI_AT:
         raise SystemExit(f'!! descripteurs/rangées {gs.BIG_END:#x} dépassent OWN_HI_AT {pay + OWN_HI_AT:#x}')
     if xd:
@@ -315,7 +376,7 @@ def _build_own(img, repo, md_syx, md_data, new, elfs, hot, st_img=None, syntakt_
     at = int(out['append']['at'], 16)
     out['append']['stored'] = packed
     first = 6
-    all_machines = syntakt_machines + machines
+    all_machines = sorted(syntakt_machines + machines, key=lambda m: order.index(m['name']))
     names = [m['label'] for m in all_machines]
     which = ', '.join((f'{n} (machine {first + i + 1})' for i, n in enumerate(names)))
     syn_tag = ('-syntakt-' + '-'.join(syntakt_codes)) if syntakt_codes else ''
@@ -350,7 +411,9 @@ def main():
     repo = pathlib.Path(args.eurorack).resolve()
     gm.check_sources(repo)
     st_img = os_dsp.dsp_image(args.syntakt) if args.syntakt else None
-    syntakt_codes = SYNTAKT_CODES if args.syntakt else ()
+    configured = load_machine_order()
+    syn_by_name = {m['name']: code for code, m in se.CATALOG.items()}
+    syntakt_codes = tuple(syn_by_name[row['name']] for row in configured if row['type'] == 'syntakt') if args.syntakt else ()
     bad = 0
     tweak, info = build_own(img, repo, md_data=None, new=NW, st_img=st_img, syntakt_codes=syntakt_codes)
     tweak = machine_list.add_to(tweak, img)

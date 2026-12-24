@@ -675,14 +675,20 @@ def tweak_id(codes, generic=False, meter=False, tg=False):
         return 'syntakt-tg-' + '-'.join(codes)
     return 'syntakt-meter' if meter else subset_id(codes, generic)
 
-def build_tweak(img, st_img, codes, generic=False, meter=False, tg=None, own=None):
+def build_tweak(img, st_img, codes, generic=False, meter=False, tg=None, own=None, machine_order=None):
     first = TG_FIRST if tg else 6
-    machines = [dict(se.CATALOG[c], code=c, index=first + i) for i, c in enumerate(codes)]
+    syntakt = [dict(se.CATALOG[c], code=c) for c in codes]
+    machines = list(syntakt)
     if own:
-        machines += [dict(m, index=first + len(machines) + i) for i, m in enumerate(own['machines'])]
-        for m in machines:
-            if m.get('name') in own.get('ui', {}):
-                m['ui'] = own['ui'][m['name']]
+        machines += list(own['machines'])
+    if machine_order:
+        by_name = {m['name']: m for m in machines}
+        machines = [dict(by_name[name], index=first + i) for i, name in enumerate(machine_order)]
+    else:
+        machines = [dict(m, index=first + i) for i, m in enumerate(machines)]
+    for m in machines:
+        if own and m.get('name') in own.get('ui', {}):
+            m['ui'] = own['ui'][m['name']]
     n = len(machines)
     global XDESC, XD
     XD, XDESC = (None, 0)
