@@ -1,6 +1,6 @@
 # model:re:cycles
 
-A firmware mod for the [Elektron Model:Cycles](https://www.elektron.se/explore/modelcycles), adding machines and effects and changing parts of the user interface.
+A firmware mod for the [Elektron Model:Cycles](https://www.elektron.se/explore/modelcycles), adding machines and effects and changing parts of the user interface. Check the full manual [here](./docs/manual/model:re:cycles/manual.md).
 
 **This project is unofficial and is not endorsed by [Elektron](https://www.elektron.se). Official firmware files and pre-built `.syx` files are not stored in this repository.**
 
@@ -19,7 +19,7 @@ A firmware mod for the [Elektron Model:Cycles](https://www.elektron.se/explore/m
 
 This repo doesn't provide a web flasher, making work requires you some knowledge and patience. Read this readme carrefully.
 
-Basically using this repo consists in 6 major steps 
+Basically using this repo consists in 6 major steps: 
 
 1. Run `./scripts/init.sh` to download the required files and prepare the toolchain.
 2. Run `./scripts/build.sh` to create JSON patches.
