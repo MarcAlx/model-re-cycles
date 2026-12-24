@@ -17,7 +17,7 @@ A firmware mod for the [Elektron Model:Cycles](https://www.elektron.se/explore/m
   changes to the screens.
 
 > [!CAUTION]
-> Everything here is highly exprimental with no guarantee over quality, reliability, stability. Using this tool is at your own risk, it may void your warranty and elektron will probably not help you in any kind of way. If you don't know what you are doing pass your way.
+> Current status WIP, only tested in digiemu; Everything here is highly exprimental with no guarantee over quality, reliability, stability. Using this tool is at your own risk, it may void your warranty and elektron will probably not help you in any kind of way. If you don't know what you are doing pass your way.
 
 This repo doesn't provide a web flasher, making work requires you some knowledge and patience. Read this readme carrefully.
 
@@ -33,6 +33,9 @@ Basically using this repo consists in 6 major steps:
 > [!NOTE]  
 > Everything here was possible thanks to the work of [m_reilly](https://github.com/mbreilly) on [MCTE](https://github.com/mbreilly/Modded_cycles_techno_edition) and [18nelli18](https://github.com/18nelli18) on [Modded-Cycles](https://github.com/18nelli18/Modded-Cycles). Check all license in this README section: [License and attribution](#license-and-attribution)
 
+> [!TIP]
+> toolchain mainly tested on macOS
+
 > [!IMPORTANT]  
 > Despite being developped by AI Agents, this project is organised and supervised by a human. AI here is used as a tool to achieve technical goals, not as a creative director.
 
@@ -47,9 +50,6 @@ Basically using this repo consists in 6 major steps:
 
 ## Getting started
 
-> [!TIP]
-> toolchain mainly tested on macOS
-
 1. Clone this repository with its submodules.
 
 2. Download the required files (apps, manuals, firmwares) and prepare the toolchain:
@@ -62,9 +62,6 @@ Basically using this repo consists in 6 major steps:
 >  n.b Docker Desktop (macOS) or Docker Engine (Linux) must be installed and running.
 
 ## Usage
-
-> [!TIP]
-> toolchain mainly tested on macOS
 
 ### 1. Generate JSON patches
 
@@ -92,7 +89,9 @@ Run the headless Model:Cycles emulator check from the Docker image:
 
 The script prepares digiemu's Python 3.12 environment and patched Unicorn engine inside Docker, then boots and checks the modified firmware against the official OS. The report and emulator data are written under `output/digiemu-docker-home/`; the Python environment is in `output/digiemu-docker-venv/`. The first run may take several minutes while Docker installs dependencies and the emulator boots.
 
-### 4. (optional) Preview/update boot-screen image
+## Developping
+
+### Preview/update boot-screen image
 
 To update `docs/manual/model-re-cycles/img/boot-screen.png` run:
 
@@ -140,6 +139,7 @@ If a Model:Cycles ever stops starting, it can always be recovered from its start
 📄 .gitmodules → information to get subprojects
 📄 AGENTS.md → information for AI agents
 📄 LICENSE → copyright and licensing info
+📄 metadata.json → various info about this mod (used by bootanim)
 📄 README.md → this file
 ```
 
