@@ -81,8 +81,9 @@ If a Model:Cycles ever stops starting, it can always be recovered from its start
 
 This repository's original files use Apache License 2.0; see [LICENSE](LICENSE).
 
+
 > [!IMPORTANT]
-> Everything here was possible thanks to the work of [m_reilly](https://github.com/mbreilly) on [MCTE](https://github.com/mbreilly/Modded_cycles_techno_edition) and [18nelli18](https://github.com/18nelli18) on [Modded-Cycles](https://github.com/18nelli18/Modded-Cycles).
+> This work is based on [MCTE](https://github.com/mbreilly/Modded_cycles_techno_edition), by [m_reilly](https://github.com/mbreilly), and [Modded-Cycles](https://github.com/18nelli18/Modded-Cycles), by [18nelli18](https://github.com/18nelli18), both distributed under the MIT License, as well as the upstream components listed above. Their license texts and attributions are retained with the corresponding source files. This project would not have been possible without their work and the contributions of the wider community.
 
 ### Upstream components and licenses
 
@@ -102,5 +103,3 @@ This repository's original files use Apache License 2.0; see [LICENSE](LICENSE).
 | [T707](src/builder/tools/machines/t707/LICENSE) | Modded Cycles contributors | MIT | [Modded-Cycles](https://github.com/18nelli18/Modded-Cycles) |
 | [model909](src/builder/tools/machines/t9/LICENSE-model909) | DMDaudio | MIT | [GitHub](https://github.com/DMDaudio/model909) |
 | [bias](src/builder/tools/machines/bias/LICENSE) | 100demons | MIT | [GitHub](https://github.com/100demons/bias) |
-
-This work is based on MCTE and Modded-Cycles, both distributed under the MIT License, along with the upstream components listed above. Their license texts and attributions are retained with the corresponding source files.
