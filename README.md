@@ -6,114 +6,58 @@ A firmware mod for the [Elektron Model:Cycles](https://www.elektron.se/explore/m
 
 **This project is unofficial and is not endorsed by [Elektron](https://www.elektron.se). Official firmware files and pre-built `.syx` files are not stored in this repository.**
 
+> [!CAUTION]
+> Work in progress. This firmware has only been tested in digiemu and may be unstable or incomplete. Use it at your own risk: installing modified firmware may void your warranty. Elektron may not provide support for issues caused by this modification. Do not install it unless you understand the risks and know how to restore the official firmware.
+
+> [!NOTE]
+> AI agents contributed to this project under human direction and supervision. They were used as tools to help achieve technical goals, not as creative directors.
+
 **Main features**
 
-- **34 machines**: Elektron's six, plus 27 added ones: Elektron Syntakt (SD VINTAGE, CP VINTAGE, SY TOY, SY BITS, SY SWARM), classic drum machines (909, 808, 606, 707 percussion), a rumble kick, modal
-  metal, an additive drum voice, acid and growl basses, Braids, virtual-analog, cross-mod, 6-operator FM, a pad, a
-  supersaw, a sampler, granular and wavetable engine that play your own samples, and a MIDI machine that plays your
-  other gear.
-- **A filter and an insert effect on every track**, a sidechain, a master DJ EQ, 6-channel USB audio, an LFO
-  polarity switch, Turing Machine LFO waves for looping melodies, a second LFO on every track, an arpeggiator with chords, gate and latch, a CPU monitor and CPU budget, and quality-of-life
-  changes to the screens.
+- **33 machines**: the six stock Model:Cycles machines, five Syntakt machines (SD VINTAGE, CP VINTAGE, SY TOY, SY BITS, and SY SWARM), and 22 additional machines. These include classic drum voices, acid and growl basses, Braids, virtual-analog and cross-mod engines, 6-operator FM, a supersaw, a sampler, granular and wavetable engines for your own samples, and a MIDI machine for external gear.
+- **Track and master processing**: a filter and insert effect on every track, sidechain, master DJ EQ, and six-channel USB audio.
+- **Performance and playability tools**: a second LFO per track, LFO polarity switch, Turing Machine LFO waves, and an arpeggiator with chords, gate, and latch.
+- **Interface and monitoring changes**: CPU monitor and budget, plus quality-of-life improvements to the screens.
 
-> [!CAUTION]
-> Current status WIP, only tested in digiemu; Everything here is highly exprimental with no guarantee over quality, reliability, stability. Using this tool is at your own risk, it may void your warranty and elektron will probably not help you in any kind of way. If you don't know what you are doing pass your way.
+## Core philosophy
 
-This repo doesn't provide a web flasher, making work requires you some knowledge and patience. Read this readme carrefully.
-
-Basically using this repo consists in 6 major steps: 
-
-1. Run `./scripts/init.sh` to download the required files and prepare the toolchain.
-2. Run `./scripts/build.sh` to create JSON patches.
-3. Run `./scripts/patch.sh` to apply the patches to the official OS.
-4. Run `./scripts/test.sh` to check the modified firmware in digiemu. (this may print fail, still under investigations @see [roadmap](#roadmap))
-5. Running `output/syx/model-re-cycles.syx` in digiemu
-6. Install `output/syx/model-re-cycles.syx` on the Model:Cycles.
-
-> [!NOTE]  
-> Everything here was possible thanks to the work of [m_reilly](https://github.com/mbreilly) on [MCTE](https://github.com/mbreilly/Modded_cycles_techno_edition) and [18nelli18](https://github.com/18nelli18) on [Modded-Cycles](https://github.com/18nelli18/Modded-Cycles). Check all license in this README section: [License and attribution](#license-and-attribution)
-
-> [!TIP]
-> toolchain mainly tested on macOS
-
-> [!IMPORTANT]  
-> Despite being developped by AI Agents, this project is organised and supervised by a human. AI here is used as a tool to achieve technical goals, not as a creative director.
-
-**Core philosophy**
-
-- No Elektron firmware data stored here, including in JSON patches
+- No Elektron firmware data is stored in this repository, including in JSON patches
 - No web flasher
-- Clean, structured repository
-- No optional (it's all or nothing)
-- Self documented
-- Simplicity: no complex workflow/tooling/structure
+- A clean, well-structured repository
+- One complete firmware build, with no optional feature sets
+- Documentation kept alongside the project
+- A simple workflow with minimal tooling and structure
 
 ## Getting started
 
-1. Clone this repository with its submodules.
+This repository has no web flasher. Building and installing the firmware requires a few command-line steps. Follow the instructions below in order.
 
-2. Download the required files (apps, manuals, firmwares) and prepare the toolchain:
+### Setup
 
-```sh
-./scripts/init.sh
-```
+(required once) Run `./scripts/init.sh` to download the required files and prepare the toolchain.
 
-> [!NOTE]
->  n.b Docker Desktop (macOS) or Docker Engine (Linux) must be installed and running.
+### Building and testing
 
-## Usage
+1. Run `./scripts/build.sh` to generate JSON patches that describe the firmware modifications.
+2. Run `./scripts/patch.sh` to apply the patches to the official OS.
+3. Run `./scripts/test.sh` to check the modified firmware (this may print fail, still under investigations @see [roadmap](#roadmap))
+4. Test the firmware in emulator, open digiemu from `tools/apps`, choose `Add Firmware`, select `output/syx/model-re-cycles.syx`, then choose `Play`.
 
-### 1. Generate JSON patches
+### Installing
 
-```sh
-./scripts/build.sh
-```
+Connect your Model:Cycles via USB to your computer.
 
-The JSON files are written to `output/patches/`. The builder generates the patch set as json files.
+Using [Elektron Transfer](https://www.elektron.se/support-downloads/transfer):
 
-### 2. Apply the JSON patches
+1. Back up your projects, patterns, and presets 
 
-```sh
-./scripts/patch.sh
-```
+2. Open the `SYSEX TRANSFER` page and follow the on-screen instructions to send `output/syx/model-re-cycles.syx`.
 
-This applies the compatible default patch set to `tools/official-firmwares/model-cycles_OS1.13.syx` and writes `output/syx/model-re-cycles.syx`. The patcher checks the input OS, expected original bytes, patch conflicts, and rebuilt container integrity. The output firmware is local and should not be committed or redistributed.
-
-### 3. Test the firmware in digiemu
-
-Run the headless Model:Cycles emulator check from the Docker image:
-
-```sh
-./scripts/test.sh
-```
-
-The script prepares digiemu's Python 3.12 environment and patched Unicorn engine inside Docker, then boots and checks the modified firmware against the official OS. The report and emulator data are written under `output/digiemu-docker-home/`; the Python environment is in `output/digiemu-docker-venv/`. The first run may take several minutes while Docker installs dependencies and the emulator boots.
-
-## Developping
-
-### Preview/update boot-screen image
-
-To update `docs/manual/model-re-cycles/img/boot-screen.png` run:
-
-```sh
-./scripts/render-boot-preview.sh
-```
-
-> [!NOTE]
-> This script create a gif of the bootanim to `output/bootanim`.
-
-### 4. Install firmware
-
-1. Back up your projects, patterns, and presets using [Elektron Transfer](https://www.elektron.se/support-downloads/transfer).
-2. In Elektron Transfer, open the `SYSEX TRANSFER` page and follow the on-screen instructions to send `output/syx/model-re-cycles.syx`.
-
-### Misc
-
-#### Going back to the official firmware
+### Going back to the official firmware
 
 First set any track to one of the six first stock machines. Then use [Elektron Transfer](https://www.elektron.se/support-downloads/transfer) to send the original `model-cycles_OS1.13.syx` from its `SYSEX TRANSFER` page.
 
-#### Troubleshooting
+### Troubleshooting
 
 If a Model:Cycles ever stops starting, it can always be recovered from its startup menu (`FUNC` + power on, then `TRIG 4`). That menu only listens to the **MIDI IN** port.
 
@@ -125,35 +69,24 @@ If a Model:Cycles ever stops starting, it can always be recovered from its start
 
 4. In [Elektron Transfer](https://www.elektron.se/support-downloads/transfer), choose `Recovery Mode` on the `SYSEX TRANSFER` page and follow the on-screen instructions.
 
-## Repo structure
-
-```
-📂 deps → required sub dependencies needed to build the project
-📂 docs → both official and project documentations
-📂 output → where build results are stored (built by both `build.sh` and `patch.sh`)
-📂 references → any projects worth inspiring (inited by `git submodules`)
-📂 scripts → scripts used to interact with the project
-📂 src → source code (machines, tweaks, FX...)
-📂 tools → any tools and firmwares needed to work (downloaded by `init.sh` and inited by `git submodules`)
-📄 .gitignore → files excluded from git
-📄 .gitmodules → information to get subprojects
-📄 AGENTS.md → information for AI agents
-📄 LICENSE → copyright and licensing info
-📄 metadata.json → various info about this mod (used by bootanim)
-📄 README.md → this file
-```
-
 ## Roadmap
 
 1. Investigate the failure at the end of `./scripts/test.sh`. n.b original MCTE also fails in digiemu `Check Firmware`.
+
+2. Porting machines from other mods
+
+3. Bringing new machines, first to come Noisier (a noise engine)
 
 ## License and attribution
 
 This repository's original files use Apache License 2.0; see [LICENSE](LICENSE).
 
+> [!IMPORTANT]
+> Everything here was possible thanks to the work of [m_reilly](https://github.com/mbreilly) on [MCTE](https://github.com/mbreilly/Modded_cycles_techno_edition) and [18nelli18](https://github.com/18nelli18) on [Modded-Cycles](https://github.com/18nelli18/Modded-Cycles).
+
 ### Upstream components and licenses
 
-| Project | Creator | License | Url |
+| Project | Creator | License | URL |
 |---|---|---|---|
 | Modded Cycles Techno Edition (MCTE) | m_reilly, 18nelli18 and contributors | MIT | [GitHub](https://github.com/mbreilly/Modded_cycles_techno_edition) |
 | Modded-Cycles | 18nelli18 and contributors | MIT | [GitHub](https://github.com/18nelli18/Modded-Cycles) |
