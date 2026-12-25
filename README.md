@@ -7,7 +7,7 @@ A firmware mod for the [Elektron Model:Cycles](https://www.elektron.se/explore/m
 **This project is unofficial and is not endorsed by [Elektron](https://www.elektron.se). Official firmware files and pre-built `.syx` files are not stored in this repository.**
 
 > [!CAUTION]
-> Work in progress. This firmware has only been tested in digiemu and may be unstable or incomplete. Use it at your own risk: installing modified firmware may void your warranty. Elektron may not provide support for issues caused by this modification. Do not install it unless you understand the risks and know how to restore the official firmware.
+> Work in progress, machine order is subject to change between version which may broke your project. This firmware has only been tested in digiemu and may be unstable or incomplete. Use it at your own risk: installing modified firmware may void your warranty. Elektron may not provide support for issues caused by this modification. Do not install it unless you understand the risks and know how to restore the official firmware.
 
 > [!NOTE]
 > AI agents contributed to this project under human direction and supervision. They were used as tools to help achieve technical goals, not as creative directors.
