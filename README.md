@@ -81,7 +81,6 @@ If a Model:Cycles ever stops starting, it can always be recovered from its start
 
 This repository's original files use Apache License 2.0; see [LICENSE](LICENSE).
 
-
 > [!IMPORTANT]
 > This work is based on [MCTE](https://github.com/mbreilly/Modded_cycles_techno_edition), by [m_reilly](https://github.com/mbreilly), and [Modded-Cycles](https://github.com/18nelli18/Modded-Cycles), by [18nelli18](https://github.com/18nelli18), both distributed under the MIT License, as well as the upstream components listed above. Their license texts and attributions are retained with the corresponding source files. This project would not have been possible without their work and the contributions of the wider community.
 
