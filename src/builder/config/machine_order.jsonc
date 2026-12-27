@@ -44,6 +44,7 @@
 
   /// organic
   { "type": "own", "name": "METL2" },
+  { "type": "own", "name": "SPEAK" },
 
   /// sample based
   { "type": "own", "name": "SMP" },

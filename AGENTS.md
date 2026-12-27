@@ -11,6 +11,8 @@ Every comment should be in english.
 ## Machine order
 
 Machine order is handled in src/builder/config/machine_order.jsonc, stock machines are not reorderable.
+SPEAK follows METL2. Keep its entry in sync with `NW` in
+`src/builder/tools/gen_machines.py` and the machine tables in the manual.
 
 ## Repo structure
 
@@ -76,9 +78,9 @@ MCTE reference patches and the existing builder/patcher split.
 
 Five Syntakt DSP machines (**SD VINTAGE** / `SDVtg`, **CP VINTAGE** / `CPVtg`,
 **SY TOY** / `SYToy`, **SY BITS** / `SYBit`, **SY SWARM** / `SYSwm`) are
-integrated **in addition to** the 22 MCTE machines (33 total: 6 stock +
-5 Syntakt + 22 MCTE), keeping the two-step JSON patch workflow with no Elektron
-bytes stored in the JSON files.
+integrated **in addition to** the 22 MCTE machines and SPEAK from SuperModel
+(34 total: 6 stock + 5 Syntakt + 22 MCTE + SPEAK), keeping the two-step JSON
+patch workflow with no Elektron bytes stored in the JSON files.
 
 - **Extraction & relocation**: `src/builder/tools/os_dsp.py` unpacks and
   SHA-256-verifies section 7 of `tools/official-firmwares/Syntakt_OS1.42.syx` (or
@@ -105,6 +107,19 @@ bytes stored in the JSON files.
   `scripts/patch.sh` default to `output/patches/`, resolve `"syntakt": [lo, hi]`
   payload parts from `--syntakt`, use `pack_dense()` for Syntakt payloads, and
   keep compatibility with `--tweaks-dir references/MCTE/...`.
+
+## SPEAK machine
+
+SPEAK is ported from `references/SuperModel/tools/machines/speak/` into
+`src/builder/tools/machines/speak/`. Its DSP source is `speak.c`; the formant,
+pronunciation, and pitch tables are in `speak_tables.h`. The 128-word source
+bank is `words.json`, which generates the `SP_WORDS` and `SP_NAMES` tables.
+Run `src/builder/tools/machines/speak/gen_tables.sh` to regenerate the tables,
+or pass `--check` to verify they match the JSON. `gen_machines.py` checks this
+consistency before building the aggregate machine patch. The machine is
+registered in `src/builder/config/machine_order.jsonc` immediately after
+METL2; its four main controls are Voice, Word, Speed, and Articulation. Keep
+the MIT attribution in `README.md` when changing or moving the port.
 
 Typical workflow:
 
