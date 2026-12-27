@@ -3,3 +3,4 @@ docs/manual/official/*.pdf
 __pycache__/
 tools/official-firmwares/*.syx
 tools/apps/*.dmg
+src/builder/tweaks
