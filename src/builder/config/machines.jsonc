@@ -7,6 +7,9 @@
   // { "type": "stock", "name": "TONE" },
   // { "type": "stock", "name": "CHORD" },
 
+  // Active rows set the machines included in the generated firmware and their order. Comment out a row to disable it.
+  //n.b machines commented below can't be enabled all at once, this would produce this error message: "!! image finale dépasse 0x40200000 (0x4020511c)"
+
   // Syntakt machines
   { "type": "syntakt", "name": "SDVtg" },
   { "type": "syntakt", "name": "CPVtg" },
@@ -19,28 +22,28 @@
   /// drums
   //// kicks
   { "type": "own", "name": "RUMBL" },
-  { "type": "own", "name": "808BD" },
-  { "type": "own", "name": "909BD" },
+  //{ "type": "own", "name": "808BD" },
+  //{ "type": "own", "name": "909BD" },
   //// percs
-  { "type": "own", "name": "606" },
-  { "type": "own", "name": "707" },
-  { "type": "own", "name": "808" },
-  { "type": "own", "name": "909" },
+  //{ "type": "own", "name": "606" },
+  //{ "type": "own", "name": "707" },
+  //{ "type": "own", "name": "808" },
+  //{ "type": "own", "name": "909" },
   { "type": "own", "name": "BIAS" },
 
   /// bass
-  { "type": "own", "name": "ACID" },
+  { "type": "own", "name": "ACID" },//do not disable
   { "type": "own", "name": "GROWL" },
   
   /// synth
-  { "type": "own", "name": "MACRO" },
+  { "type": "own", "name": "MACRO" },//do not disable
   { "type": "own", "name": "VACF" },
   { "type": "own", "name": "XMOD" },
   { "type": "own", "name": "UBSAW" },
-  { "type": "own", "name": "DX" },
-  { "type": "own", "name": "CHIPS" },
   { "type": "own", "name": "MAXSAW" },
-  { "type": "own", "name": "TERRA" },
+  { "type": "own", "name": "CHIPS" },
+  //{ "type": "own", "name": "DX" },
+  //{ "type": "own", "name": "TERRA" },//heavy one
   { "type": "own", "name": "VOSIM" },
 
   /// pad

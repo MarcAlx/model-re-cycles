@@ -19,7 +19,8 @@ A firmware mod for the [Elektron Model:Cycles](https://www.elektron.se/explore/m
 
 **Main features**
 
-- **39 machines**: the six stock Model:Cycles machines, five Syntakt machines (SD VINTAGE, CP VINTAGE, SY TOY, SY BITS, and SY SWARM), and 28 additional machines. These include classic drum voices, acid and growl basses, Braids, virtual-analog and cross-mod engines, 6-operator FM, a supersaw, wave-terrain and VOSIM synthesizers, struck physical-model sounds, chiptune synthesis, a formant speech synthesizer with 128 words, a sampler, granular and wavetable engines for your own samples, and a MIDI machine for external gear.
+- **39 machines availables**: the six stock Model:Cycles machines, five Syntakt machines (SD VINTAGE, CP VINTAGE, SY TOY, SY BITS, and SY SWARM), and 28 additional machines. These include classic drum voices, acid and growl basses, Braids, virtual-analog and cross-mod engines, 6-operator FM, a supersaw, wave-terrain and VOSIM synthesizers, struck physical-model sounds, chiptune synthesis, a formant speech synthesizer with 128 words, a sampler, granular and wavetable engines for your own samples, and a MIDI machine for external gear.
+- **Choose machines for a build**: active rows in [machines.jsonc]((src/builder/config/machines.jsonc)) set the machine list and order. Comment out a row to exclude that machine; keep MACRO and ACID active. The manual describes the full default list. n.b not all machines may be enabled at once, firmware size is limited.
 - The latest five additions are **CHIPS**, **MAXSAW**, **TERRA**, **VOSIM**, and **SOLID**: chiptune synthesis, a seven-saw supersaw, wave-terrain synthesis, a VOSIM formant oscillator, and struck physical-model sounds.
 - **Track and master processing**: a filter and insert effect on every track, sidechain, master DJ EQ, and six-channel USB audio.
 - **Performance and playability tools**: a second LFO per track, LFO polarity switch, Turing Machine LFO waves, and an arpeggiator with chords, gate, and latch.
@@ -30,7 +31,7 @@ A firmware mod for the [Elektron Model:Cycles](https://www.elektron.se/explore/m
 - No Elektron firmware data is stored in this repository, including in JSON patches
 - No web flasher
 - A clean, well-structured repository
-- One complete firmware build, with no optional feature sets
+- One firmware build from the selected [machine list - machines.jsonc](src/builder/config/machines.jsonc)
 - Documentation kept alongside the project
 - A simple workflow with minimal tooling and structure
 

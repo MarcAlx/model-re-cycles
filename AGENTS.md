@@ -10,10 +10,13 @@ Every comment should be in english.
 
 ## Machine order
 
-Machine order is handled in src/builder/config/machine_order.jsonc, stock machines are not reorderable.
-SPEAK follows METL2. CHIPS, MAXSAW, TERRA, and VOSIM follow DX; SOLID follows
-SPEAK. Keep those entries in sync with `NW` and `CHARGES` in
-`src/builder/tools/gen_machines.py` and the machine tables in the manual.
+`src/builder/config/machines.jsonc` selects and orders machines in the
+generated firmware. Comment out an active row to leave that machine out; the
+JSONC reader accepts trailing commas so the last row can be disabled too.
+MACRO and ACID are required by the current builder. Stock machines are not
+reorderable. Keep enabled machine entries in sync with `NW` and `CHARGES` in
+`src/builder/tools/gen_machines.py` and the full default machine tables in the
+manual.
 
 ## Repo structure
 
@@ -80,7 +83,7 @@ MCTE reference patches and the existing builder/patcher split.
 Five Syntakt DSP machines (**SD VINTAGE** / `SDVtg`, **CP VINTAGE** / `CPVtg`,
 **SY TOY** / `SYToy`, **SY BITS** / `SYBit`, **SY SWARM** / `SYSwm`) are
 integrated **in addition to** the 22 MCTE machines, SPEAK from SuperModel, and
-five MODEL27 machines (39 total: 6 stock + 5 Syntakt + 22 MCTE + SPEAK + 5 MODEL27), keeping the two-step JSON
+five MODEL27 machines (39 in the default selection: 6 stock + 5 Syntakt + 22 MCTE + SPEAK + 5 MODEL27), keeping the two-step JSON
 patch workflow with no Elektron bytes stored in the JSON files.
 
 - **Extraction & relocation**: `src/builder/tools/os_dsp.py` unpacks and
@@ -117,8 +120,9 @@ CHIPS, MAXSAW, TERRA, VOSIM, and SOLID are ported from
 compiled by the aggregate generator in `src/builder/tools/gen_machines.py`;
 `src/builder/build.py` invokes that generator to emit the machine JSON patch.
 Keep the machine metadata in `NW` and its CPU estimate in `CHARGES` in sync
-with `src/builder/config/machine_order.jsonc`, the machine tables in the
-manual, and the 39-machine count in README.md. MODEL27's license notices stay
+with the active rows in `src/builder/config/machines.jsonc`, the full
+default machine tables in the manual, and the 39-machine default count in
+README.md. MODEL27's license notices stay
 with the copied source. CHIPS, TERRA, and VOSIM also retain the Plaits or
 Braids license text alongside their source.
 
@@ -131,7 +135,7 @@ bank is `words.json`, which generates the `SP_WORDS` and `SP_NAMES` tables.
 Run `src/builder/tools/machines/speak/gen_tables.sh` to regenerate the tables,
 or pass `--check` to verify they match the JSON. `gen_machines.py` checks this
 consistency before building the aggregate machine patch. The machine is
-registered in `src/builder/config/machine_order.jsonc` immediately after
+registered in `src/builder/config/machines.jsonc` immediately after
 METL2; its four main controls are Voice, Word, Speed, and Articulation. Keep
 the MIT attribution in `README.md` when changing or moving the port.
 

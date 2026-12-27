@@ -2,10 +2,11 @@ from stock import OS
 import argparse
 import json
 import pathlib
+import re
 import sys
 import tempfile
 HERE = pathlib.Path(__file__).resolve().parent
-CONFIG = HERE.parent / 'config' / 'machine_order.jsonc'
+CONFIG = HERE.parent / 'config' / 'machines.jsonc'
 sys.path.insert(0, str(HERE))
 sys.path.insert(0, str(HERE / 'emu'))
 sys.path.insert(0, str(HERE / 'machines' / 'md'))
@@ -56,8 +57,9 @@ def own_ids():
     return {json.loads(p.read_text(encoding='utf-8'))['id'] for p in gm.DEV.glob('24-own-*.json')}
 _MD = {}
 
-def compile_md(md_syx, pay, t9=False, t8=False, md=True):
-    key = (md_syx, pay, t9, t8, False)
+def compile_md(md_syx, pay, t9=False, t8=False, md_names=()):
+    md_names = tuple(md_names)
+    key = (md_syx, pay, t9, t8, md_names)
     at, bss = (pay + MD_AT, pay + (MD_BSS_T8 if t8 else MD_BSS))
     with tempfile.TemporaryDirectory() as d:
         tmp = pathlib.Path(d)
@@ -73,9 +75,11 @@ def compile_md(md_syx, pay, t9=False, t8=False, md=True):
             objs.append(o)
         ld, elf, out = (tmp / 'link.ld', tmp / 'md.elf', tmp / 'md.bin')
         ld.write_text(LINK.format(code=at, bss=bss))
-        mm = (OWN_T9 if t9 else ()) + (OWN_T8 if t8 else ())
-        keep = [x for m in mm for f in (m['update'], render_of(m)) for x in ('-u', f)] + [] + [x for f in PERC_KEEP for x in ('-u', f)]
-        gx.run([gx.CROSS + 'ld', '-T', str(ld), '--gc-sections', '--no-warn-rwx-segments', '-e', render_of(mm[0]), *keep, '-o', str(elf), *map(str, objs)])
+        mm = tuple(m for m in OWN_T9 + OWN_T8 if m['name'] in md_names)
+        perc_keep = PERC_KEEP if t9 else ()
+        keep = [x for m in mm for f in (m['update'], render_of(m)) for x in ('-u', f)] + [x for f in perc_keep for x in ('-u', f)]
+        entry = render_of(mm[0]) if mm else perc_keep[1]
+        gx.run([gx.CROSS + 'ld', '-T', str(ld), '--gc-sections', '--no-warn-rwx-segments', '-e', entry, *keep, '-o', str(elf), *map(str, objs)])
         secs = {}
         for line in gx.run([gx.CROSS + 'objdump', '-h', str(elf)]).splitlines():
             f = line.split()
@@ -188,9 +192,10 @@ def _strip_jsonc_comments(source):
             i += 1
     return ''.join(out)
 
-def load_machine_order():
+def load_machine_config():
     try:
-        data = json.loads(_strip_jsonc_comments(CONFIG.read_text(encoding='utf-8')))
+        source = _strip_jsonc_comments(CONFIG.read_text(encoding='utf-8'))
+        data = json.loads(re.sub(r',\s*([\]}])', r'\1', source))
     except (OSError, json.JSONDecodeError) as e:
         raise SystemExit(f'!! configuration des machines invalide ({CONFIG}) : {e}')
     if not isinstance(data, list):
@@ -210,14 +215,9 @@ def load_machine_order():
         seen.add(key)
         if (kind == 'syntakt' and name not in syn_by_name) or (kind == 'own' and name not in own_available):
             raise SystemExit(f'!! machine inconnue dans {CONFIG} : {kind} {name}')
-    expected_own = own_available
     configured_own = {name for kind, name in seen if kind == 'own'}
-    if configured_own != expected_own:
-        raise SystemExit(f'!! la table {CONFIG} doit contenir chaque machine own exactement une fois; manquantes: {sorted(expected_own - configured_own)}, en trop: {sorted(configured_own - expected_own)}')
-    expected_syn = set(syn_by_name)
-    configured_syn = {name for kind, name in seen if kind == 'syntakt'}
-    if configured_syn != expected_syn:
-        raise SystemExit(f'!! la table {CONFIG} doit contenir chaque machine Syntakt exactement une fois; manquantes: {sorted(expected_syn - configured_syn)}, en trop: {sorted(configured_syn - expected_syn)}')
+    if not {'MACRO', 'ACID'} <= configured_own:
+        raise SystemExit(f'!! MACRO et ACID doivent rester actifs dans {CONFIG}')
     return data
 OWN_BOOT2 = 4096
 EXTRAS = {'MACRO': (('Attack', 'ATK', 0), ('Env Color', 'ENVC', 0), ('Lofi Bits', 'BITS', 0), ('Lofi Rate', 'RATE', 0)), 'ACID': (('Slide Time', 'SLID', 0), ('Filter FM', 'FFM', 0), ('Muffler', 'MUFF', 0), ('Accent', 'ACC', 0)), '909BD': (('Accent', 'ACC', 0), ('Tune Decay', 'TDEC', 0), ('Click', 'CLIK', 0), ('Tone', 'TONE', 0)), '909TM': (('Drive', 'DRV', 0), ('Tune Range', 'TRNG', 0), ('Crush', 'CRSH', 0), ('Drive Tone', 'TONE', 0)), '909RC': (('Drive', 'DRV', 0), ('Clap Tail', 'TAIL', 0), ('Crush', 'CRSH', 0), ('Drive Tone', 'TONE', 0)), '909': (('Accent', 'ACC', 0), ('Range/ Tail', 'TAIL', 0), ('Drift', 'DRFT', 0), ('Tone', 'TONE', 0)), '808BD': (('Drift', 'DRFT', 0), ('Tail', 'TAIL', 0), ('Click', 'CLIK', 0), None), '808HH': (('Metal Tune', 'TUNE', 0), ('Drive', 'DRV', 0), ('Open Closed Filter', 'FILT', 0), ('Accent Level', 'ACC', 0)), '808CY': (('Metal Tune', 'TUNE', 0), ('Drive', 'DRV', 0), ('Decay Curve', 'CURV', 0), ('Accent Level', 'ACC', 0)), '808': (('Metal Tune', 'TUNE', 0), ('Drift', 'DRFT', 0), ('Filter/ Curve', 'FCRV', 0), ('Accent Level', 'ACC', 0)), 'UBSAW': (('Low Cut', 'LCUT', 0), ('Drift', 'DRFT', 0), None, None), '606': (('Drift', 'DRFT', 0), ('Long Decay', 'LONG', 0), ('Sweep', 'SWP', 0), ('Accent Level', 'ACC', 0)), 'SMP': (('Fine', 'FINE', 0), ('Attack', 'ATK', 0), ('Loop Start', 'LPST', 0), ('Drive', 'DRV', 0)), 'GRAN': (('Spread', 'SPRD', 0), ('Window', 'WIN', 0), ('Scan', 'SCAN', 0), ('Reverse', 'REV', 0)), 'WAVE': (('Sub', 'SUB', 0), ('Detune', 'DET', 0), ('Crush', 'CRSH', 0), ('Drive', 'DRV', 0)), 'RUMBL': (('Sweep', 'SWP', 0), ('Sweep Time', 'STIM', 0), ('Rumble Level', 'RLVL', 0), ('Tail Pitch', 'TPIT', 0)), 'VACF': (('Sync', 'SYNC', 0), ('Detune', 'DET', 0), ('Sub', 'SUB', 0), ('Drive', 'DRV', 0)), 'METL2': (('Dent', 'DENT', 0), ('Scrape', 'SCRP', 0), ('Hi Damp', 'HDMP', 0), ('Drive', 'DRV', 0)), 'XMOD': (('Car Wave', 'CWAV', 0), ('Mod Env', 'MENV', 0), ('Detune', 'DET', 0), ('Crush', 'CRSH', 0)), 'GROWL': (('Sub Level', 'SUB', 0), ('Attack', 'ATK', 0), ('Noise', 'NOIS', 0), ('Drive', 'DRV', 0)), 'ATMOS': (('Swell', 'SWEL', 0), ('Air', 'AIR', 0), ('Wobble', 'WOBL', 0), ('Width', 'WIDE', 0)), 'DX': (('Feedback', 'FB', 0), ('Op6 Ratio', 'OP6R', 0), ('Vel Sens', 'VELS', 0), ('Detune', 'DET', 0)), 'BIAS': (('Liquid', 'LIQ', 0), ('Liq Time', 'LQTM', 0), ('Strike', 'STRK', 0), ('Drive', 'DRV', 0)), '707': (('Drift', 'DRFT', 0), ('Long Decay', 'LONG', 0), None, ('Accent Level', 'ACC', 0)), 'MIDI': (('CC A Number', 'CCA#', 0), ('CC B Number', 'CCB#', 0), ('CC C Number', 'CCC#', 0), ('CC D Number', 'CCD#', 0))}
@@ -273,6 +273,8 @@ def cg_defs(m, order):
     return dict(m, defs=tuple(m.get('defs', ())) + (f'CG_N={len(names)}', f'CG_BASE={BASE_LOAD}', f'CG_USB={USB_LOAD}', 'CG_CHARGES=' + ','.join((str(CHARGES[n]) for n in names)), f"CG_EMPTY={len(STOCK_NAMES) + order.index('EMPTY')}", f"PAGE_H={ms['symbols']['page_h']}") + tuple((f'ML_{k}={getattr(machine_list, k)}' for k in ('ROWS', 'Y0', 'DY', 'X_NAME', 'X_ARROW'))))
 
 def build_own(img, repo, md_syx=None, md_data=None, new=NW, hot=None, st_img=None, syntakt_codes=()):
+    selected = {row['name'] for row in load_machine_config() if row['type'] == 'own'}
+    new = tuple(m for m in new if m['name'] in selected)
     sram = any((m['id'] == 'empty' for m in new)) and not syntakt_codes
     if sram:
         (_MD.clear(), _HI.clear(), gac._ACID.clear(), gms._MACRO.clear())
@@ -284,12 +286,19 @@ def _build_own(img, repo, md_syx, md_data, new, elfs, hot, st_img=None, syntakt_
     pay = gs.PAY_ALONE
     gs.set_base(pay)
     lay = se.analyse(st_img, se.generation(syntakt_codes), pay, gs.TABLES_AT)['lay'] if syntakt_codes else None
-    blob, syms, end = compile_md(md_syx, pay, True, True, False)
     recipes = []
-    md = [dict(m, label=m['name'], update=syms[m['update']], render=syms[render_of(m)]) for m in OWN_T9 + OWN_T8]
+    configured = load_machine_config()
+    selected = {row['name'] for row in configured if row['type'] == 'own'}
+    md_defs = tuple(m for m in OWN_T9 + OWN_T8 if m['name'] in selected)
+    compile_t9 = bool(selected & {'909BD', '606', '909', '707'})
+    compile_t8 = bool(selected & {'808BD', '808'})
+    if compile_t9 or compile_t8:
+        blob, syms, end = compile_md(md_syx, pay, compile_t9, compile_t8, (m['name'] for m in md_defs))
+    else:
+        blob, syms, end = b'', {}, pay + MD_AT
+    md = [dict(m, label=m['name'], update=syms[m['update']], render=syms[render_of(m)]) for m in md_defs]
     kx = ()
-    xbm = own_xb()
-    configured = load_machine_order()
+    xbm = tuple(m for m in own_xb() if m['name'] in selected)
     syn_by_name = {m['name']: code for code, m in se.CATALOG.items()}
     order = [row['name'] for row in configured if row['type'] == 'own' or syntakt_codes]
     syntakt_machines = [dict(se.CATALOG[syn_by_name[row['name']]], code=syn_by_name[row['name']]) for row in configured if row['type'] == 'syntakt'] if syntakt_codes else []
@@ -304,6 +313,7 @@ def _build_own(img, repo, md_syx, md_data, new, elfs, hot, st_img=None, syntakt_
                 x += 1
     lists = {k: v for k, v in (*(('MC_RELEASE', 1),), *((('MO_DEF', ','.join(map(str, MIDI_CC))),) if 'MIDI' in rank else ()), ('LN_606', 76 + 5 * rank['606'] + 1 if '606' in rank else 0), ('LN_909', 76 + 5 * rank['909'] + 1 if '909' in rank else 0), ('LN_707', 76 + 5 * rank['707'] + 1 if '707' in rank else 0), ('LN_UB', 76 + 5 * rank['UBSAW'] + 2 if 'UBSAW' in rank else 0), ('LN_SM', 76 + 5 * rank['SMP'] + 2 if 'SMP' in rank else 0), ('LN_DX', 76 + 5 * rank['DX'] if 'DX' in rank else 0), ('LN_DA', 76 + 5 * rank['DX'] + 3 if 'DX' in rank else 0), *((k, 76 + 5 * rank[nm] + j if nm in rank else 0) for k, nm, j in LN_KNOBS), *((k, xnum.get((nm, j), 0)) for k, nm, j in LN_EXTRAS))}
     sv_d = [76 + 5 * rank[nm] + j if nm in rank else -1 for nm, j in (('SMP', 0), ('SMP', 1), ('GRAN', 0), ('GRAN', 3), ('GRAN', 2))] + [xnum.get(('GRAN', 2), -1)] + [76 + 5 * rank['WAVE'] + j if 'WAVE' in rank else -1 for j in range(4)]
+    new = tuple(m for m in NW if m['name'] in selected)
     new = tuple((dict(m, defs=tuple(m.get('defs', ())) + tuple((f'{k}_MACHINE={6 + rank[k]}' for k in ('SMP', 'GRAN', 'WAVE') if k in rank)) + (('MIDI_TICK',) if 'MIDI' in rank else ()) + tuple((f'SV_D{i}={d}' for i, d in enumerate(sv_d)))) if m['id'] == 'smp' else dict(m, defs=tuple(m.get('defs', ())) + tuple((f'{k.upper()}={syms[k]:#x}' for k in PERC_KEEP))) if m['id'] == '606' else dict(cg_defs(m, order), defs=cg_defs(m, order)['defs'] + (('SC_DISABLED',) if syntakt_codes else ())) if m['id'] == 'empty' else dict(m, defs=tuple(m.get('defs', ())) + (f"MIDI_MACH={6 + rank['MIDI']}", 'MO_DEF=' + ','.join(map(str, MIDI_CC)))) if m['id'] == 'midi' else m for m in new))
     hblob, hsyms, hend = compile_hi(pay, macro_shape, shape_b, kx + new, lists, OWN_HI_AT, bool(xbm))
     sc.SC_TAB, sc.SC_END = (sc.SC_TAB0, sc.SC_END0)
@@ -387,12 +397,13 @@ def _build_own(img, repo, md_syx, md_data, new, elfs, hot, st_img=None, syntakt_
     names = [m['label'] for m in all_machines]
     which = ', '.join((f'{n} (machine {first + i + 1})' for i, n in enumerate(names)))
     syn_tag = ('-syntakt-' + '-'.join(syntakt_codes)) if syntakt_codes else ''
-    tid = 'rel' + syn_tag + '-macro-acid' + ''.join(('-' + m['id'] for m in kx)) + '-t9-t8' + ('-xb' if xbm else '') + ''.join(('-' + m['id'] for m in new))
+    md_tag = ('-t9' if compile_t9 else '') + ('-t8' if compile_t8 else '')
+    tid = 'rel' + syn_tag + '-macro-acid' + ''.join(('-' + m['id'] for m in kx)) + md_tag + ('-xb' if xbm else '') + ''.join(('-' + m['id'] for m in new))
     out.update({'id': tid, 'order': 24, 'machine_order': [m['name'] for m in all_machines], 'name': 'Version publique : ' + ', '.join(names), 'description': ['Version publique Modded Cycles Techno Edition (demande de m_reilly, 05/11/2026, notes/112) : ' + which + '.', 'Moteurs Syntakt (OS 1.42 / 1.41) extraits au build/patch de Syntakt_OS1.42.syx ; MACRO compilé comme 25-macro.json ; ' + gac.acid_line() + ' Batteries 909BD, 808BD, 909 (avec un SD), 606, 808 compilées avec -DMC_RELEASE : Accent et Drift à la place de Drive, Grit et Crush (xrel.h).', 'Les nouvelles machines'] + ['dans tools/machines/ (MIT). Régulateur de charge de bridge_engines.c, puis en', 'assembleur (gov_asm). Charge utile compressée (aPLib). Généré par tools/gen_machines.py --own.', gms.gov_asm.NOTE] + (["EMPTY sur les 6 pistes d'un kit neuf (0x4005a79c -> cg_default) et budget de CPU de l'écran MACHINES (tools/machines/empty/cpu_grey.c, appelé par machine-click, ligne CPU Lim ; notes/100).", 'EQ master DJ 3 bandes sur le mix (tools/machines/empty/master_eq.c, notes/101) : étage de sortie 0x40056b38, page des paramètres (dessin, potards), projet (+50..+56 du bloc de réglages) ; couche de GATE de machine-click, NRPN 1:63..1:65 par smp_nrpn.'] if any((m['id'] == 'empty' for m in new)) else []), 'status': 'experimental', 'conflicts': sorted((set() | {'model-tg-st', 'lfo-plus', 'arp'} | own_ids()) - {tid})})
-    own_mm = OWN_T9 + OWN_T8
+    own_mm = md_defs
     sy = {k: f'{msyms[n]:#x}' for k, n in (('macro_update', 'macro_update'), ('macro_render', 'macro_render'), ('braids_render', gm.BRAIDS_RENDER))}
     sy.update({k: f"{acid_['syms'][k]:#x}" for k in ('acid_update', 'acid_render', 'trk')})
-    sy.update({k: f'{syms[k]:#x}' for k in [m['update'] for m in own_mm] + list(dict.fromkeys((render_of(m) for m in own_mm))) + list(PERC_KEEP)})
+    sy.update({k: f'{syms[k]:#x}' for k in [m['update'] for m in own_mm] + list(dict.fromkeys((render_of(m) for m in own_mm))) + (list(PERC_KEEP) if compile_t9 else [])})
     sy.update({k: f'{v:#x}' for k, v in hsyms.items() if k.startswith(('macro_', 'ui_')) or any((k.startswith(m['update'].split('_')[0] + '_') for m in kx + new)) or k.startswith(('sv_', 'nv_', 'sf_', 'mi_', 'cg_', 'eq_', 'sc_', 'fx_', 'fxi_', 'vd_', 'mo_', 'ln_fmt_m0', 'ln_fmt_m1', 'ln_fmt_m2', 'ln_fmt_m3', 'tm_', 'arp', 'scl_'))})
     if new:
         sy.update({k: f'{hsyms[k]:#x}' for k in [h[2] for h in SMP_HOOKS] + SMP_SYMS})
@@ -419,7 +430,7 @@ def main():
     repo = pathlib.Path(args.eurorack).resolve()
     gm.check_sources(repo)
     st_img = os_dsp.dsp_image(args.syntakt) if args.syntakt else None
-    configured = load_machine_order()
+    configured = load_machine_config()
     syn_by_name = {m['name']: code for code, m in se.CATALOG.items()}
     syntakt_codes = tuple(syn_by_name[row['name']] for row in configured if row['type'] == 'syntakt') if args.syntakt else ()
     bad = 0
