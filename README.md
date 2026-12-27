@@ -20,9 +20,9 @@ A firmware mod for the [Elektron Model:Cycles](https://www.elektron.se/explore/m
 
 **Main features**
 
-- **41 machines available**: the six stock Model:Cycles machines, five Syntakt machines (SD VINTAGE, CP VINTAGE, SY TOY, SY BITS, and SY SWARM), and 30 additional machines. These include classic drum voices, acid and growl basses, Braids, virtual-analog and cross-mod engines, 6-operator FM, a supersaw, wave-terrain and VOSIM synthesizers, the Vlvt string ensemble and Monom mono synth, struck physical-model sounds, chiptune synthesis, a formant speech synthesizer with 128 words, a sampler, granular and wavetable engines for your own samples, and a MIDI machine for external gear.
-- **Choose machines for a build**: active rows in [machines.jsonc](src/builder/config/machines.jsonc) set the machine list and order. Comment out a row to exclude that machine; keep MACRO and ACID active. The manual describes the full default list. n.b not all machines may be enabled at once, firmware size is limited.
-- The latest additions include **CHIPS**, **MAXSAW**, **TERRA**, **VOSIM**, **Vlvt**, **Monom**, and **SOLID**: chiptune synthesis, a seven-saw supersaw, wave-terrain and VOSIM formant synthesis, a string ensemble, a monophonic analog-style synth, and struck physical-model sounds.
+- **43 machines available**: the six stock Model:Cycles machines, five Syntakt machines (SD VINTAGE, CP VINTAGE, SY TOY, SY BITS, and SY SWARM), and 32 additional machines. These include classic drum voices, acid and growl basses, Braids, virtual-analog and cross-mod engines, 6-operator FM, a supersaw, wave-terrain and VOSIM synthesizers, the Vlvt string ensemble, Monom mono synth, Shadow pulsar/granular synth and ELDER wavetable synth, struck physical-model sounds, chiptune synthesis, a formant speech synthesizer with 128 words, a sampler, granular and wavetable engines for your own samples, and a MIDI machine for external gear.
+- **Choose machines for a build**: active rows in [machines.jsonc](src/builder/config/machines.jsonc) set the machine list and order. Comment out a row to exclude that machine; keep MACRO and ACID active. The manual describes the full machine catalog. n.b not all machines may be enabled at once, firmware size is limited.
+- The latest additions include **CHIPS**, **MAXSAW**, **TERRA**, **VOSIM**, **Vlvt**, **Monom**, **Shadow**, **ELDER**, and **SOLID**: chiptune synthesis, a seven-saw supersaw, wave-terrain and VOSIM formant synthesis, a string ensemble, a monophonic analog-style synth, a pulsar/granular synthesizer, a wavetable synth, and struck physical-model sounds.
 - **Track and master processing**: a filter and insert effect on every track, sidechain, master DJ EQ, and six-channel USB audio.
 - **Performance and playability tools**: a second LFO per track, LFO polarity switch, Turing Machine LFO waves, and an arpeggiator with chords, gate, and latch.
 - **Interface and monitoring changes**: CPU monitor and budget, plus quality-of-life improvements to the screens.
@@ -82,7 +82,7 @@ If a Model:Cycles ever stops starting, it can always be recovered from its start
 
 1. Investigate the failure at the end of `./scripts/test.sh`. n.b original MCTE also fails in digiemu `Check Firmware`.
 
-2. Porting machines from other mods
+~~2. Porting machines from other mods~~
 
 3. Bringing new machines, first to come Noisier (a noise engine)
 
@@ -111,6 +111,6 @@ This repository's original files use Apache License 2.0; see [LICENSE](LICENSE).
 | [T707](src/builder/tools/machines/t707/LICENSE) | Modded Cycles contributors | MIT | [Modded-Cycles](https://github.com/18nelli18/Modded-Cycles) |
 | [model909](src/builder/tools/machines/t9/LICENSE-model909) | DMDaudio | MIT | [GitHub](https://github.com/DMDaudio/model909) |
 | [bias](src/builder/tools/machines/bias/LICENSE) | 100demons | MIT | [GitHub](https://github.com/100demons/bias) |
-| SuperModel machine: Speak | AveyCole and contributors | MIT | [SuperModel](https://github.com/AveyCole/Supermodel) |
+| SuperModel machine: Speak, Shadow and ELDER | AveyCole and contributors | MIT | [SuperModel](https://github.com/AveyCole/Supermodel) |
 | [MODEL27 machines: CHIPS, MAXSAW, TERRA, VOSIM and SOLID](src/builder/tools/machines/solid/LICENSE) | durchgemacht and contributors | MIT | [model27](https://github.com/durchgemacht/model27) |
-| [Vlvt](src/builder/tools/machines/vlvt/LICENSE) and [Monom](src/builder/tools/machines/monom/LICENSE) | PPPCCC / gialloinfuso | MIT | [PPPCCC M:C Mods](https://github.com/gialloinfuso/PPPCCC-M-S-Mods) |
+| [PPPCCC machines: Vlvt and Monom](src/builder/tools/machines/monom/LICENSE) | PPPCCC / gialloinfuso | MIT | [PPPCCC M:C Mods](https://github.com/gialloinfuso/PPPCCC-M-S-Mods) |

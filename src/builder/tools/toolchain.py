@@ -21,4 +21,10 @@ HOOK_OLD = OS('b2:8:02baba67a7ec7d7b')
 RENDER_TAB, UPDATE_TAB = (1074890256, 1074890280)
 
 def run(cmd, **kw):
-    return subprocess.run(cmd, check=True, capture_output=True, text=True, **kw).stdout
+    try:
+        return subprocess.run(cmd, check=True, capture_output=True, text=True, **kw).stdout
+    except subprocess.CalledProcessError as e:
+        detail = (e.stderr or e.stdout or '').strip()
+        if detail:
+            raise RuntimeError(f"!! commande échouée ({e.returncode}) : {' '.join(map(str, cmd))}\n{detail}") from e
+        raise

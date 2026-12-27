@@ -82,8 +82,8 @@ MCTE reference patches and the existing builder/patcher split.
 
 Five Syntakt DSP machines (**SD VINTAGE** / `SDVtg`, **CP VINTAGE** / `CPVtg`,
 **SY TOY** / `SYToy`, **SY BITS** / `SYBit`, **SY SWARM** / `SYSwm`) are
-integrated **in addition to** the 22 MCTE machines, SPEAK from SuperModel, and
-five MODEL27 machines and two PPPCCC machines (41 in the default selection: 6 stock + 5 Syntakt + 22 MCTE + SPEAK + 5 MODEL27 + Vlvt + Monom), keeping the two-step JSON
+integrated **in addition to** the 22 MCTE machines, SPEAK, Shadow and ELDER from SuperModel,
+five MODEL27 machines and two PPPCCC machines (43 in the full machine catalog: 6 stock + 5 Syntakt + 22 MCTE + 3 SuperModel + 5 MODEL27 + Vlvt + Monom), keeping the two-step JSON
 patch workflow with no Elektron bytes stored in the JSON files.
 
 - **Extraction & relocation**: `src/builder/tools/os_dsp.py` unpacks and
@@ -121,7 +121,7 @@ compiled by the aggregate generator in `src/builder/tools/gen_machines.py`;
 `src/builder/build.py` invokes that generator to emit the machine JSON patch.
 Keep the machine metadata in `NW` and its CPU estimate in `CHARGES` in sync
 with the active rows in `src/builder/config/machines.jsonc`, the full
-default machine tables in the manual, and the 41-machine default count in
+default machine tables in the manual, and the 43-machine catalog count in
 README.md. MODEL27's license notices stay
 with the copied source. CHIPS, TERRA, and VOSIM also retain the Plaits or
 Braids license text alongside their source.
@@ -135,6 +135,10 @@ Vlvt and Monom are registered immediately after VOSIM in
 compiles them into the aggregate machine patch. Keep their `NW` metadata and
 `CHARGES` estimates aligned with the machine order, README, and manual. Their
 MIT license copies stay with both machines: `src/builder/tools/machines/vlvt/LICENSE` and `src/builder/tools/machines/monom/LICENSE`.
+
+## SuperModel machines
+
+SPEAK, Shadow and ELDER are ported from `references/SuperModel/tools/machines/` into matching folders under `src/builder/tools/machines/`. `src/builder/tools/gen_machines.py` compiles their C sources as part of the aggregate patch. ELDER is the project display name for the original `junior` source; `junior.c` defaults its `JR_NAME` to `ELDER`. Keep their active rows after Monom in `src/builder/config/machines.jsonc`, the `NW` and `CHARGES` metadata, README counts and manual tables aligned. The README license table credits these SuperModel engines to AveyCole and contributors under MIT.
 
 ## SPEAK machine
 

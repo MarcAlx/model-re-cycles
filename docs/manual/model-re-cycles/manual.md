@@ -1,11 +1,11 @@
 # Introduction
 
-model:re:cycles turns the Model:Cycles into a 41-machine instrument: 35 new machines next to
+model:re:cycles turns the Model:Cycles into a 43-machine instrument: 37 new machines next to
 Elektron's six, from circuit-modelled 909, 808 and 606 drums and 707 percussion to acid and FM basses, pads and a sampler, with a filter and
 an insert effect on every track, four extra parameters per machine, a sidechain, a master EQ, switchable 6-channel USB
 audio, and a MIDI machine that plays your other gear from the sequencer.
 
-This manual documents the full default machine list. The generated firmware's
+This manual documents the full machine catalog, including machines disabled in the current config. The generated firmware's
 machine selection and order come from active rows in
 `src/builder/config/machines.jsonc`; commenting out a row removes that
 machine and renumbers the following machines. MACRO and ACID are required.
@@ -16,7 +16,7 @@ The firmware is based on Elektron’s Model:Cycles OS 1.13 and adds the followin
 
 | Mod | What you get | Where |
 | --- | --- | --- |
-| **35 added machines** | SD VINTAGE, CP VINTAGE, SY TOY, SY BITS and SY SWARM, plus RUMBL, 808BD, 909BD, 606, 707, 808, 909, BIAS, ACID, GROWL, MACRO, VACF, XMOD, UBSAW, DX, CHIPS, MAXSAW, TERRA, VOSIM, Vlvt, Monom, ATMOS, METL2, SPEAK, SOLID, SAMPLER, GRANULAR, WAVETABLE, EMPTY and MIDI, after Elektron's six (41 in total). | Ch. 6 |
+| **37 added machines** | SD VINTAGE, CP VINTAGE, SY TOY, SY BITS and SY SWARM, plus RUMBL, 808BD, 909BD, 606, 707, 808, 909, BIAS, ACID, GROWL, MACRO, VACF, XMOD, UBSAW, DX, CHIPS, MAXSAW, TERRA, VOSIM, Vlvt, Monom, Shadow, ELDER, ATMOS, METL2, SPEAK, SOLID, SAMPLER, GRANULAR, WAVETABLE, EMPTY and MIDI, after Elektron's six (43 in total). | Ch. 6 |
 | **Machine selection** | A MACHINES list with each machine's icon and name; press LEVEL/DATA to load (Mch Clk); machines that would overload the CPU are greyed out. | Ch. 3, 8 |
 | **Knob layer** | Double-tap PUNCH and the knobs play the extras, the filter and the insert FX; the PUNCH LED blinks. Punch itself moves to a long press. | Ch. 3, 8 |
 | **Extra parameters** | Up to four more parameters per added machine, on the knob layer's PITCH / DECAY / COLOR / SHAPE. The drum machines get Accent and Drift, after the real 909, 808 and 606. | Ch. 5 |
@@ -61,7 +61,7 @@ official OS update.
 > To go back to the stock firmware, send Elektron's official OS 1.13 file the same way.
 
 > Projects saved on this firmware open on the official OS without crashing, but not everything comes with them.
-**Before going back, set every track that uses an added machine (7–41, EMPTY included) to one of the six original
+**Before going back, set every track that uses an added machine (7–43, EMPTY included) to one of the six original
 machines, and save the project.** Otherwise:
 > **A track on an added machine** plays CHORD with the wrong settings; the MACHINES screen shows *Error* and the knobs do nothing. Turn LEVEL/DATA on the MACHINES screen: the track lands on CHORD with its own settings, and you can pick any original machine from there.
 > **A project started on this firmware** has EMPTY on all six tracks, so on the official OS all six show *Error* until you change them.
@@ -97,7 +97,7 @@ added machine.
 | Layer + `CHANCE` | Every track | Insert FX Amount, 0–127 (CC 28). |
 | Layer + `VOL + DIST` | Every track | Attack: a fade-in on every note, 0 = off to 2 s (CC 29). |
 | `MACHINES` held + any of the knobs above | Any track | The same parameters as the layer, while MACHINES is held. |
-| `MACHINES` | Any track | Opens the MACHINES list; turn LEVEL/DATA to choose one of 41 machines. |
+| `MACHINES` | Any track | Opens the MACHINES list; turn LEVEL/DATA to choose one of 43 machines. |
 | `LEVEL/DATA` (press) | MACHINES list, Mch Clk ON | Loads the machine under the “>” and closes the list. Turning alone only moves the cursor; the loaded machine keeps its box. |
 | Knobs while the MACHINES list is open | Knb Lyr MACH | The layer's parameters. Press MACHINES to leave. |
 | Hold trig + `LEVEL/DATA` | MACHINES list | Locks a machine on that trig (stock behaviour; the locked line is framed). |
@@ -126,7 +126,7 @@ added machine.
 | Hold trig + `PAGE` | Sequencer stopped or paused | Trig preview: that step plays; the page does not turn. |
 | Hold `FUNC` at power-on, then `TRIG 4` | Startup | Startup menu, OS UPGRADE over MIDI IN (recovery). |
 
-## The 41 machines
+## The 43 machines
 
 | # | Machine | Type |
 | --- | --- | --- |
@@ -162,15 +162,17 @@ added machine.
 | 30 | VOSIM | Synth |
 | 31 | Vlvt | String ensemble |
 | 32 | Monom | Monophonic synth |
-| 33 | ATMOS | Pad |
-| 34 | METL2 | Organic |
-| 35 | SPEAK | Voice |
-| 36 | SOLID | Physical model |
-| 37 | SAMPLER | Sample |
-| 38 | GRANULAR | Sample |
-| 39 | WAVETABLE | Sample |
-| 40 | EMPTY | Utility |
-| 41 | MIDI | Utility |
+| 33 | Shadow | Pulsar / granular synth |
+| 34 | ELDER | Wavetable synth |
+| 35 | ATMOS | Pad |
+| 36 | METL2 | Organic |
+| 37 | SPEAK | Voice |
+| 38 | SOLID | Physical model |
+| 39 | SAMPLER | Sample |
+| 40 | GRANULAR | Sample |
+| 41 | WAVETABLE | Sample |
+| 42 | EMPTY | Utility |
+| 43 | MIDI | Utility |
 
 ## Main knobs of the added machines
 
@@ -204,15 +206,17 @@ The stock machines (1–6) keep Elektron's knobs. CC numbers are those the Model
 | 30 | **VOSIM** | F1 | F2 | Follow | Window |
 | 31 | **Vlvt** | Octave Mix | Chord | Tone | Ensemble |
 | 32 | **Monom** | Wave | Timbre | Sub Osc | Drive |
-| 33 | **ATMOS** | Color | Chord | Drift | Space |
-| 34 | **METL2** | Struct | Bright | Position | Exciter |
-| 35 | **SPEAK** | Voice | Word | Speed | Articulation |
-| 36 | **SOLID** | Bright | Body | Pickup | Exciter |
-| 37 | **SAMPLER** | Start | End | Mode | Lofi |
-| 38 | **GRANULAR** | Position | Size | Density | Spray |
-| 39 | **WAVETABLE** | Position | Warp | Env | Env Speed |
-| 40 | **EMPTY** |  |  |  |  |
-| 41 | **MIDI** | CC A | CC B | CC C | CC D |
+| 33 | **Shadow** | Grain | Density | Spread | Chaos |
+| 34 | **ELDER** | Wave | Warp | Noise | Motion |
+| 35 | **ATMOS** | Color | Chord | Drift | Space |
+| 36 | **METL2** | Struct | Bright | Position | Exciter |
+| 37 | **SPEAK** | Voice | Word | Speed | Articulation |
+| 38 | **SOLID** | Bright | Body | Pickup | Exciter |
+| 39 | **SAMPLER** | Start | End | Mode | Lofi |
+| 40 | **GRANULAR** | Position | Size | Density | Spray |
+| 41 | **WAVETABLE** | Position | Warp | Env | Env Speed |
+| 42 | **EMPTY** |  |  |  |  |
+| 43 | **MIDI** | CC A | CC B | CC C | CC D |
 
 ## Extra parameters of the added machines
 
@@ -237,13 +241,15 @@ Double-tap PUNCH for the knob layer and turn the knob (or hold MACHINES and turn
 | 26 | **DX** | Feedback `FB` | Op6 Ratio `OP6R` | Vel Sens `VELS` | Detune `DET` |
 | 31 | **Vlvt** | Strum Time `STIM` | Strum Pattern `SPAT` | — | — |
 | 32 | **Monom** | Glide `GLID` | Noise `NOIS` | — | — |
-| 33 | **ATMOS** | Swell `SWEL` | Air `AIR` | Wobble `WOBL` | Width `WIDE` |
-| 34 | **METL2** | Dent `DENT` | Scrape `SCRP` | Hi Damp `HDMP` | Drive `DRV` |
-| 37 | **SAMPLER** | Fine `FINE` | Attack `ATK` | Loop Start `LPST` | Drive `DRV` |
-| 38 | **GRANULAR** | Spread `SPRD` | Window `WIN` | Scan `SCAN` | Reverse `REV` |
-| 39 | **WAVETABLE** | Sub `SUB` | Detune `DET` | Crush `CRSH` | Drive `DRV` |
-| 40 | **EMPTY** | — | — | — | — |
-| 41 | **MIDI** | CC A Number `CCA#` | CC B Number `CCB#` | CC C Number `CCC#` | CC D Number `CCD#` |
+| 33 | **Shadow** | — | — | — | — |
+| 34 | **ELDER** | — | — | — | — |
+| 35 | **ATMOS** | Swell `SWEL` | Air `AIR` | Wobble `WOBL` | Width `WIDE` |
+| 36 | **METL2** | Dent `DENT` | Scrape `SCRP` | Hi Damp `HDMP` | Drive `DRV` |
+| 39 | **SAMPLER** | Fine `FINE` | Attack `ATK` | Loop Start `LPST` | Drive `DRV` |
+| 40 | **GRANULAR** | Spread `SPRD` | Window `WIN` | Scan `SCAN` | Reverse `REV` |
+| 41 | **WAVETABLE** | Sub `SUB` | Detune `DET` | Crush `CRSH` | Drive `DRV` |
+| 42 | **EMPTY** | — | — | — | — |
+| 43 | **MIDI** | CC A Number `CCA#` | CC B Number `CCB#` | CC C Number `CCC#` | CC D Number `CCD#` |
 
 # Everyday use
 
@@ -253,8 +259,8 @@ The screens you meet all the time: the MACHINES list, the sound browser and the 
 
 Select a track and press `MACHINES`. The screen shows the machine's small icon on the left
 (K, S, M, P, T, C, or the bars, saw-teeth, waves and static icons of the added types), four machine names on the right
-with a “>” in front of the selected one, arrows at the right edge, and a counter (for example 09/41) in the title
-bar. Turn `LEVEL/DATA` to move through the 41 machines; the arrows go hollow at either end.
+with a “>” in front of the selected one, arrows at the right edge, and a counter (for example 09/43) in the title
+bar. Turn `LEVEL/DATA` to move through the 43 machines; the arrows go hollow at either end.
 
 **Click to load (Mch Clk ON, the default).** Turning LEVEL/DATA only moves the “>”; the machine that is
 loaded keeps its line in an inverted box. **Press LEVEL/DATA** to load the machine under the “>”, and the screen
@@ -933,7 +939,35 @@ Monom is a warm, monophonic lead and bass voice inspired by classic analog synth
 
 Try SAW with a little sub for a bass, PWM for a moving lead, or RING with the track filter opened for a brighter, more metallic tone. PUNCH and the amp envelope work as they do on TONE.
 
-### 33 ATMOS Pad
+### 33 Shadow Pulsar synth
+
+Shadow is a pulsar and granular noise synth inspired by Opal Dust by Fors. It layers up to three windowed grain streams; spread enables the additional detuned streams. Select Shadow in MACHINES, then shape it with the four main knobs:
+
+| Control | What it does |
+| --- | --- |
+| COLOR | Grain sets the grain pitch ratio. |
+| SHAPE | Density sets how often a new grain starts. |
+| SWEEP | Spread adds two detuned grain streams around the center stream. |
+| CONTOUR | Chaos varies each grain's pitch. |
+| PUNCH | Adds distortion and a ratcheting attack. |
+
+PITCH and FINE tune the sound, DECAY controls its native decay, and GATE works as on the other added synths.
+
+### 34 ELDER Wavetable synth
+
+ELDER is an original synth inspired by Junior by Fors. Select ELDER in MACHINES and start with Wave, Warp, Noise and Motion at 0 and Decay at 50.
+
+| Control | What it does |
+| --- | --- |
+| COLOR | Wave selects and morphs the oscillator wave bank. |
+| SHAPE | Warp changes the wave width, fold, wrap or scan. |
+| SWEEP | Noise balances the oscillator against its noise source. |
+| CONTOUR | Motion selects static, vibrato, PWM, wave sequence, arpeggio, percussion or glitch modulation. |
+| PUNCH | Adds a detuned second oscillator. |
+
+PITCH, DECAY, Gate and Fine remain available.
+
+### 35 ATMOS Pad
 
 A dark pad: a 4-note chord of detuned saw pairs under a dark low-pass that drifts slowly at random, with its own diffuse plate tail, nothing above about 7 kHz. Own envelope: DECAY is the release (127 = holds). GATE on = a drone with no trigs while the sequencer plays (STOP releases it, PLAY starts it again).
 
@@ -956,7 +990,7 @@ With COLOR, Air and SWEEP all at 127 it is bright and hissy by design (white noi
 
 Source: original code (MIT); plate after Jon Dattorro's published figure · CPU 10.2 / 16.5 % of a block (defaults / charge)
 
-### 34 METL2 Metal
+### 36 METL2 Metal
 
 Modal metal: a mallet or noise exciter into 8 damped resonators whose ratios morph across six materials. Its own envelopes: DECAY = damping, the lowest mode ringing 50 ms to 10 s.
 
@@ -973,7 +1007,7 @@ Modal metal: a mallet or noise exciter into 8 damped resonators whose ratios mor
 
 Source: After the modal resonators of Rings and Plaits by Émilie Gillet (MIT); written from scratch · CPU 6.5 / 9.0 % of a block (defaults / charge)
 
-### 35 SPEAK Voice
+### 37 SPEAK Voice
 
 A formant speech synthesizer that turns a sequence of trigs into short spoken phrases. It has an original bank of 128 words and uses no Texas Instruments speech ROM, code, or samples. The voice runs at an 8 kHz formant rate and is interpolated to the Model:Cycles 48 kHz audio rate.
 
@@ -1124,7 +1158,7 @@ The full word bank, with the index used by SHAPE:
 
 Source: Speak machine port from SuperModel (MIT); original word pronunciations and formant synthesis.
 
-### 36 SOLID Physical model
+### 38 SOLID Physical model
 
 SOLID is a struck resonant body with eight overtones. SHAPE moves continuously from string through drum skin, marimba bar, metal bar and bell to glass, blending neighboring bodies in between. CONTOUR chooses the exciter: a mallet, a short noise burst under a hard mallet, or sustained noise. COLOR changes brightness and SWEEP moves the pickup point on the body.
 
@@ -1140,7 +1174,7 @@ PITCH, the trig note and FINE set the pitch. Velocity sets level and, with the m
 
 Source: SOLID, model27 (MIT) · Plaits is not used by this machine.
 
-### 37 SAMPLER Sample
+### 39 SAMPLER Sample
 
 Plays a sample you sent with Elektron Transfer (see Sampling). One sample per track, up to about 71 s. PITCH transposes (64 = as recorded) and so does the trig note (C4 = as recorded), −48 to +36 semitones. DECAY, GATE and PUNCH: the OS amp envelope, as on TONE. Start, End and Loop Start follow the knobs while a note plays, as on the Model:Samples: turn them and you hear it at once (a jump in the playback can click).
 
@@ -1157,7 +1191,7 @@ Plays a sample you sent with Elektron Transfer (see Sampling). One sample per tr
 
 Source: original sampler; sample transfer after Model-TG (MIT) · CPU 2.6 / 4.5 % of a block (defaults / charge)
 
-### 38 GRANULAR Sample
+### 40 GRANULAR Sample
 
 Granular playback of the track's sample: up to 8 grains under a Hann-shaped window. DECAY, GATE and PUNCH: the OS amp envelope (the windows shape the grains, the envelope shapes the note).
 
@@ -1174,7 +1208,7 @@ Granular playback of the track's sample: up to 8 grains under a Hann-shaped wind
 
 Source: original granular engine · CPU 4.5 / 8.0 % of a block (defaults / charge)
 
-### 39 WAVETABLE Sample
+### 41 WAVETABLE Sample
 
 Turns the track's sample into a wavetable: frames of 2,048 samples, one period per frame (a short sample is one frame). The phase restarts on each trig. DECAY, GATE and PUNCH: the OS amp envelope.
 
@@ -1191,7 +1225,7 @@ Turns the track's sample into a wavetable: frames of 2,048 samples, one period p
 
 Source: original wavetable engine · CPU 3.3 / 6.0 % of a block (defaults / charge)
 
-### 40 EMPTY Utility
+### 42 EMPTY Utility
 
 Silence, at almost no CPU. A new project (or a cleared kit) puts EMPTY on all six tracks, so you start with the whole CPU budget free; pick the machines you want from there.
 
@@ -1203,7 +1237,7 @@ Its charge is 0, so it is never greyed out.
 
 Source: original code (MIT) · CPU 0.4 / 0 % of a block (defaults / charge)
 
-### 41 MIDI Utility
+### 43 MIDI Utility
 
 
 | Control | Parameter | Default | What it does |
@@ -1462,7 +1496,7 @@ The stock Model:Cycles OS ignores every NRPN it receives. This firmware takes th
 
 | Parameter | CC | Parameter | CC |
 | --- | --- | --- | --- |
-| Machine (1–41) | 70 | Track Level | 95 |
+| Machine (1–43) | 70 | Track Level | 95 |
 | Pitch | 65 | Volume + Dist | 7 |
 | Decay | 80 | Pan | 10 |
 | Color / Shape / Sweep / Contour | 16 / 17 / 18 / 19 | Delay send / Reverb send | 12 / 13 |
@@ -1519,15 +1553,17 @@ DX 10.5 %, ATMOS 16.5 %.
 | 30 | **VOSIM** | ≈ 2.9 % | 3.0 % |
 | 31 | **Vlvt** | not measured | 8.0 % provisional |
 | 32 | **Monom** | not measured | 9.5 % provisional |
-| 33 | **ATMOS** | 10.2 % | 16.5 % |
-| 34 | **METL2** | 6.5 % | 9.0 % |
-| 35 | **SPEAK** | not measured | 15 % guard (provisional) |
-| 36 | **SOLID** | ≈ 3.5 % | 9.0 % |
-| 37 | **SAMPLER** | 2.6 % | 4.5 % |
-| 38 | **GRANULAR** | 4.5 % | 8.0 % |
-| 39 | **WAVETABLE** | 3.3 % | 6.0 % |
-| 40 | **EMPTY** | 0.4 % | 0 % |
-| 41 | **MIDI** | 0.4 % | 0 % |
+| 33 | **Shadow** | not measured | 15 % provisional |
+| 34 | **ELDER** | not measured | 13 % provisional |
+| 35 | **ATMOS** | 10.2 % | 16.5 % |
+| 36 | **METL2** | 6.5 % | 9.0 % |
+| 37 | **SPEAK** | not measured | 15 % guard (provisional) |
+| 38 | **SOLID** | ≈ 3.5 % | 9.0 % |
+| 39 | **SAMPLER** | 2.6 % | 4.5 % |
+| 40 | **GRANULAR** | 4.5 % | 8.0 % |
+| 41 | **WAVETABLE** | 3.3 % | 6.0 % |
+| 42 | **EMPTY** | 0.4 % | 0 % |
+| 43 | **MIDI** | 0.4 % | 0 % |
 | Added on top | Cost per track |
 | --- | --- |
 | Filter | LP / HP / BP 1.2 %, LP24 / HP24 1.7 % per filtered track; OFF costs nothing |
