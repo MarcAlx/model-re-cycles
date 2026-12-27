@@ -20,9 +20,9 @@ A firmware mod for the [Elektron Model:Cycles](https://www.elektron.se/explore/m
 
 **Main features**
 
-- **39 machines availables**: the six stock Model:Cycles machines, five Syntakt machines (SD VINTAGE, CP VINTAGE, SY TOY, SY BITS, and SY SWARM), and 28 additional machines. These include classic drum voices, acid and growl basses, Braids, virtual-analog and cross-mod engines, 6-operator FM, a supersaw, wave-terrain and VOSIM synthesizers, struck physical-model sounds, chiptune synthesis, a formant speech synthesizer with 128 words, a sampler, granular and wavetable engines for your own samples, and a MIDI machine for external gear.
-- **Choose machines for a build**: active rows in [machines.jsonc]((src/builder/config/machines.jsonc)) set the machine list and order. Comment out a row to exclude that machine; keep MACRO and ACID active. The manual describes the full default list. n.b not all machines may be enabled at once, firmware size is limited.
-- The latest five additions are **CHIPS**, **MAXSAW**, **TERRA**, **VOSIM**, and **SOLID**: chiptune synthesis, a seven-saw supersaw, wave-terrain synthesis, a VOSIM formant oscillator, and struck physical-model sounds.
+- **41 machines available**: the six stock Model:Cycles machines, five Syntakt machines (SD VINTAGE, CP VINTAGE, SY TOY, SY BITS, and SY SWARM), and 30 additional machines. These include classic drum voices, acid and growl basses, Braids, virtual-analog and cross-mod engines, 6-operator FM, a supersaw, wave-terrain and VOSIM synthesizers, the Vlvt string ensemble and Monom mono synth, struck physical-model sounds, chiptune synthesis, a formant speech synthesizer with 128 words, a sampler, granular and wavetable engines for your own samples, and a MIDI machine for external gear.
+- **Choose machines for a build**: active rows in [machines.jsonc](src/builder/config/machines.jsonc) set the machine list and order. Comment out a row to exclude that machine; keep MACRO and ACID active. The manual describes the full default list. n.b not all machines may be enabled at once, firmware size is limited.
+- The latest additions include **CHIPS**, **MAXSAW**, **TERRA**, **VOSIM**, **Vlvt**, **Monom**, and **SOLID**: chiptune synthesis, a seven-saw supersaw, wave-terrain and VOSIM formant synthesis, a string ensemble, a monophonic analog-style synth, and struck physical-model sounds.
 - **Track and master processing**: a filter and insert effect on every track, sidechain, master DJ EQ, and six-channel USB audio.
 - **Performance and playability tools**: a second LFO per track, LFO polarity switch, Turing Machine LFO waves, and an arpeggiator with chords, gate, and latch.
 - **Interface and monitoring changes**: CPU monitor and budget, plus quality-of-life improvements to the screens.
@@ -112,3 +112,4 @@ This repository's original files use Apache License 2.0; see [LICENSE](LICENSE).
 | [bias](src/builder/tools/machines/bias/LICENSE) | 100demons | MIT | [GitHub](https://github.com/100demons/bias) |
 | SuperModel machine: Speak | AveyCole and contributors | MIT | [SuperModel](https://github.com/AveyCole/Supermodel) |
 | [MODEL27 machines: CHIPS, MAXSAW, TERRA, VOSIM and SOLID](src/builder/tools/machines/solid/LICENSE) | durchgemacht and contributors | MIT | [model27](https://github.com/durchgemacht/model27) |
+| [Vlvt](src/builder/tools/machines/vlvt/LICENSE) and [Monom](src/builder/tools/machines/monom/LICENSE) | PPPCCC / gialloinfuso | MIT | [PPPCCC M:C Mods](https://github.com/gialloinfuso/PPPCCC-M-S-Mods) |

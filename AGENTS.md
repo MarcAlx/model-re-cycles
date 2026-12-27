@@ -83,7 +83,7 @@ MCTE reference patches and the existing builder/patcher split.
 Five Syntakt DSP machines (**SD VINTAGE** / `SDVtg`, **CP VINTAGE** / `CPVtg`,
 **SY TOY** / `SYToy`, **SY BITS** / `SYBit`, **SY SWARM** / `SYSwm`) are
 integrated **in addition to** the 22 MCTE machines, SPEAK from SuperModel, and
-five MODEL27 machines (39 in the default selection: 6 stock + 5 Syntakt + 22 MCTE + SPEAK + 5 MODEL27), keeping the two-step JSON
+five MODEL27 machines and two PPPCCC machines (41 in the default selection: 6 stock + 5 Syntakt + 22 MCTE + SPEAK + 5 MODEL27 + Vlvt + Monom), keeping the two-step JSON
 patch workflow with no Elektron bytes stored in the JSON files.
 
 - **Extraction & relocation**: `src/builder/tools/os_dsp.py` unpacks and
@@ -121,10 +121,20 @@ compiled by the aggregate generator in `src/builder/tools/gen_machines.py`;
 `src/builder/build.py` invokes that generator to emit the machine JSON patch.
 Keep the machine metadata in `NW` and its CPU estimate in `CHARGES` in sync
 with the active rows in `src/builder/config/machines.jsonc`, the full
-default machine tables in the manual, and the 39-machine default count in
+default machine tables in the manual, and the 41-machine default count in
 README.md. MODEL27's license notices stay
 with the copied source. CHIPS, TERRA, and VOSIM also retain the Plaits or
 Braids license text alongside their source.
+
+## PPPCCC machines
+
+Vlvt and Monom are registered immediately after VOSIM in
+`src/builder/config/machines.jsonc`. Their DSP sources are in
+`src/builder/tools/machines/vlvt/vlvt.c` and
+`src/builder/tools/machines/monom/monom.c`; `src/builder/tools/gen_machines.py`
+compiles them into the aggregate machine patch. Keep their `NW` metadata and
+`CHARGES` estimates aligned with the machine order, README, and manual. Their
+MIT license copies stay with both machines: `src/builder/tools/machines/vlvt/LICENSE` and `src/builder/tools/machines/monom/LICENSE`.
 
 ## SPEAK machine
 
@@ -144,7 +154,7 @@ Typical workflow:
 1. Put the official Model:Cycles OS 1.13 (`model-cycles_OS1.13.syx`) and
    Syntakt OS 1.42 (`Syntakt_OS1.42.syx`) in `tools/official-firmwares/`.
 2. Run `./scripts/build.sh` to generate JSON patches, including the five
-   MODEL27 machines through `src/builder/tools/gen_machines.py`.
+   MODEL27 machines and Vlvt / Monom through `src/builder/tools/gen_machines.py`.
 3. Run `./scripts/patch.sh` to create `output/syx/model-re-cycles.syx`.
 4. Run `./scripts/test.sh` to boot the resulting firmware in digiemu.
 

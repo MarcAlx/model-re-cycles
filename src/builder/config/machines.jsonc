@@ -45,6 +45,8 @@
   //{ "type": "own", "name": "DX" },
   //{ "type": "own", "name": "TERRA" },//heavy one
   { "type": "own", "name": "VOSIM" },
+  { "type": "own", "name": "Vlvt" },
+  { "type": "own", "name": "Monom" },
 
   /// pad
   { "type": "own", "name": "ATMOS" },
