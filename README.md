@@ -2,7 +2,7 @@
 
 ![Boot screen with the version at the top right](./docs/manual/model-re-cycles/img/boot-screen.png)
 
-A firmware mod for the [Elektron Model:Cycles](https://www.elektron.se/explore/modelcycles), adding machines and effects and changing parts of the user interface. Check the full manual [here](./docs/manual/model-re-cycles/manual.md). The project extends the instrument without trying to include every possible feature.
+A firmware mod for the [Elektron Model:Cycles](https://www.elektron.se/explore/modelcycles), adding machines and effects and changing parts of the user interface. Check the full manual [here](./docs/manual/model-re-cycles/manual.md). The Model:Cycles is already a capable instrument. This project extends it without trying to port every feature that could be ported.
 
 **This project is unofficial and is not endorsed by [Elektron](https://www.elektron.se). Official firmware files and pre-built `.syx` files are not stored in this repository.**
 
@@ -10,9 +10,9 @@ A firmware mod for the [Elektron Model:Cycles](https://www.elektron.se/explore/m
 > Work in progress / experimental:
 > - Features may be incomplete or behave unexpectedly. The firmware has only been tested in digiemu and may not be reliable enough for live performance.
 > - Machine order is subject to change between versions which may broke your project. 
-> - Machine availability is subject to change between versions which may broke your project. 
-> - Firmware has only been tested in digiemu and may be unstable or incomplete. 
+> - Machine availability is subject to change between versions which may broke your project.
 > - Use it at your own risk: installing modified firmware may void your warranty. Elektron may not provide support for issues caused by this modification. 
+> - Broken features or things not working as expected/advertised may never be fixed.
 > - Do not install it unless you understand the risks and know how to restore the official firmware.
 
 > [!NOTE]
@@ -98,6 +98,7 @@ This repository's original files use Apache License 2.0; see [LICENSE](LICENSE).
 | Project | Creator | License | URL |
 |---|---|---|---|
 | Modded Cycles Techno Edition (MCTE) | m_reilly, 18nelli18 and contributors | MIT | [GitHub](https://github.com/mbreilly/Modded_cycles_techno_edition) |
+| MCTE machine licenses: [ACID](src/builder/tools/machines/acid/LICENSE), [ATMOS](src/builder/tools/machines/atmos/LICENSE), [DX](src/builder/tools/machines/dx/LICENSE), [EMPTY](src/builder/tools/machines/empty/LICENSE), [GROWL](src/builder/tools/machines/growl/LICENSE), [MACRO](src/builder/tools/machines/macro/LICENSE), [MIDI](src/builder/tools/machines/midi/LICENSE), [RUMBL / VACF / METL2 / XMOD](src/builder/tools/machines/mutable/LICENSE), [SAMPLER / GRANULAR / WAVETABLE](src/builder/tools/machines/smp/LICENSE) and [UBSAW](src/builder/tools/machines/ubersaw/LICENSE) | MCTE contributors | MIT | [MCTE](https://github.com/mbreilly/Modded_cycles_techno_edition) |
 | Modded-Cycles | 18nelli18 and contributors | MIT | [GitHub](https://github.com/18nelli18/Modded-Cycles) |
 | elektron-model-tweaks | drumkilla | MIT | [GitHub](https://github.com/drumkilla/elektron-model-tweaks) |
 | elektron-firmware-tool | Marcel Bierling | MIT | [GitHub](https://github.com/mischa85/elektron-firmware-tool) |
@@ -111,6 +112,6 @@ This repository's original files use Apache License 2.0; see [LICENSE](LICENSE).
 | [T707](src/builder/tools/machines/t707/LICENSE) | Modded Cycles contributors | MIT | [Modded-Cycles](https://github.com/18nelli18/Modded-Cycles) |
 | [model909](src/builder/tools/machines/t9/LICENSE-model909) | DMDaudio | MIT | [GitHub](https://github.com/DMDaudio/model909) |
 | [bias](src/builder/tools/machines/bias/LICENSE) | 100demons | MIT | [GitHub](https://github.com/100demons/bias) |
-| SuperModel machine: Speak, Shadow and ELDER | AveyCole and contributors | MIT | [SuperModel](https://github.com/AveyCole/Supermodel) |
-| [MODEL27 machines: CHIPS, MAXSAW, TERRA, VOSIM and SOLID](src/builder/tools/machines/solid/LICENSE) | durchgemacht and contributors | MIT | [model27](https://github.com/durchgemacht/model27) |
-| [PPPCCC machines: Vlvt and Monom](src/builder/tools/machines/monom/LICENSE) | PPPCCC / gialloinfuso | MIT | [PPPCCC M:C Mods](https://github.com/gialloinfuso/PPPCCC-M-S-Mods) |
+| SuperModel machines: [SPEAK](src/builder/tools/machines/speak/LICENSE), [Shadow](src/builder/tools/machines/shadow/LICENSE) and [ELDER](src/builder/tools/machines/elder/LICENSE) | AveyCole and contributors | MIT | [SuperModel](https://github.com/AveyCole/Supermodel) |
+| MODEL27 machines: [CHIPS, MAXSAW, TERRA, VOSIM and SOLID](src/builder/tools/machines/solid/LICENSE) | durchgemacht and contributors | MIT | [model27](https://github.com/durchgemacht/model27) |
+| PPPCCC machines: [Vlvt](src/builder/tools/machines/vlvt/LICENSE) and [Monom](src/builder/tools/machines/monom/LICENSE) | PPPCCC / gialloinfuso | MIT | [PPPCCC M:C Mods](https://github.com/gialloinfuso/PPPCCC-M-S-Mods) |
