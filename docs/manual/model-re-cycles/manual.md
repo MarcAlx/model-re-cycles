@@ -903,11 +903,35 @@ Source: VOSIM, model27 (MIT), based on the Mutable Instruments Braids VOSIM osci
 
 ### 31 Vlvt String ensemble
 
-A string-machine voice for sustained chords. Set SHAPE to choose the chord, COLOR to blend the 8′ and 4′ layers, SWEEP to brighten the tone, and CONTOUR to add the ensemble effect. PITCH and FINE tune the chord; DECAY and GATE shape its release. The chord control follows the CHORD machine's chord selection. Layer + PITCH sets strum time; Layer + DECAY selects its note order.
+Vlvt makes sustained string-machine chords in the spirit of a Solina. Each chord voice has 8′ and 4′ sawtooth layers, a tone control and a three-tap ensemble. PITCH and FINE transpose or tune the whole chord.
+
+| Control | What it does |
+| --- | --- |
+| SHAPE | Chooses a chord from the CHORD machine's list, with the same names. The first setting plays one note; the unison settings play two or four slightly detuned notes. |
+| COLOR | Balances the octave layers: 0 is only 8′, 64 mixes both, and 127 is only 4′. |
+| SWEEP | Sets tone brightness, from a dark sound to a bright one. |
+| CONTOUR | Sets ensemble depth: 0 is dry and 127 gives the fullest modulation. |
+| DECAY / Layer + DECAY | DECAY sets the amp release. On the knob layer, DECAY selects the strum pattern: UP, DOWN, RND, 1324, 1423, 4132, 4231, ROOT or TOP. |
+| Layer + PITCH | Sets strum time from off to about 250 ms, spreading the chord notes across the onset. |
+| GATE | Holds the chord while its trig or MIDI note is held, then lets it decay on release. |
+
+Use a short strum for a picked chord and a longer one for a staggered entrance. The oscillators keep running between trigs, which helps sustained notes feel continuous.
 
 ### 32 Monom Monophonic synth
 
-A monophonic lead and bass voice. COLOR selects SAW, SQR, PWM, S+P, TRI, SYNC, DTN or RING; SHAPE changes the selected waveform, SWEEP adds a sub oscillator one octave below, and CONTOUR adds drive. PITCH and FINE set the note. Layer + PITCH sets Glide and Layer + DECAY adds Noise. DECAY, GATE and PUNCH work as on TONE.
+Monom is a warm, monophonic lead and bass voice inspired by classic analog synths. Use the track filter for deeper tone shaping. PITCH and FINE set the note; the four main knobs shape its oscillator and level.
+
+| Control | What it does |
+| --- | --- |
+| COLOR | Selects SAW, SQR, PWM, S+P (saw plus square), TRI, SYNC, DTN (detuned saw) or RING. |
+| SHAPE | Changes the selected wave: rounds the saw peak, varies square pulse width, sets the square mix, folds TRI, changes the SYNC ratio, or adjusts DTN / RING. |
+| SWEEP | Adds a square sub oscillator one octave below the note. |
+| CONTOUR | Adds asymmetric drive, from a cleaner tone to a more saturated one. |
+| Layer + PITCH | Sets glide from the previous note into the new one. |
+| Layer + DECAY | Adds noise. DECAY itself still sets the amp decay. |
+| GATE | Holds the note while its trig or MIDI note is held, then releases it. |
+
+Try SAW with a little sub for a bass, PWM for a moving lead, or RING with the track filter opened for a brighter, more metallic tone. PUNCH and the amp envelope work as they do on TONE.
 
 ### 33 ATMOS Pad
 
