@@ -60,8 +60,8 @@ void vlvt_update(int32_t pmod, char *v, const char *p)
       s->note = clip(pmod + ((int32_t)P16(0x14) << 8) - (64 << 16), 0, 127 << 16);
       { int chord=clip(P16(0x18) >> 8,0,37); s->mix = clip(P16(0x16) >> 8, 0, 127); s->count = chord == 0 ? 1 : 4; s->chord=chord; }
       s->tone = clip(P16(0x1a) >> 8, 0, 127); s->ens = clip(P16(0x1c) >> 8, 0, 127);
-      s->strum = clip(P16(0x30) >> 8,0,127); s->pattern=clip(P16(0x32)>>8,0,6);
-      if (V32(0x38)) s->strum_block=0; else if (s->strum_block<32) s->strum_block++; }
+      s->strum = clip(P16(0x30) >> 8,0,127); s->pattern=clip(P16(0x32)>>8,0,8);
+      if (V32(0x38)) s->strum_block=0; else if (s->strum_block<400) s->strum_block++; }
 }
 
 void vlvt_render(int32_t *out, char *v)
@@ -72,12 +72,12 @@ void vlvt_render(int32_t *out, char *v)
     for (i=0;i<BLOCK;i++) {
         int32_t dry=0, wet=0; int tap;
         for (j=0;j<s->count;j++) {
-            static const uint8_t order[7][4]={{0,1,2,3},{3,2,1,0},{0,2,1,3},{0,2,1,3},{0,2,3,1},{1,3,2,0},{3,1,2,0}};
+            static const uint8_t order[9][4]={{0,1,2,3},{3,2,1,0},{0,2,1,3},{0,2,1,3},{0,2,3,1},{1,3,2,0},{3,1,2,0},{0,1,2,3},{3,0,1,2}};
             uint32_t ratio=CHORD_RATIOS[s->chord*4+j];
             uint32_t a=(((inc>>16)*(ratio>>10))>>16)<<16;
             uint32_t b=a*2;
             int32_t x=saw(s->phase[2*j]), y=saw(s->phase[2*j+1]);
-            int rank=order[s->pattern][j], delay=s->strum*14*rank/(127*3);
+            int rank=order[s->pattern][j], delay=s->strum*375*rank/(127*3);
             int gain=s->strum ? clip((s->strum_block-delay+1)*32,0,256) : 256;
             s->phase[2*j]+=a; s->phase[2*j+1]+=b;
             if (s->strum_block>=delay)
