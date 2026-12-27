@@ -8,6 +8,7 @@ A firmware mod for the [Elektron Model:Cycles](https://www.elektron.se/explore/m
 
 > [!CAUTION]
 > Work in progress: 
+> - it's an experimental project, Model:Cycles is already a very capable machine, this project doesn't aim at including every possible features
 > - machine order is subject to change between versions which may broke your project. 
 > - machine availability is subject to change between versions which may broke your project. 
 > - firmware has only been tested in digiemu and may be unstable or incomplete. 
