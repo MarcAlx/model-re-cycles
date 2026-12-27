@@ -2,18 +2,18 @@
 
 ![Boot screen with the version at the top right](./docs/manual/model-re-cycles/img/boot-screen.png)
 
-A firmware mod for the [Elektron Model:Cycles](https://www.elektron.se/explore/modelcycles), adding machines and effects and changing parts of the user interface. Check the full manual [here](./docs/manual/model-re-cycles/manual.md).
+A firmware mod for the [Elektron Model:Cycles](https://www.elektron.se/explore/modelcycles), adding machines and effects and changing parts of the user interface. Check the full manual [here](./docs/manual/model-re-cycles/manual.md). The project extends the instrument without trying to include every possible feature.
 
 **This project is unofficial and is not endorsed by [Elektron](https://www.elektron.se). Official firmware files and pre-built `.syx` files are not stored in this repository.**
 
 > [!CAUTION]
-> Work in progress: 
-> - it's an experimental project, Model:Cycles is already a very capable machine, this project doesn't aim at including every possible features
-> - machine order is subject to change between versions which may broke your project. 
-> - machine availability is subject to change between versions which may broke your project. 
-> - firmware has only been tested in digiemu and may be unstable or incomplete. 
-> - use it at your own risk: installing modified firmware may void your warranty. Elektron may not provide support for issues caused by this modification. 
-> - do not install it unless you understand the risks and know how to restore the official firmware.
+> Work in progress / experimental:
+> - Features may be incomplete or behave unexpectedly. The firmware has only been tested in digiemu and may not be reliable enough for live performance.
+> - Machine order is subject to change between versions which may broke your project. 
+> - Machine availability is subject to change between versions which may broke your project. 
+> - Firmware has only been tested in digiemu and may be unstable or incomplete. 
+> - Use it at your own risk: installing modified firmware may void your warranty. Elektron may not provide support for issues caused by this modification. 
+> - Do not install it unless you understand the risks and know how to restore the official firmware.
 
 > [!NOTE]
 > AI agents contributed to this project under human direction and supervision. They were used as tools to help achieve technical goals, not as creative directors.
@@ -29,12 +29,13 @@ A firmware mod for the [Elektron Model:Cycles](https://www.elektron.se/explore/m
 
 ## Core philosophy
 
+- Extend Model:Cycles capabilities while keeping the original workflow and character
 - No Elektron firmware data is stored in this repository, including in JSON patches
 - No web flasher
 - A clean, well-structured repository
 - One firmware build from the selected [machine list - machines.jsonc](src/builder/config/machines.jsonc)
 - Documentation kept alongside the project
-- A simple workflow with minimal tooling and structure
+- A simple developer workflow with minimal tooling and structure
 
 ## Getting started
 
