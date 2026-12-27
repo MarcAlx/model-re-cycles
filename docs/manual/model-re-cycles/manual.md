@@ -5,6 +5,11 @@ Elektron's six, from circuit-modelled 909, 808 and 606 drums and 707 percussion 
 an insert effect on every track, four extra parameters per machine, a sidechain, a master EQ, switchable 6-channel USB
 audio, and a MIDI machine that plays your other gear from the sequencer.
 
+This manual documents the full default machine list. The generated firmware's
+machine selection and order come from active rows in
+`src/builder/config/machines.jsonc`; commenting out a row removes that
+machine and renumbers the following machines. MACRO and ACID are required.
+
 ## What is in this firmware
 
 The firmware is based on Elektron’s Model:Cycles OS 1.13 and adds the following:
@@ -832,31 +837,64 @@ Source: original 6-operator FM (MIT); the 32 DX7 algorithms in Plaits' encoding 
 
 ### 27 CHIPS Chiptune
 
-CHIPS makes hard-synced square tones and a stepped triangle bass. SHAPE selects a chord; OCT plays only the note. CONTOUR sets the arpeggio speed inside each note: the left half follows the song tempo and the right half gives a free speed. SWEEP bends the pitch into the note at each trig. COLOR changes the square wave. Hold MACHINES and press PUNCH to switch the bass on, or GATE to switch the arpeggio between up and up-down. The bass follows the arpeggio and sits an octave below it.
+CHIPS plays a hard-synced square wave through the notes of a selected chord, one after another as a fast arpeggio inside each trig. Every trig starts again on the root. With the default OCT shape it plays a single note. A stepped triangle bass can follow the arpeggio one octave below.
 
-PITCH and FINE tune the note. DECAY and the amp envelope work as on TONE. Chord names appear in the value display.
+| Control | Screen label | Range and behavior |
+| --- | --- | --- |
+| COLOR | Chips Wave (`WAVE`) | 64 is the default, close to a square wave. Lower values narrow the pulse and thin the sound; higher values bring in more overtones from the hard-synced square. |
+| SHAPE | Chips Chord (`CHRD`) | 0–11 OCT plays only the root (default); 12–23 5; 24–34 SUS; 35–46 minor; 47–58 m7; 59–69 m9; 70–81 m11; 82–93 6/9; 94–104 M9; 105–116 M7; 117–127 major. Chord tones stay within one octave: for example, m7 is 0, 3, 7 and 10 semitones above the root. |
+| SWEEP | Chips Sweep (`SWEP`) | 64 is neutral. Higher values start above the note and fall into pitch; lower values rise from below. At either end the sweep spans four octaves. |
+| CONTOUR | Chips Arp (`ARP`) | 0–63 follows tempo divisions: 1/4 (0–9), 1/4T (10–18), 1/8 (19–27), 1/8T (28–36), 1/16 (37–45, default), 1/16T (46–54) and 1/32 (55–63). 64–127 switches to a free rate from 16 to 64 notes per second. |
+
+PITCH and FINE tune the root note. DECAY, GATE and PUNCH shape the note as on TONE. Hold MACHINES and press PUNCH to toggle the sub bass, or GATE to switch between an upward arpeggio and up-down motion. Holding TRIG keys with MACHINES and pressing either control locks that switch opposite to the track on those steps; repeat the action to return the steps to track control. The sub follows the arpeggiated notes and is as loud as the square wave with PUNCH on, or 6 dB lower with PUNCH off.
 
 Source: CHIPS, model27 (MIT), based on the Mutable Instruments Plaits chiptune model (MIT).
 
 ### 28 MAXSAW Synth
 
-MAXSAW stacks seven detuned sawtooths around the played note for wide leads, pads and stabs. COLOR spreads the six side saws; SHAPE mixes them against the centre saw. SWEEP moves the high-pass tone relative to the note. CONTOUR sets how far the phases scatter at each trig. Hold MACHINES and press PUNCH to add a sub saw two octaves below the note.
+MAXSAW layers seven sawtooths: one at the played pitch and six detuned around it. COLOR spreads the outer saws and SHAPE mixes them against the centre saw. A tracking low cut thins the stack as SWEEP rises. CONTOUR sets their phase positions at each trig; the default makes the starting positions vary, while zero starts all seven together. A softer sub saw two octaves below can add weight.
 
-PITCH and FINE tune the stack. DECAY, PUNCH and GATE use the normal amp envelope. With the phase spread low and the saws close together, the initial attack can briefly distort.
+| Control | Screen label | Range and behavior |
+| --- | --- | --- |
+| COLOR | MaxSaw Detune (`DET`) | 0 puts all seven saws on the note. Detuning grows gradually at first, then widens more quickly; 64 is the default. |
+| SHAPE | MaxSaw Mix (`MIX`) | 0 is mostly the centre saw. At 95 (default), the centre saw is as loud as each outer saw; at 127 the outer saws are louder. |
+| SWEEP | MaxSaw Tone (`TONE`) | A low cut that follows the note. 32 is the default, just below the note. Each 16 steps moves the cutoff by about an octave; 0 cuts two octaves below the note for a fuller sound, while higher values make the sound thinner and quieter. |
+| CONTOUR | MaxSaw Phase (`PHAS`) | Sets how spread out the saws' starting phases are at each trig. 127 is the default, with varying start points; 0 starts them together. |
+
+PITCH and FINE tune the stack. DECAY, GATE and PUNCH shape the note as on TONE. Hold MACHINES and press PUNCH to toggle the sub; use a TRIG lock with MACHINES and PUNCH to invert the sub state on selected steps. The sub is a softened saw two octaves below the note and is mixed after the low cut, so SWEEP does not remove it. With COLOR low and CONTOUR below about 24, the aligned saws can briefly distort at the attack.
 
 Source: MAXSAW, model27 (MIT), following Adam Szabo's published Super Saw analysis.
 
 ### 29 TERRA Synth
 
-TERRA plays the height of a moving point over a wave surface. COLOR selects and blends eight surfaces, from smooth tones to bright, complex waves. SHAPE sets the path radius; small values approach a sine wave, while larger values use more of the surface. SWEEP shifts the path across the surface. CONTOUR mixes in the auxiliary sine output. PITCH and FINE tune the note.
+TERRA traces a circle over a wave surface once per period of the note; the surface height becomes the sound. Its eight surfaces range from smooth tones to bright, sharp waves. COLOR blends between surfaces, SHAPE sets the circle size, SWEEP moves it across the surface, and CONTOUR mixes in an auxiliary sine wave that the surface bends, giving a sound close to FM.
+
+| Control | Screen label | Range and behavior |
+| --- | --- | --- |
+| COLOR | Terra Surface (`SURF`) | Blends between eight surfaces. Their approximate centers are 0, 17, 35, 52, 69, 86, 104 and 121; 0 selects surface 1 by default. |
+| SHAPE | Terra Radius (`RAD`) | Sets the circle size. Small values approach a sine wave on most surfaces; 64 is the default middle size and 127 uses the full surface for the richest sound. The circle narrows automatically on very high notes to keep them clean. |
+| SWEEP | Terra Shift (`SHFT`) | 64 is the default center of the surface. Moving toward 0 or 127 sends the circle toward an edge and simplifies the sound; at 0 its path becomes a line. |
+| CONTOUR | Terra Aux (`AUX`) | Mixes the auxiliary sound: 0 is the surface alone (default), 64 is an even mix, and 127 is the auxiliary sound alone. |
+
+Surfaces 1–5 are built from wave shapes: surface 1 has few overtones; 2 has many and little fundamental; 3 and 4 emphasize the octave above the note; 5 has a strong fundamental and overtones through the sixth. Surfaces 6–8 scan Plaits wavetable data, from short spikes to the brightest and sharpest surfaces. PITCH and FINE tune the note. DECAY, GATE and PUNCH work as on TONE. A new trig on a still-ringing track moves to the new note without cutting the sound.
 
 Source: TERRA, model27 (MIT), based on the Mutable Instruments Plaits wave-terrain model and its wavetable data (MIT).
 
 ### 30 VOSIM Synth
 
-VOSIM shapes two sine formants into repeating windows, from vowel-like tones to buzzing sounds. COLOR sets the first formant and SHAPE the second; their values represent note numbers, with 69 at A4. SWEEP lets the formants follow the played note, from fixed at 0 to fully tracking at 127. CONTOUR changes the window from a bell shape to a fade within each period. PITCH and FINE tune the note.
+VOSIM shapes two sine formants into a repeating window on every period of the note, from vowel-like tones to buzz. COLOR sets the first formant, SHAPE sets the quieter second formant, and SWEEP determines how much both follow the played note. CONTOUR changes the window from round to a fade within each period.
+
+| Control | Screen label | Range and behavior |
+| --- | --- | --- |
+| COLOR | Vosim F1 (`FRM1`) | Sets the first formant as a note number: each step is a semitone and 69 is A4 at 440 Hz. 77 is the default, about 700 Hz. |
+| SHAPE | Vosim F2 (`FRM2`) | Sets the second formant at half level. 86 is the default, about 1200 Hz. Defaults 77 and 86 give an “a” vowel; 62 and 79 give an “o” vowel. |
+| SWEEP | Vosim Follow (`TRCK`) | Sets note tracking: 0 is fixed (default), 64 is halfway, and 127 tracks fully so the vowel stays similar across notes. On C5, changing SWEEP has no effect. |
+| CONTOUR | Vosim Window (`WIND`) | 0 is a round window (default). Turning right fades the formants within each period in 17 steps, making the tone buzzier while keeping a similar level. |
+
+PITCH and FINE tune the note. DECAY, GATE and PUNCH work as on TONE. A new trig on a still-sounding track moves the level to the new note without restarting the formant period. At default settings VOSIM is about 5 dB quieter than TONE, though its peaks are similar; raise track level when needed. Very bright formants with PUNCH on and CONTOUR near maximum can clip briefly.
 
 Source: VOSIM, model27 (MIT), based on the Mutable Instruments Braids VOSIM oscillator (MIT).
+
 ### 31 ATMOS Pad
 
 A dark pad: a 4-note chord of detuned saw pairs under a dark low-pass that drifts slowly at random, with its own diffuse plate tail, nothing above about 7 kHz. Own envelope: DECAY is the release (127 = holds). GATE on = a drone with no trigs while the sequencer plays (STOP releases it, PLAY starts it again).
@@ -1050,9 +1088,17 @@ Source: Speak machine port from SuperModel (MIT); original word pronunciations a
 
 ### 34 SOLID Physical model
 
-SOLID plays a struck resonant body, moving from string through membrane, marimba, bar and bell to glass as BODY changes. It can be struck by a soft or hard mallet, a short noise burst, or sustained noise. Each material has its own set of overtones. DECAY sets the body's ring time; GATE damps it after the note ends. A new strike also damps any ringing body on that track.
+SOLID is a struck resonant body with eight overtones. SHAPE moves continuously from string through drum skin, marimba bar, metal bar and bell to glass, blending neighboring bodies in between. CONTOUR chooses the exciter: a mallet, a short noise burst under a hard mallet, or sustained noise. COLOR changes brightness and SWEEP moves the pickup point on the body.
 
-COLOR changes the brightness and upper-mode decay. SHAPE selects and blends the body materials. SWEEP changes where the body is heard. CONTOUR selects the exciter: mallet at the left, a burst through the middle, sustained noise at the right. PITCH and FINE tune the body as on other machines.
+| Control | Screen label | Range and behavior |
+| --- | --- | --- |
+| COLOR | Solid Bright (`BRIT`) | 64 plays the body as-is (default). Lower values darken it as high overtones fade sooner; higher values make it brighter. |
+| SHAPE | Solid Body (`BODY`) | Body positions: 0 string, 25 drum skin, 51 marimba bar (default), 76 metal bar, 102 bell, 127 glass. Intermediate values blend between bodies. |
+| SWEEP | Solid Pickup (`PICK`) | Moves the pickup from the middle at 0, where some overtones cancel, toward the edge at higher values for a thinner tone. |
+| CONTOUR | Solid Exciter (`EXCT`) | 0–63 is a mallet from soft to hard; 64–95 is a hard mallet with a 3–150 ms noise burst; 96–127 changes the burst into sustained noise. With GATE on, sustained noise lasts with the note; with GATE off, it lasts for about a third of the body's ring. |
+| DECAY | Amp Decay (`DEC`) | Sets the body's ring time from about 20 ms to 8 s. |
+
+PITCH, the trig note and FINE set the pitch. Velocity sets level and, with the mallet exciter, hardness. GATE damps the body when the note ends; with GATE off it rings after the note, with no separate envelope after the body. A retrig strikes the existing resonance again: on the same note, the old ring drops by about 6 dB; a different note or SHAPE first damps it by about 12 dB to keep the notes from overlapping at full level.
 
 Source: SOLID, model27 (MIT) · Plaits is not used by this machine.
 
