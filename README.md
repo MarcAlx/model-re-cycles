@@ -2,19 +2,25 @@
 
 ![Boot screen with the version at the top right](./docs/manual/model-re-cycles/img/boot-screen.png)
 
-A firmware mod for the [Elektron Model:Cycles](https://www.elektron.se/explore/modelcycles), adding machines and effects and changing parts of the user interface. Check the full manual [here](./docs/manual/model:re:cycles/manual.md).
+A firmware mod for the [Elektron Model:Cycles](https://www.elektron.se/explore/modelcycles), adding machines and effects and changing parts of the user interface. Check the full manual [here](./docs/manual/model-re-cycles/manual.md).
 
 **This project is unofficial and is not endorsed by [Elektron](https://www.elektron.se). Official firmware files and pre-built `.syx` files are not stored in this repository.**
 
 > [!CAUTION]
-> Work in progress, machine order is subject to change between versions which may broke your project. This firmware has only been tested in digiemu and may be unstable or incomplete. Use it at your own risk: installing modified firmware may void your warranty. Elektron may not provide support for issues caused by this modification. Do not install it unless you understand the risks and know how to restore the official firmware.
+> Work in progress: 
+> - machine order is subject to change between versions which may broke your project. 
+> - machine availability is subject to change between versions which may broke your project. 
+> - firmware has only been tested in digiemu and may be unstable or incomplete. 
+> - use it at your own risk: installing modified firmware may void your warranty. Elektron may not provide support for issues caused by this modification. 
+> - do not install it unless you understand the risks and know how to restore the official firmware.
 
 > [!NOTE]
 > AI agents contributed to this project under human direction and supervision. They were used as tools to help achieve technical goals, not as creative directors.
 
 **Main features**
 
-- **34 machines**: the six stock Model:Cycles machines, five Syntakt machines (SD VINTAGE, CP VINTAGE, SY TOY, SY BITS, and SY SWARM), and 23 additional machines. These include classic drum voices, acid and growl basses, Braids, virtual-analog and cross-mod engines, 6-operator FM, a supersaw, a formant speech synthesizer with 128 words, a sampler, granular and wavetable engines for your own samples, and a MIDI machine for external gear.
+- **39 machines**: the six stock Model:Cycles machines, five Syntakt machines (SD VINTAGE, CP VINTAGE, SY TOY, SY BITS, and SY SWARM), and 28 additional machines. These include classic drum voices, acid and growl basses, Braids, virtual-analog and cross-mod engines, 6-operator FM, a supersaw, wave-terrain and VOSIM synthesizers, struck physical-model sounds, chiptune synthesis, a formant speech synthesizer with 128 words, a sampler, granular and wavetable engines for your own samples, and a MIDI machine for external gear.
+- The latest five additions are **CHIPS**, **MAXSAW**, **TERRA**, **VOSIM**, and **SOLID**: chiptune synthesis, a seven-saw supersaw, wave-terrain synthesis, a VOSIM formant oscillator, and struck physical-model sounds.
 - **Track and master processing**: a filter and insert effect on every track, sidechain, master DJ EQ, and six-channel USB audio.
 - **Performance and playability tools**: a second LFO per track, LFO polarity switch, Turing Machine LFO waves, and an arpeggiator with chords, gate, and latch.
 - **Interface and monitoring changes**: CPU monitor and budget, plus quality-of-life improvements to the screens.
@@ -102,4 +108,5 @@ This repository's original files use Apache License 2.0; see [LICENSE](LICENSE).
 | [T707](src/builder/tools/machines/t707/LICENSE) | Modded Cycles contributors | MIT | [Modded-Cycles](https://github.com/18nelli18/Modded-Cycles) |
 | [model909](src/builder/tools/machines/t9/LICENSE-model909) | DMDaudio | MIT | [GitHub](https://github.com/DMDaudio/model909) |
 | [bias](src/builder/tools/machines/bias/LICENSE) | 100demons | MIT | [GitHub](https://github.com/100demons/bias) |
-| Speak machine (port from SuperModel) | AveyCole and contributors | MIT | [SuperModel](https://github.com/AveyCole/Supermodel) |
+| SuperModel machine: Speak | AveyCole and contributors | MIT | [SuperModel](https://github.com/AveyCole/Supermodel) |
+| [MODEL27 machines: CHIPS, MAXSAW, TERRA, VOSIM and SOLID](src/builder/tools/machines/solid/LICENSE) | durchgemacht and contributors | MIT | [model27](https://github.com/durchgemacht/model27) |

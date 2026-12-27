@@ -1,6 +1,6 @@
 # Introduction
 
-model:re:cycles turns the Model:Cycles into a 34-machine instrument: 28 new voices next to
+model:re:cycles turns the Model:Cycles into a 39-machine instrument: 33 new machines next to
 Elektron's six, from circuit-modelled 909, 808 and 606 drums and 707 percussion to acid and FM basses, pads and a sampler, with a filter and
 an insert effect on every track, four extra parameters per machine, a sidechain, a master EQ, switchable 6-channel USB
 audio, and a MIDI machine that plays your other gear from the sequencer.
@@ -11,7 +11,7 @@ The firmware is based on Elektron’s Model:Cycles OS 1.13 and adds the followin
 
 | Mod | What you get | Where |
 | --- | --- | --- |
-| **28 added machines** | SD VINTAGE, CP VINTAGE, SY TOY, SY BITS and SY SWARM, plus RUMBL, 808BD, 909BD, 606, 707, 808, 909, BIAS, ACID, GROWL, MACRO, VACF, XMOD, UBSAW, DX, ATMOS, METL2, SPEAK, SAMPLER, GRANULAR, WAVETABLE, EMPTY and MIDI, after Elektron's six (34 in total). | Ch. 6 |
+| **33 added machines** | SD VINTAGE, CP VINTAGE, SY TOY, SY BITS and SY SWARM, plus RUMBL, 808BD, 909BD, 606, 707, 808, 909, BIAS, ACID, GROWL, MACRO, VACF, XMOD, UBSAW, DX, CHIPS, MAXSAW, TERRA, VOSIM, ATMOS, METL2, SPEAK, SOLID, SAMPLER, GRANULAR, WAVETABLE, EMPTY and MIDI, after Elektron's six (39 in total). | Ch. 6 |
 | **Machine selection** | A MACHINES list with each machine's icon and name; press LEVEL/DATA to load (Mch Clk); machines that would overload the CPU are greyed out. | Ch. 3, 8 |
 | **Knob layer** | Double-tap PUNCH and the knobs play the extras, the filter and the insert FX; the PUNCH LED blinks. Punch itself moves to a long press. | Ch. 3, 8 |
 | **Extra parameters** | Up to four more parameters per added machine, on the knob layer's PITCH / DECAY / COLOR / SHAPE. The drum machines get Accent and Drift, after the real 909, 808 and 606. | Ch. 5 |
@@ -56,7 +56,7 @@ official OS update.
 > To go back to the stock firmware, send Elektron's official OS 1.13 file the same way.
 
 > Projects saved on this firmware open on the official OS without crashing, but not everything comes with them.
-**Before going back, set every track that uses an added machine (7–34, EMPTY included) to one of the six original
+**Before going back, set every track that uses an added machine (7–39, EMPTY included) to one of the six original
 machines, and save the project.** Otherwise:
 > **A track on an added machine** plays CHORD with the wrong settings; the MACHINES screen shows *Error* and the knobs do nothing. Turn LEVEL/DATA on the MACHINES screen: the track lands on CHORD with its own settings, and you can pick any original machine from there.
 > **A project started on this firmware** has EMPTY on all six tracks, so on the official OS all six show *Error* until you change them.
@@ -92,7 +92,7 @@ added machine.
 | Layer + `CHANCE` | Every track | Insert FX Amount, 0–127 (CC 28). |
 | Layer + `VOL + DIST` | Every track | Attack: a fade-in on every note, 0 = off to 2 s (CC 29). |
 | `MACHINES` held + any of the knobs above | Any track | The same parameters as the layer, while MACHINES is held. |
-| `MACHINES` | Any track | Opens the MACHINES list; turn LEVEL/DATA to choose one of 34 machines. |
+| `MACHINES` | Any track | Opens the MACHINES list; turn LEVEL/DATA to choose one of 39 machines. |
 | `LEVEL/DATA` (press) | MACHINES list, Mch Clk ON | Loads the machine under the “>” and closes the list. Turning alone only moves the cursor; the loaded machine keeps its box. |
 | Knobs while the MACHINES list is open | Knb Lyr MACH | The layer's parameters. Press MACHINES to leave. |
 | Hold trig + `LEVEL/DATA` | MACHINES list | Locks a machine on that trig (stock behaviour; the locked line is framed). |
@@ -121,7 +121,7 @@ added machine.
 | Hold trig + `PAGE` | Sequencer stopped or paused | Trig preview: that step plays; the page does not turn. |
 | Hold `FUNC` at power-on, then `TRIG 4` | Startup | Startup menu, OS UPGRADE over MIDI IN (recovery). |
 
-## The 34 machines
+## The 39 machines
 
 | # | Machine | Type |
 | --- | --- | --- |
@@ -151,14 +151,19 @@ added machine.
 | 24 | XMOD | Synth |
 | 25 | UBSAW | Synth |
 | 26 | DX | Synth |
-| 27 | ATMOS | Pad |
-| 28 | METL2 | Organic |
-| 29 | SPEAK | Voice |
-| 30 | SAMPLER | Sample |
-| 31 | GRANULAR | Sample |
-| 32 | WAVETABLE | Sample |
-| 33 | EMPTY | Utility |
-| 34 | MIDI | Utility |
+| 27 | CHIPS | Chiptune |
+| 28 | MAXSAW | Synth |
+| 29 | TERRA | Synth |
+| 30 | VOSIM | Synth |
+| 31 | ATMOS | Pad |
+| 32 | METL2 | Organic |
+| 33 | SPEAK | Voice |
+| 34 | SOLID | Physical model |
+| 35 | SAMPLER | Sample |
+| 36 | GRANULAR | Sample |
+| 37 | WAVETABLE | Sample |
+| 38 | EMPTY | Utility |
+| 39 | MIDI | Utility |
 
 ## Main knobs of the added machines
 
@@ -186,14 +191,19 @@ The stock machines (1–6) keep Elektron's knobs. CC numbers are those the Model
 | 24 | **XMOD** | Timbre | Mod Ratio | Mod Wave | Algo |
 | 25 | **UBSAW** | Detune | Mix | Chord | Chord Level |
 | 26 | **DX** | Patch | Bright | Env Time | Algo |
-| 27 | **ATMOS** | Color | Chord | Drift | Space |
-| 28 | **METL2** | Struct | Bright | Position | Exciter |
-| 29 | **SPEAK** | Voice | Word | Speed | Articulation |
-| 30 | **SAMPLER** | Start | End | Mode | Lofi |
-| 31 | **GRANULAR** | Position | Size | Density | Spray |
-| 32 | **WAVETABLE** | Position | Warp | Env | Env Speed |
-| 33 | **EMPTY** |  |  |  |  |
-| 34 | **MIDI** | CC A | CC B | CC C | CC D |
+| 27 | **CHIPS** | Wave | Chord | Sweep | Arp |
+| 28 | **MAXSAW** | Detune | Mix | Tone | Phase |
+| 29 | **TERRA** | Surface | Radius | Shift | Aux |
+| 30 | **VOSIM** | F1 | F2 | Follow | Window |
+| 31 | **ATMOS** | Color | Chord | Drift | Space |
+| 32 | **METL2** | Struct | Bright | Position | Exciter |
+| 33 | **SPEAK** | Voice | Word | Speed | Articulation |
+| 34 | **SOLID** | Bright | Body | Pickup | Exciter |
+| 35 | **SAMPLER** | Start | End | Mode | Lofi |
+| 36 | **GRANULAR** | Position | Size | Density | Spray |
+| 37 | **WAVETABLE** | Position | Warp | Env | Env Speed |
+| 38 | **EMPTY** |  |  |  |  |
+| 39 | **MIDI** | CC A | CC B | CC C | CC D |
 
 ## Extra parameters of the added machines
 
@@ -216,13 +226,13 @@ Double-tap PUNCH for the knob layer and turn the knob (or hold MACHINES and turn
 | 24 | **XMOD** | Car Wave `CWAV` | Mod Env `MENV` | Detune `DET` | Crush `CRSH` |
 | 25 | **UBSAW** | Low Cut `LCUT` | Drift `DRFT` | — | — |
 | 26 | **DX** | Feedback `FB` | Op6 Ratio `OP6R` | Vel Sens `VELS` | Detune `DET` |
-| 27 | **ATMOS** | Swell `SWEL` | Air `AIR` | Wobble `WOBL` | Width `WIDE` |
-| 28 | **METL2** | Dent `DENT` | Scrape `SCRP` | Hi Damp `HDMP` | Drive `DRV` |
-| 30 | **SAMPLER** | Fine `FINE` | Attack `ATK` | Loop Start `LPST` | Drive `DRV` |
-| 31 | **GRANULAR** | Spread `SPRD` | Window `WIN` | Scan `SCAN` | Reverse `REV` |
-| 32 | **WAVETABLE** | Sub `SUB` | Detune `DET` | Crush `CRSH` | Drive `DRV` |
-| 33 | **EMPTY** | — | — | — | — |
-| 34 | **MIDI** | CC A Number `CCA#` | CC B Number `CCB#` | CC C Number `CCC#` | CC D Number `CCD#` |
+| 31 | **ATMOS** | Swell `SWEL` | Air `AIR` | Wobble `WOBL` | Width `WIDE` |
+| 32 | **METL2** | Dent `DENT` | Scrape `SCRP` | Hi Damp `HDMP` | Drive `DRV` |
+| 35 | **SAMPLER** | Fine `FINE` | Attack `ATK` | Loop Start `LPST` | Drive `DRV` |
+| 36 | **GRANULAR** | Spread `SPRD` | Window `WIN` | Scan `SCAN` | Reverse `REV` |
+| 37 | **WAVETABLE** | Sub `SUB` | Detune `DET` | Crush `CRSH` | Drive `DRV` |
+| 38 | **EMPTY** | — | — | — | — |
+| 39 | **MIDI** | CC A Number `CCA#` | CC B Number `CCB#` | CC C Number `CCC#` | CC D Number `CCD#` |
 
 # Everyday use
 
@@ -232,8 +242,8 @@ The screens you meet all the time: the MACHINES list, the sound browser and the 
 
 Select a track and press `MACHINES`. The screen shows the machine's small icon on the left
 (K, S, M, P, T, C, or the bars, saw-teeth, waves and static icons of the added types), four machine names on the right
-with a “>” in front of the selected one, arrows at the right edge, and a counter (for example 09/34) in the title
-bar. Turn `LEVEL/DATA` to move through the 34 machines; the arrows go hollow at either end.
+with a “>” in front of the selected one, arrows at the right edge, and a counter (for example 09/39) in the title
+bar. Turn `LEVEL/DATA` to move through the 39 machines; the arrows go hollow at either end.
 
 **Click to load (Mch Clk ON, the default).** Turning LEVEL/DATA only moves the “>”; the machine that is
 loaded keeps its line in an inverted box. **Press LEVEL/DATA** to load the machine under the “>”, and the screen
@@ -255,7 +265,7 @@ the six tracks. It follows the CPU page closely, so a new project reads about 31
 not raise the load is always allowed, so an older, heavy project can always be lightened. With TRK held (all six
 tracks), the load counts that machine six times. A machine locked on a trig is not checked.
 
-**EMPTY** is machine 25: silence at almost no CPU. A new project, or a cleared kit, puts EMPTY on all six
+**EMPTY** is machine 38: silence at almost no CPU. A new project, or a cleared kit, puts EMPTY on all six
 tracks, so you start with the whole budget free.
 
 ## The knob layer (PUNCH double tap)
@@ -548,22 +558,22 @@ PITCH and DECAY set note and envelope behavior on the five Syntakt engines. Thei
 KICK, SNARE, METAL, PERC, TONE and CHORD are Elektron's own engines, unchanged. Their COLOR, SHAPE, SWEEP and CONTOUR work
 exactly as described in the Model:Cycles manual. They have no extras; the per-track filter works on them.
 
-### 12 909BD Kick
+### 12 RUMBL Kick
 
-TR-909 kick from analog circuit models, tuned against recordings of real 909s. The extras follow the 909's own accent and classic kick mods.
+A rumble kick: a sine kick with pitch drop, held at full level for a moment, fed into a dark 4-line feedback delay network. Its own envelopes: the rumble outlives the kick. C4 at PITCH 64 = a 52 Hz (G#1) kick. DECAY = kick body, 60 ms to 3 s.
 
 | Control | Parameter | Default | What it does |
 | --- | --- | --- | --- |
-| COLOR | BD Attack | 64 | Attack click: 64 sounds like an original 909 at its usual setting, 127 = the 909's full attack, 0 = none. The top of the click is softened. |
-| SHAPE | BD Shape | 64 | Waveshape of the kick. |
-| SWEEP | BD Sweep | 64 | Pitch sweep depth. |
-| CONTOUR | Sweep Time | 64 | Pitch sweep time. |
-| LAYER + PITCH | Accent `ACC` | 0 | Accented hits (PUNCH on) up to 6 dB louder, like turning up the 909's TOTAL ACCENT; plain hits are unchanged. Loud accents round off softly under full scale instead of clipping. |
-| LAYER + DECAY | Tune Decay `TDEC` | 0 | Pitch envelope decay extended up to 4× (a longer, boomier pitch drop). |
-| LAYER + COLOR | Click `CLIK` | 0 | Attack transient level. |
-| LAYER + SHAPE | Tone `TONE` | 0 | Tilt EQ: darker, lows up and highs down. |
+| COLOR | Tail | 64 | Rumble length (t60), 0.15 to 6 s. |
+| SHAPE | Damp | 40 | Rumble low-pass, 41 Hz to 1.2 kHz. |
+| SWEEP | Drive | 40 | Kick + rumble into the soft clipper, ×0.5 to ×4 (the only knob meant to distort). |
+| CONTOUR | Hold | 0 | The kick body stays at full level for 0–500 ms before DECAY starts; the rumble is fed longer and the tail gets bigger. |
+| LAYER + PITCH | Sweep `SWP` | 0 | Pitch drop: 0 = 2.5 octaves, up to 5. |
+| LAYER + DECAY | Sweep Time `STIM` | 0 | How fast the pitch drops: 0 = the quick original drop (20 ms), up to a long 135 ms zap. |
+| LAYER + COLOR | Rumble Level `RLVL` | 0 | 0 = standard, up to ×3. |
+| LAYER + SHAPE | Tail Pitch `TPIT` | 0 | 0 = long rolling loops; up = shorter loops, higher metallic ring. |
 
-Source: DMDaudio model909 (MIT) · CPU 4.3 / 9.0 % of a block (defaults / charge)
+Source: original code (MIT) · CPU 5.8 / 9.0 % of a block (defaults / charge)
 
 ### 13 808BD Kick
 
@@ -581,43 +591,24 @@ TR-808 kick from a circuit model, tuned against recordings of real 808s. A new h
 
 Source: an original TR-808 circuit model (MIT) · CPU 1.8 / 4.5 % of a block (defaults / charge)
 
-### 14 RUMBL Kick
+### 14 909BD Kick
 
-A rumble kick: a sine kick with pitch drop, held at full level for a moment, fed into a dark 4-line feedback delay network. Its own envelopes: the rumble outlives the kick. C4 at PITCH 64 = a 52 Hz (G#1) kick. DECAY = kick body, 60 ms to 3 s.
-
-| Control | Parameter | Default | What it does |
-| --- | --- | --- | --- |
-| COLOR | Tail | 64 | Rumble length (t60), 0.15 to 6 s. |
-| SHAPE | Damp | 40 | Rumble low-pass, 41 Hz to 1.2 kHz. |
-| SWEEP | Drive | 40 | Kick + rumble into the soft clipper, ×0.5 to ×4 (the only knob meant to distort). |
-| CONTOUR | Hold | 0 | The kick body stays at full level for 0–500 ms before DECAY starts; the rumble is fed longer and the tail gets bigger. |
-| LAYER + PITCH | Sweep `SWP` | 0 | Pitch drop: 0 = 2.5 octaves, up to 5. |
-| LAYER + DECAY | Sweep Time `STIM` | 0 | How fast the pitch drops: 0 = the quick original drop (20 ms), up to a long 135 ms zap. |
-| LAYER + COLOR | Rumble Level `RLVL` | 0 | 0 = standard, up to ×3. |
-| LAYER + SHAPE | Tail Pitch `TPIT` | 0 | 0 = long rolling loops; up = shorter loops, higher metallic ring. |
-
-Source: original code (MIT) · CPU 5.8 / 9.0 % of a block (defaults / charge)
-
-### 15 909 Drums
-
-The TR-909 kit apart from the kick, in one machine: SHAPE picks the voice on each trig (lock it per step): low, mid and high tom, rim shot, clap, closed and open hat, ride, crash and snare. Each part keeps ringing when another is hit (a clap does not cut a tom, a hat does not cut the crash), as on the real 909. The knobs go to the voice of the last trig.
+TR-909 kick from analog circuit models, tuned against recordings of real 909s. The extras follow the 909's own accent and classic kick mods.
 
 | Control | Parameter | Default | What it does |
 | --- | --- | --- | --- |
-| COLOR | Tone/ Noise | 64 | Toms: noise in the tom · rim/clap: tone · hats: band-pass centre · ride: bell ↔ wash · crash: low ↔ high band. |
-| SHAPE | Voice | 0 | LT MT HT RIM CLP CH OH RD CR SD (shown by name). |
-| SWEEP | Sweep/ Spread | 64 | Toms: pitch sweep depth · clap: spread · hats: high-pass · ride: bell pitch · crash: swell length. |
-| CONTOUR | Time/ Burst | 64 | Toms: pitch sweep time · clap: burst · hats and cymbals: noise in the metal. |
+| COLOR | BD Attack | 64 | Attack click: 64 sounds like an original 909 at its usual setting, 127 = the 909's full attack, 0 = none. The top of the click is softened. |
+| SHAPE | BD Shape | 64 | Waveshape of the kick. |
+| SWEEP | BD Sweep | 64 | Pitch sweep depth. |
+| CONTOUR | Sweep Time | 64 | Pitch sweep time. |
 | LAYER + PITCH | Accent `ACC` | 0 | Accented hits (PUNCH on) up to 6 dB louder, like turning up the 909's TOTAL ACCENT; plain hits are unchanged. Loud accents round off softly under full scale instead of clipping. |
-| LAYER + DECAY | Range/ Tail `TAIL` | 0 | Toms: wider pitch drop (tuning mod) · clap: longer tail, rim: longer ring · hats/cymbals: Long Decay (up to ×15). |
-| LAYER + COLOR | Drift `DRFT` | 0 | Each hit gets a slightly different pitch (up to ±25 cents) and level (about ±1 dB), like the parts of a real drum machine drifting from hit to hit. 0 = every hit identical. |
-| LAYER + SHAPE | Tone `TONE` | 0 | Toms, rim, clap and snare: tilt EQ, darker to brighter. No effect on the hats. |
+| LAYER + DECAY | Tune Decay `TDEC` | 0 | Pitch envelope decay extended up to 4× (a longer, boomier pitch drop). |
+| LAYER + COLOR | Click `CLIK` | 0 | Attack transient level. |
+| LAYER + SHAPE | Tone `TONE` | 0 | Tilt EQ: darker, lows up and highs down. |
 
-SD (Voice 9) is the 909 snare: two tuned shells with a pitch bend and a snappy noise path, tuned against recordings of real 909 snares (about 178 Hz at C4). On the SD, COLOR is SNAPPY, SWEEP the shell bend, CONTOUR the shell decay and DECAY the snappy length (the 909's TONE knob).
+Source: DMDaudio model909 (MIT) · CPU 4.3 / 9.0 % of a block (defaults / charge)
 
-Source: DMDaudio model909 (MIT) for the toms, rim and clap; original code for the hats and cymbals · CPU 8.3 / 20.5 % of a block (defaults / charge)
-
-### 16 606 Drums
+### 15 606 Drums
 
 A TR-606 kit in one machine; SHAPE picks the voice on each trig (lock it per step). No clap. PITCH tunes (64 = the 606), DECAY sets the decay (÷6 to ×6; the screen reads −64 to +63, 0 = the 606), PUNCH is the accent (+3 dB). Tuned against recordings of a real 606.
 
@@ -636,6 +627,23 @@ The extras act on the voice SHAPE currently selects.
 
 Source: original code, after Matthew Fecher's TR-606 analysis (MIT) · CPU 6.2 / 9.5 % of a block (defaults / charge)
 
+### 16 707 Percussion
+
+TR-707 style percussion: the parts the 909, 808 and 606 kits lack. SHAPE picks the part on each trig: CB cowbell, TB tambourine, CP hand clap, RS rim shot, CR crash, RD ride. Each part keeps ringing when another one plays on the same track (a crash under a cowbell); the knobs act on the last part played, the others keep the settings of their trig. Every part is synthesised, with no 707 sample, at the 707's lo-fi grain: 24 kHz and 8 bits, the cymbals 6 bits. PITCH tunes the part (64 = as named, ±2 octaves), DECAY sets its length (64 = as named, 0 = very short, 127 = six times longer), PUNCH is the accent.
+
+| Control | Parameter | Default | What it does |
+| --- | --- | --- | --- |
+| COLOR | Tone | 64 | CB and CP: the band, ±1 octave. TB: the pitch of the jingles. RS: drive into the clip. CR and RD: the high-pass, ±1 octave. |
+| SHAPE | Voice | CB | CB, TB, CP, RS, CR, RD, taken at each trig (p-lock it to play several parts on one track). |
+| SWEEP | Snap | 64 | CB: the stick click. TB: the shaker noise. CP: the tail. RS: the click. CR: noise in the metal. RD: bell ↔ wash. |
+| CONTOUR | Spread | 64 | CB: the interval of its two tones. TB: the spacing of the three shakes. CP: the spacing of the claps. RS: the upper tone. CR and RD: the spread of the metal tones. |
+| LAYER + PITCH | Drift `DRFT` | 0 | Pitch (up to ±25 cents) and level (±1 dB) vary a little from hit to hit. |
+| LAYER + DECAY | Long Decay `LONG` | 0 | Lengthens DECAY, up to 50 times: long crashes and rides. |
+| LAYER + COLOR | — | 0 | Unused. |
+| LAYER + SHAPE | Accent Level `ACC` | 0 | How much louder PUNCH hits are. |
+
+Source: original code (MIT) after the published descriptions of the TR-707; no sample, no code from elsewhere · CPU ≈ 5 / 14.0 % of a block (one part at defaults, estimated / charge)
+
 ### 17 808 Hats & cymbal
 
 The TR-808 hi-hat and cymbal in one machine: six square oscillators through band-pass and high-pass filters. SHAPE picks the voice on each trig: 0–63 the hat, 64–127 the cymbal, and within each half it is that voice's high-pass. The hat and the cymbal each keep ringing when the other is hit. The cymbal plays 32 steps longer than DECAY (DECAY 32 = a closed-ish hat).
@@ -653,7 +661,226 @@ The TR-808 hi-hat and cymbal in one machine: six square oscillators through band
 
 Source: an original TR-808 circuit model (MIT) · CPU 5.0 / 16 % of a block (defaults / charge)
 
-### 18 METL2 Metal
+### 18 909 Drums
+
+The TR-909 kit apart from the kick, in one machine: SHAPE picks the voice on each trig (lock it per step): low, mid and high tom, rim shot, clap, closed and open hat, ride, crash and snare. Each part keeps ringing when another is hit (a clap does not cut a tom, a hat does not cut the crash), as on the real 909. The knobs go to the voice of the last trig.
+
+| Control | Parameter | Default | What it does |
+| --- | --- | --- | --- |
+| COLOR | Tone/ Noise | 64 | Toms: noise in the tom · rim/clap: tone · hats: band-pass centre · ride: bell ↔ wash · crash: low ↔ high band. |
+| SHAPE | Voice | 0 | LT MT HT RIM CLP CH OH RD CR SD (shown by name). |
+| SWEEP | Sweep/ Spread | 64 | Toms: pitch sweep depth · clap: spread · hats: high-pass · ride: bell pitch · crash: swell length. |
+| CONTOUR | Time/ Burst | 64 | Toms: pitch sweep time · clap: burst · hats and cymbals: noise in the metal. |
+| LAYER + PITCH | Accent `ACC` | 0 | Accented hits (PUNCH on) up to 6 dB louder, like turning up the 909's TOTAL ACCENT; plain hits are unchanged. Loud accents round off softly under full scale instead of clipping. |
+| LAYER + DECAY | Range/ Tail `TAIL` | 0 | Toms: wider pitch drop (tuning mod) · clap: longer tail, rim: longer ring · hats/cymbals: Long Decay (up to ×15). |
+| LAYER + COLOR | Drift `DRFT` | 0 | Each hit gets a slightly different pitch (up to ±25 cents) and level (about ±1 dB), like the parts of a real drum machine drifting from hit to hit. 0 = every hit identical. |
+| LAYER + SHAPE | Tone `TONE` | 0 | Toms, rim, clap and snare: tilt EQ, darker to brighter. No effect on the hats. |
+
+SD (Voice 9) is the 909 snare: two tuned shells with a pitch bend and a snappy noise path, tuned against recordings of real 909 snares (about 178 Hz at C4). On the SD, COLOR is SNAPPY, SWEEP the shell bend, CONTOUR the shell decay and DECAY the snappy length (the 909's TONE knob).
+
+Source: DMDaudio model909 (MIT) for the toms, rim and clap; original code for the hats and cymbals · CPU 8.3 / 20.5 % of a block (defaults / charge)
+
+### 19 BIAS Percussion
+
+A percussion and drone voice: six oscillators with their own decays and an unlimited wavefolder, all on an internal clock locked to the pitch. From deep toms and kicks to bells, metal and buzzing drones. PITCH and FINE tune it (two octaves below the note, as the original); DECAY runs from 10 ms to 4 s, 127 drones; GATE holds the envelopes at half level while the note is held.
+
+| Control | Parameter | Default | What it does |
+| --- | --- | --- | --- |
+| COLOR | Harm | 40 | Harmonics: one tone, a second one over the first quarter, then four upper partials. |
+| SHAPE | Morph | 43 | Oscillator shape: sine, triangle, saw, square, and blends; snaps onto each pure shape. |
+| SWEEP | Spread | 16 | Partial ratios from harmonic 1-2-3-4-5-6 to inharmonic 1-2-3-5-7-11. |
+| CONTOUR | Fold | 24 | Wavefolder threshold; above 96, pulses at the folded peaks. |
+| LAYER + PITCH | Liquid `LIQ` | 0 | Pitch drop on the hit, 0 to +36 semitones (0 = PUNCH gives the original's +24 drop). |
+| LAYER + DECAY | Liq Time `LQTM` | 0 | Length of the pitch drop: 0 = 25 ms, otherwise 5 to 150 ms. |
+| LAYER + COLOR | Strike `STRK` | 0 | A noise burst on the attack. |
+| LAYER + SHAPE | Drive `DRV` | 0 | Gain ×1 to ×16 into the output limiter. |
+
+Lighter than the original: internal clock 12–24 kHz, shapes snapped, 512-point tables and quiet oscillators skipped, about 30 % less CPU at the defaults.
+
+Source: Ported from 100demons' bias 2.0 (MIT): a clean-room voice after the published description of the Noise Engineering Basimilus Iteritas Alia (no Noise Engineering code) · CPU 2.5 / 6.0 % of a block (defaults / charge)
+
+### 20 ACID BassDevil Fish
+
+A TB-303 style bass: saw or square into a resonant filter with its own envelope, slides from your trigs, and a drive, tuned against a Behringer TD-3. The four extras are Devil Fish style modifications.
+
+| Control | Parameter | Default | What it does |
+| --- | --- | --- | --- |
+| COLOR | Cutoff | 40 | Filter cutoff, down to 100 Hz. |
+| SHAPE | Reso | 90 | Resonance. |
+| SWEEP | Env Mod | 80 | Filter envelope depth. |
+| CONTOUR | Drive | 0 | From warmth to a crunchy growl. |
+| DECAY | Decay |  | Filter envelope (200 ms to 2 s) and amp decay. |
+| PUNCH | Wave |  | Off = saw, on = square. |
+| GATE | Gate |  | On: the note holds while the trig lasts, then decays with DECAY. |
+| LAYER + PITCH | Slide Time `SLID` | 0 | 0 = the stock 50 ms slide, up to a 1 s glide. |
+| LAYER + DECAY | Filter FM `FFM` | 0 | Devil Fish: the oscillator modulates the cutoff, up to ±3 octaves. Metallic sidebands, a growl that follows the note. Try 40, then full with a low cutoff. |
+| LAYER + COLOR | Muffler `MUFF` | 0 | Devil Fish: soft clipping after the VCA (gain ×1 to ×8). Loud attacks are squashed and the note gets louder and fatter (about +13 dB at the top), with peaks capped. Try 80. |
+| LAYER + SHAPE | Accent `ACC` | 0 | 303 accent driven by velocity: cutoff jump, louder hit and the stacked “wow” on close accents. |
+
+Slide: make a trig longer (LEN 1.06, 1/8 … INF) than the gap to the next trig and the note glides into the next one instead of retriggering.
+
+TD-3 tuning: a gentle low cut after the filter (150 Hz, up to 300 Hz with RESO) so the fundamental no longer swamps the harmonics, the square high for 44 % of the cycle, and the cutoff reaching down to 100 Hz. Closer to the TD-3: about 2.5 dB average harmonic error on the saw and 2.7 dB on the square.
+
+Source: After Robin Schmidt's Open303 (MIT), rewritten in integer code; Devil Fish ideas after Robin Whittle's TB-303 mod · CPU 5.5 / 9.0 % of a block (defaults / charge)
+
+### 21 GROWL Bass
+
+A dark, growling bass: three detuned saws that drift slowly, a sub, a noise layer and a drive into a dark low-pass, with a fast growl (4 to 32 Hz) on the filter, the level and, at high depth, the pitch. DECAY, PUNCH, GATE and velocity: the OS amp envelope, as on TONE.
+
+| Control | Parameter | Default | What it does |
+| --- | --- | --- | --- |
+| COLOR | Detune | 40 | Spread of the two side saws, 2.5 to 60 cents: slow beating low down, a wide chorus at the top. |
+| SHAPE | Growl Rate | 72 | 4 to 32 Hz (about 13 Hz at 72); restarts at each note. |
+| SWEEP | Growl Depth | 64 | 0 = none. Opens and closes the filter (up to ±2 octaves) and the level (to −12 dB); the top quarter wobbles the pitch too (±1.5 semitones). |
+| CONTOUR | Tone | 60 | Low-pass cutoff, about 30 Hz to 6 kHz, half key tracking. |
+| LAYER + PITCH | Sub Level `SUB` | 0 | Sine one octave below the note; 0 = none. |
+| LAYER + DECAY | Attack `ATK` | 0 | 0 = none; up = a fade-in after each trig, 1.3 ms to 3 s. |
+| LAYER + COLOR | Noise `NOIS` | 0 | White noise into the drive and the filter; 0 = none. |
+| LAYER + SHAPE | Drive `DRV` | 0 | 0 = warm; up to ×16 into a soft knee (hard clipping), before the filter. |
+
+Best between C1 and C2. Try SHAPE 110 and SWEEP 90 for a fast 23 Hz snarl, or Drive 100 with Tone low for a dark, saturated sub.
+
+Source: original code (MIT) · CPU 4.8 / 7.0 % of a block (defaults / charge)
+
+### 22 MACRO Synth
+
+A macro-oscillator with 47 synthesis models: classic and sync waves, triple oscillators, swarm, filtered waves, vowels and formants, FM, physical models, drums, wavetables and noise. DECAY, GATE and PUNCH work as on TONE.
+
+| Control | Parameter | Default | What it does |
+| --- | --- | --- | --- |
+| COLOR | Timbre | 64 | First Braids parameter; what it does depends on the model. |
+| SHAPE | Model | 0 | Picks one of the 47 models (0–46), shown as a 3-letter name. Lock it on a step to change model per step. |
+| SWEEP | Color | 64 | Second Braids parameter; depends on the model. |
+| CONTOUR | Env Timbre | 0 | Lets the amp envelope open the timbre: each note starts brighter and closes as it fades. |
+| FUNC + PITCH | Lo-fi |  | Centre = off. Left: sample rate down from 48 kHz to about 4 kHz (46K…4K). Right: 12 bits down to 2 (12B…2B). |
+| LAYER + PITCH | Attack `ATK` | 0 | A fade-in at the start of each note, 1 ms to 2 s. |
+| LAYER + DECAY | Env Color `ENVC` | 0 | Envelope amount on the second parameter (Color). |
+| LAYER + COLOR | Lofi Bits `BITS` | 0 | Bit reduction on its own knob. |
+| LAYER + SHAPE | Lofi Rate `RATE` | 0 | Sample-rate reduction on its own knob. |
+
+Models in order: CSW MRF SSQ SNT BUZ QSB SSB QSY SSY · 3SW 3SQ 3TR 3SN 3RM · SWM CMB TOY · FLP FPK FBP FHP · VSM VOW FOF HRM · FM FBM CFM · PLK BOW BLW FLT BEL DRM · KCK CYM SNR · WTB WMP WLN WPP · NOI TPK CLK CLD PRT QPS.
+
+Source: Braids by Émilie Gillet (MIT), compiled unchanged · CPU 4.0 / 15 % of a block (defaults / charge)
+
+### 23 VACF Synth
+
+A virtual-analog voice: a variable-shape oscillator and a sub into two state-variable filters, with a filter envelope, hard sync, a detuned second oscillator and drive. DECAY, PUNCH and GATE: the OS amp envelope.
+
+| Control | Parameter | Default | What it does |
+| --- | --- | --- | --- |
+| COLOR | Cutoff | 50 | −2 to +8 octaves from the note (follows the keyboard). |
+| SHAPE | Reso | 40 | None to self-oscillation. |
+| SWEEP | Env Mod | 60 | Filter envelope 0 to +5 octaves, decaying with DECAY. |
+| CONTOUR | Wave | 0 | 0–63 saw → square, 64–127 square → narrow pulse. |
+| LAYER + PITCH | Sync `SYNC` | 0 | Oscillator hard-synced and swept 0 to +36 semitones. |
+| LAYER + DECAY | Detune `DET` | 0 | A second oscillator 0 to +40 cents (reese). |
+| LAYER + COLOR | Sub `SUB` | 0 | Triangle one octave down, up to 0.8. |
+| LAYER + SHAPE | Drive `DRV` | 0 | Input gain ×0.85 to ×5.85 into the first clipper. |
+
+Source: After the Plaits virtual-analog VCF engine by Émilie Gillet (MIT); written from scratch · CPU 6.8 / 14.0 % of a block (defaults / charge)
+
+### 24 XMOD Synth
+
+Cross-modulation: a carrier at the note and a modulator at a musical ratio, combined by six algorithms that CONTOUR morphs through. Waves are deliberately not band-limited. DECAY, PUNCH and GATE: the OS amp envelope.
+
+| Control | Parameter | Default | What it does |
+| --- | --- | --- | --- |
+| COLOR | Timbre | 40 | The algorithm's amount (fade, fold gain, ring drive, XOR bits, comparator mix). |
+| SHAPE | Mod Ratio | 40 | 1/4, 1/2, 1, 3/2, 2, 5/2, 3, 4, 5, 6, 7. |
+| SWEEP | Mod Wave | 0 | Sine → triangle → saw → square. |
+| CONTOUR | Algo | 50 | Crossfade → fold → diode ring → ring → XOR → comparator. |
+| LAYER + PITCH | Car Wave `CWAV` | 0 | Carrier wave: sine → triangle → saw → square. |
+| LAYER + DECAY | Mod Env `MENV` | 0 | Timbre jumps up at each trig and decays (a quarter of DECAY). |
+| LAYER + COLOR | Detune `DET` | 0 | Modulator 0 to +1 semitone. |
+| LAYER + SHAPE | Crush `CRSH` | 0 | Sample-and-hold 1–32 and 17 down to 5 bits. |
+
+Source: After the Warps cross-modulation algorithms by Émilie Gillet (MIT); written from scratch · CPU 5.1 / 7.0 % of a block (defaults / charge)
+
+### 25 UBSAW Synth
+
+The JP-8000 “supersaw”: seven detuned saws, plus two or three chord saws on the same chords as ATMOS, on the detune and mix curves measured on the original. Every saw starts at a random phase on each note and drifts slowly, so the sound stays wide and alive. Trance and hoover stabs, wide leads, pads. DECAY, PUNCH and GATE: the OS amp envelope.
+
+| Control | Parameter | Default | What it does |
+| --- | --- | --- | --- |
+| COLOR | Detune | 64 | Spread of the six side saws, from unison to the full JP-8000 spread; most of the travel is in the subtle range, the top end opens fast. |
+| SHAPE | Mix | 80 | 0: the centre saw alone; up: the side saws come in as the centre one drops back. |
+| SWEEP | Chord | 0 | OFF, then the chords of ATMOS, shown by name: OCT 5TH MIN MI7 MI9 M11 SU2 SU4 MAJ MA7 DRK CLU. The note you play is the supersaw; the other notes of the chord come in as plain saws (OCT and 5TH add the octave below too). |
+| CONTOUR | Chord Level | 0 | How loud the chord saws are: 0 = balanced under the supersaw, up to three times louder. Does nothing with Chord OFF. |
+| LAYER + PITCH | Low Cut `LCUT` | 0 | Thins the low end with a high pass that follows the note, up to twice its pitch, like the JP-8000's supersaw filter. For a real filter, use the track filter. |
+| LAYER + DECAY | Drift `DRFT` | 0 | Adds a slower random detune to each saw, up to about 12 cents. |
+
+For a fade-in, use the track's Attack (knob layer, VOL + DIST); for a low pass, the track filter (LP or LP24). UBSAW has no filter or Attack of its own since the cleanup of 19/11/2026: projects saved before then sound different (CONTOUR is now Chord Level, the old Attack value becomes Low Cut, and the chord numbers follow the new list).
+
+Source: original code (MIT) on Adam Szabo's analysis of the JP-8000 super saw (2010); idea of Graham Keane's UberSaw (MIT), no code used · CPU 4.6 / 7.5 % of a block (defaults / charge)
+
+### 26 DX Synth
+
+Six-operator FM like a DX7: the 32 classic algorithms, per-operator envelopes, feedback, and a bank of 32 dark sounds of its own (no Yamaha patches). C4 at PITCH 64. DECAY, PUNCH and GATE: the OS amp envelope; the end of the note releases the operator envelopes.
+
+| Control | Parameter | Default | What it does |
+| --- | --- | --- | --- |
+| COLOR | Patch | 0 | One of 32 sounds, shown by name. Metal: BEL TUB GNG ANV CLG PIP SHD CHN · basses: BAS SUB RBS GRW · leads: SAW SQR · brass: BRS STB HRN · keys and pads: ORG PAD DRN · drums: HIT KIK SNR HAT CYM TOM · noise and FX: ZAP SIR NOI SCR BLD VOX. Or the 32 voices of a DX7 bank you build in (see [Your own DX sounds](#c1-dx)). |
+| SHAPE | Bright | 64 | Level of the modulators, −18 to +18 dB around the patch. Reads −64 to +63 on the screen, 0 = as the patch. |
+| SWEEP | Env Time | 64 | Every envelope ×4 faster (−64) to ×4 slower (+63); reads −64 to +63 on the screen, 0 = as the patch. |
+| CONTOUR | Algo | 0 | PAT = the patch's own algorithm, A1–A32 = DX7 algorithms 1–32. |
+| LAYER + PITCH | Feedback `FB` | 0 | 0 = the patch's; up adds up to 7 steps of operator feedback. |
+| LAYER + DECAY | Op6 Ratio `OP6R` | 0 | 0 = the patch's; up sweeps operator 6 from ½ to 32× the note, continuously. |
+| LAYER + COLOR | Vel Sens `VELS` | 0 | 0 = the patch's; up makes soft notes darker (the modulators follow velocity). |
+| LAYER + SHAPE | Detune `DET` | 0 | 0 = none; up spreads the six operators by up to ±24 cents. |
+
+Source: original 6-operator FM (MIT); the 32 DX7 algorithms in Plaits' encoding (Émilie Gillet, MIT) · CPU 6.5 / 10.5 % of a block (defaults / charge)
+
+### 27 CHIPS Chiptune
+
+CHIPS makes hard-synced square tones and a stepped triangle bass. SHAPE selects a chord; OCT plays only the note. CONTOUR sets the arpeggio speed inside each note: the left half follows the song tempo and the right half gives a free speed. SWEEP bends the pitch into the note at each trig. COLOR changes the square wave. Hold MACHINES and press PUNCH to switch the bass on, or GATE to switch the arpeggio between up and up-down. The bass follows the arpeggio and sits an octave below it.
+
+PITCH and FINE tune the note. DECAY and the amp envelope work as on TONE. Chord names appear in the value display.
+
+Source: CHIPS, model27 (MIT), based on the Mutable Instruments Plaits chiptune model (MIT).
+
+### 28 MAXSAW Synth
+
+MAXSAW stacks seven detuned sawtooths around the played note for wide leads, pads and stabs. COLOR spreads the six side saws; SHAPE mixes them against the centre saw. SWEEP moves the high-pass tone relative to the note. CONTOUR sets how far the phases scatter at each trig. Hold MACHINES and press PUNCH to add a sub saw two octaves below the note.
+
+PITCH and FINE tune the stack. DECAY, PUNCH and GATE use the normal amp envelope. With the phase spread low and the saws close together, the initial attack can briefly distort.
+
+Source: MAXSAW, model27 (MIT), following Adam Szabo's published Super Saw analysis.
+
+### 29 TERRA Synth
+
+TERRA plays the height of a moving point over a wave surface. COLOR selects and blends eight surfaces, from smooth tones to bright, complex waves. SHAPE sets the path radius; small values approach a sine wave, while larger values use more of the surface. SWEEP shifts the path across the surface. CONTOUR mixes in the auxiliary sine output. PITCH and FINE tune the note.
+
+Source: TERRA, model27 (MIT), based on the Mutable Instruments Plaits wave-terrain model and its wavetable data (MIT).
+
+### 30 VOSIM Synth
+
+VOSIM shapes two sine formants into repeating windows, from vowel-like tones to buzzing sounds. COLOR sets the first formant and SHAPE the second; their values represent note numbers, with 69 at A4. SWEEP lets the formants follow the played note, from fixed at 0 to fully tracking at 127. CONTOUR changes the window from a bell shape to a fade within each period. PITCH and FINE tune the note.
+
+Source: VOSIM, model27 (MIT), based on the Mutable Instruments Braids VOSIM oscillator (MIT).
+### 31 ATMOS Pad
+
+A dark pad: a 4-note chord of detuned saw pairs under a dark low-pass that drifts slowly at random, with its own diffuse plate tail, nothing above about 7 kHz. Own envelope: DECAY is the release (127 = holds). GATE on = a drone with no trigs while the sequencer plays (STOP releases it, PLAY starts it again).
+
+| Control | Parameter | Default | What it does |
+| --- | --- | --- | --- |
+| PITCH | Pitch |  | Root of the chord: PITCH 64 + C4 = C3. |
+| COLOR | Color | 72 | Low-pass 110 Hz to 6.6 kHz: very dark at 72, 18 dB/oct when dark, opening to 12 dB/oct. |
+| SHAPE | Chord | 3 | OCT 5TH MIN MI7 MI9 M11 SU2 SU4 MAJ MA7 DRK CLU, shown by name (default MI7). CLU: a low root under a b7/octave/b9 cluster. |
+| SWEEP | Drift | 64 | Slow random swings (10 to 16 s each) of the cutoff (up to ±1.5 octaves) and the level (to −3 dB); 0 = still. |
+| CONTOUR | Space | 70 | Plate tail: 0 = dry, up = longer (about 1 to 12 s) and wetter (to 60 %). |
+| DECAY | Release | 90 | Release after the note, 10 ms to 30 s (about 3 s at 90); 127 = holds forever. |
+| LAYER + PITCH | Swell `SWEL` | 0 | Fade-in: 0 = 20 ms, about 1.5 s at 50, 10 s at 127. |
+| LAYER + DECAY | Air `AIR` | 0 | Breathy noise under the same filter; 0 = none. |
+| LAYER + COLOR | Wobble `WOBL` | 0 | Tape-like pitch wobble, 0.2 to 4 Hz, up to ±30 cents; 0 = none. |
+| LAYER + SHAPE | Width `WIDE` | 0 | Detune of each saw pair, 6 to 40 cents. The track is mono, so width becomes beating. |
+
+Recipes: dark pad: defaults, play a minor chord root around A2–D3. LF drone: GATE on, CLU, COLOR 55, Width 70, Swell 50. Slow filter swell: SWEEP 110–127 and wait 20 s.
+
+With COLOR, Air and SWEEP all at 127 it is bright and hissy by design (white noise through an open filter).
+
+Source: original code (MIT); plate after Jon Dattorro's published figure · CPU 10.2 / 16.5 % of a block (defaults / charge)
+
+### 32 METL2 Metal
 
 Modal metal: a mallet or noise exciter into 8 damped resonators whose ratios morph across six materials. Its own envelopes: DECAY = damping, the lowest mode ringing 50 ms to 10 s.
 
@@ -670,7 +897,7 @@ Modal metal: a mallet or noise exciter into 8 damped resonators whose ratios mor
 
 Source: After the modal resonators of Rings and Plaits by Émilie Gillet (MIT); written from scratch · CPU 6.5 / 9.0 % of a block (defaults / charge)
 
-### 19 SPEAK Voice
+### 33 SPEAK Voice
 
 A formant speech synthesizer that turns a sequence of trigs into short spoken phrases. It has an original bank of 128 words and uses no Texas Instruments speech ROM, code, or samples. The voice runs at an 8 kHz formant rate and is interpolated to the Model:Cycles 48 kHz audio rate.
 
@@ -735,7 +962,7 @@ The full word bank, with the index used by SHAPE:
 | 42 | SEE |
 | 43 | HEAR |
 | 44 | SAY |
-| 45 | SPEAK |
+| 33 | SPEAK |
 | 46 | TELL |
 | 47 | ASK |
 | 48 | DO |
@@ -821,163 +1048,15 @@ The full word bank, with the index used by SHAPE:
 
 Source: Speak machine port from SuperModel (MIT); original word pronunciations and formant synthesis.
 
-### 20 BIAS Percussion
+### 34 SOLID Physical model
 
-A percussion and drone voice: six oscillators with their own decays and an unlimited wavefolder, all on an internal clock locked to the pitch. From deep toms and kicks to bells, metal and buzzing drones. PITCH and FINE tune it (two octaves below the note, as the original); DECAY runs from 10 ms to 4 s, 127 drones; GATE holds the envelopes at half level while the note is held.
+SOLID plays a struck resonant body, moving from string through membrane, marimba, bar and bell to glass as BODY changes. It can be struck by a soft or hard mallet, a short noise burst, or sustained noise. Each material has its own set of overtones. DECAY sets the body's ring time; GATE damps it after the note ends. A new strike also damps any ringing body on that track.
 
-| Control | Parameter | Default | What it does |
-| --- | --- | --- | --- |
-| COLOR | Harm | 40 | Harmonics: one tone, a second one over the first quarter, then four upper partials. |
-| SHAPE | Morph | 43 | Oscillator shape: sine, triangle, saw, square, and blends; snaps onto each pure shape. |
-| SWEEP | Spread | 16 | Partial ratios from harmonic 1-2-3-4-5-6 to inharmonic 1-2-3-5-7-11. |
-| CONTOUR | Fold | 24 | Wavefolder threshold; above 96, pulses at the folded peaks. |
-| LAYER + PITCH | Liquid `LIQ` | 0 | Pitch drop on the hit, 0 to +36 semitones (0 = PUNCH gives the original's +24 drop). |
-| LAYER + DECAY | Liq Time `LQTM` | 0 | Length of the pitch drop: 0 = 25 ms, otherwise 5 to 150 ms. |
-| LAYER + COLOR | Strike `STRK` | 0 | A noise burst on the attack. |
-| LAYER + SHAPE | Drive `DRV` | 0 | Gain ×1 to ×16 into the output limiter. |
+COLOR changes the brightness and upper-mode decay. SHAPE selects and blends the body materials. SWEEP changes where the body is heard. CONTOUR selects the exciter: mallet at the left, a burst through the middle, sustained noise at the right. PITCH and FINE tune the body as on other machines.
 
-Lighter than the original: internal clock 12–24 kHz, shapes snapped, 512-point tables and quiet oscillators skipped, about 30 % less CPU at the defaults.
+Source: SOLID, model27 (MIT) · Plaits is not used by this machine.
 
-Source: Ported from 100demons' bias 2.0 (MIT): a clean-room voice after the published description of the Noise Engineering Basimilus Iteritas Alia (no Noise Engineering code) · CPU 2.5 / 6.0 % of a block (defaults / charge)
-
-### 21 ACID BassDevil Fish
-
-A TB-303 style bass: saw or square into a resonant filter with its own envelope, slides from your trigs, and a drive, tuned against a Behringer TD-3. The four extras are Devil Fish style modifications.
-
-| Control | Parameter | Default | What it does |
-| --- | --- | --- | --- |
-| COLOR | Cutoff | 40 | Filter cutoff, down to 100 Hz. |
-| SHAPE | Reso | 90 | Resonance. |
-| SWEEP | Env Mod | 80 | Filter envelope depth. |
-| CONTOUR | Drive | 0 | From warmth to a crunchy growl. |
-| DECAY | Decay |  | Filter envelope (200 ms to 2 s) and amp decay. |
-| PUNCH | Wave |  | Off = saw, on = square. |
-| GATE | Gate |  | On: the note holds while the trig lasts, then decays with DECAY. |
-| LAYER + PITCH | Slide Time `SLID` | 0 | 0 = the stock 50 ms slide, up to a 1 s glide. |
-| LAYER + DECAY | Filter FM `FFM` | 0 | Devil Fish: the oscillator modulates the cutoff, up to ±3 octaves. Metallic sidebands, a growl that follows the note. Try 40, then full with a low cutoff. |
-| LAYER + COLOR | Muffler `MUFF` | 0 | Devil Fish: soft clipping after the VCA (gain ×1 to ×8). Loud attacks are squashed and the note gets louder and fatter (about +13 dB at the top), with peaks capped. Try 80. |
-| LAYER + SHAPE | Accent `ACC` | 0 | 303 accent driven by velocity: cutoff jump, louder hit and the stacked “wow” on close accents. |
-
-Slide: make a trig longer (LEN 1.06, 1/8 … INF) than the gap to the next trig and the note glides into the next one instead of retriggering.
-
-TD-3 tuning: a gentle low cut after the filter (150 Hz, up to 300 Hz with RESO) so the fundamental no longer swamps the harmonics, the square high for 44 % of the cycle, and the cutoff reaching down to 100 Hz. Closer to the TD-3: about 2.5 dB average harmonic error on the saw and 2.7 dB on the square.
-
-Source: After Robin Schmidt's Open303 (MIT), rewritten in integer code; Devil Fish ideas after Robin Whittle's TB-303 mod · CPU 5.5 / 9.0 % of a block (defaults / charge)
-
-### 22 GROWL Bass
-
-A dark, growling bass: three detuned saws that drift slowly, a sub, a noise layer and a drive into a dark low-pass, with a fast growl (4 to 32 Hz) on the filter, the level and, at high depth, the pitch. DECAY, PUNCH, GATE and velocity: the OS amp envelope, as on TONE.
-
-| Control | Parameter | Default | What it does |
-| --- | --- | --- | --- |
-| COLOR | Detune | 40 | Spread of the two side saws, 2.5 to 60 cents: slow beating low down, a wide chorus at the top. |
-| SHAPE | Growl Rate | 72 | 4 to 32 Hz (about 13 Hz at 72); restarts at each note. |
-| SWEEP | Growl Depth | 64 | 0 = none. Opens and closes the filter (up to ±2 octaves) and the level (to −12 dB); the top quarter wobbles the pitch too (±1.5 semitones). |
-| CONTOUR | Tone | 60 | Low-pass cutoff, about 30 Hz to 6 kHz, half key tracking. |
-| LAYER + PITCH | Sub Level `SUB` | 0 | Sine one octave below the note; 0 = none. |
-| LAYER + DECAY | Attack `ATK` | 0 | 0 = none; up = a fade-in after each trig, 1.3 ms to 3 s. |
-| LAYER + COLOR | Noise `NOIS` | 0 | White noise into the drive and the filter; 0 = none. |
-| LAYER + SHAPE | Drive `DRV` | 0 | 0 = warm; up to ×16 into a soft knee (hard clipping), before the filter. |
-
-Best between C1 and C2. Try SHAPE 110 and SWEEP 90 for a fast 23 Hz snarl, or Drive 100 with Tone low for a dark, saturated sub.
-
-Source: original code (MIT) · CPU 4.8 / 7.0 % of a block (defaults / charge)
-
-### 23 MACRO Synth
-
-A macro-oscillator with 47 synthesis models: classic and sync waves, triple oscillators, swarm, filtered waves, vowels and formants, FM, physical models, drums, wavetables and noise. DECAY, GATE and PUNCH work as on TONE.
-
-| Control | Parameter | Default | What it does |
-| --- | --- | --- | --- |
-| COLOR | Timbre | 64 | First Braids parameter; what it does depends on the model. |
-| SHAPE | Model | 0 | Picks one of the 47 models (0–46), shown as a 3-letter name. Lock it on a step to change model per step. |
-| SWEEP | Color | 64 | Second Braids parameter; depends on the model. |
-| CONTOUR | Env Timbre | 0 | Lets the amp envelope open the timbre: each note starts brighter and closes as it fades. |
-| FUNC + PITCH | Lo-fi |  | Centre = off. Left: sample rate down from 48 kHz to about 4 kHz (46K…4K). Right: 12 bits down to 2 (12B…2B). |
-| LAYER + PITCH | Attack `ATK` | 0 | A fade-in at the start of each note, 1 ms to 2 s. |
-| LAYER + DECAY | Env Color `ENVC` | 0 | Envelope amount on the second parameter (Color). |
-| LAYER + COLOR | Lofi Bits `BITS` | 0 | Bit reduction on its own knob. |
-| LAYER + SHAPE | Lofi Rate `RATE` | 0 | Sample-rate reduction on its own knob. |
-
-Models in order: CSW MRF SSQ SNT BUZ QSB SSB QSY SSY · 3SW 3SQ 3TR 3SN 3RM · SWM CMB TOY · FLP FPK FBP FHP · VSM VOW FOF HRM · FM FBM CFM · PLK BOW BLW FLT BEL DRM · KCK CYM SNR · WTB WMP WLN WPP · NOI TPK CLK CLD PRT QPS.
-
-Source: Braids by Émilie Gillet (MIT), compiled unchanged · CPU 4.0 / 15 % of a block (defaults / charge)
-
-### 24 VACF Synth
-
-A virtual-analog voice: a variable-shape oscillator and a sub into two state-variable filters, with a filter envelope, hard sync, a detuned second oscillator and drive. DECAY, PUNCH and GATE: the OS amp envelope.
-
-| Control | Parameter | Default | What it does |
-| --- | --- | --- | --- |
-| COLOR | Cutoff | 50 | −2 to +8 octaves from the note (follows the keyboard). |
-| SHAPE | Reso | 40 | None to self-oscillation. |
-| SWEEP | Env Mod | 60 | Filter envelope 0 to +5 octaves, decaying with DECAY. |
-| CONTOUR | Wave | 0 | 0–63 saw → square, 64–127 square → narrow pulse. |
-| LAYER + PITCH | Sync `SYNC` | 0 | Oscillator hard-synced and swept 0 to +36 semitones. |
-| LAYER + DECAY | Detune `DET` | 0 | A second oscillator 0 to +40 cents (reese). |
-| LAYER + COLOR | Sub `SUB` | 0 | Triangle one octave down, up to 0.8. |
-| LAYER + SHAPE | Drive `DRV` | 0 | Input gain ×0.85 to ×5.85 into the first clipper. |
-
-Source: After the Plaits virtual-analog VCF engine by Émilie Gillet (MIT); written from scratch · CPU 6.8 / 14.0 % of a block (defaults / charge)
-
-### 25 XMOD Synth
-
-Cross-modulation: a carrier at the note and a modulator at a musical ratio, combined by six algorithms that CONTOUR morphs through. Waves are deliberately not band-limited. DECAY, PUNCH and GATE: the OS amp envelope.
-
-| Control | Parameter | Default | What it does |
-| --- | --- | --- | --- |
-| COLOR | Timbre | 40 | The algorithm's amount (fade, fold gain, ring drive, XOR bits, comparator mix). |
-| SHAPE | Mod Ratio | 40 | 1/4, 1/2, 1, 3/2, 2, 5/2, 3, 4, 5, 6, 7. |
-| SWEEP | Mod Wave | 0 | Sine → triangle → saw → square. |
-| CONTOUR | Algo | 50 | Crossfade → fold → diode ring → ring → XOR → comparator. |
-| LAYER + PITCH | Car Wave `CWAV` | 0 | Carrier wave: sine → triangle → saw → square. |
-| LAYER + DECAY | Mod Env `MENV` | 0 | Timbre jumps up at each trig and decays (a quarter of DECAY). |
-| LAYER + COLOR | Detune `DET` | 0 | Modulator 0 to +1 semitone. |
-| LAYER + SHAPE | Crush `CRSH` | 0 | Sample-and-hold 1–32 and 17 down to 5 bits. |
-
-Source: After the Warps cross-modulation algorithms by Émilie Gillet (MIT); written from scratch · CPU 5.1 / 7.0 % of a block (defaults / charge)
-
-### 26 DX Synth
-
-Six-operator FM like a DX7: the 32 classic algorithms, per-operator envelopes, feedback, and a bank of 32 dark sounds of its own (no Yamaha patches). C4 at PITCH 64. DECAY, PUNCH and GATE: the OS amp envelope; the end of the note releases the operator envelopes.
-
-| Control | Parameter | Default | What it does |
-| --- | --- | --- | --- |
-| COLOR | Patch | 0 | One of 32 sounds, shown by name. Metal: BEL TUB GNG ANV CLG PIP SHD CHN · basses: BAS SUB RBS GRW · leads: SAW SQR · brass: BRS STB HRN · keys and pads: ORG PAD DRN · drums: HIT KIK SNR HAT CYM TOM · noise and FX: ZAP SIR NOI SCR BLD VOX. Or the 32 voices of a DX7 bank you build in (see [Your own DX sounds](#c1-dx)). |
-| SHAPE | Bright | 64 | Level of the modulators, −18 to +18 dB around the patch. Reads −64 to +63 on the screen, 0 = as the patch. |
-| SWEEP | Env Time | 64 | Every envelope ×4 faster (−64) to ×4 slower (+63); reads −64 to +63 on the screen, 0 = as the patch. |
-| CONTOUR | Algo | 0 | PAT = the patch's own algorithm, A1–A32 = DX7 algorithms 1–32. |
-| LAYER + PITCH | Feedback `FB` | 0 | 0 = the patch's; up adds up to 7 steps of operator feedback. |
-| LAYER + DECAY | Op6 Ratio `OP6R` | 0 | 0 = the patch's; up sweeps operator 6 from ½ to 32× the note, continuously. |
-| LAYER + COLOR | Vel Sens `VELS` | 0 | 0 = the patch's; up makes soft notes darker (the modulators follow velocity). |
-| LAYER + SHAPE | Detune `DET` | 0 | 0 = none; up spreads the six operators by up to ±24 cents. |
-
-Source: original 6-operator FM (MIT); the 32 DX7 algorithms in Plaits' encoding (Émilie Gillet, MIT) · CPU 6.5 / 10.5 % of a block (defaults / charge)
-
-### 27 ATMOS Pad
-
-A dark pad: a 4-note chord of detuned saw pairs under a dark low-pass that drifts slowly at random, with its own diffuse plate tail, nothing above about 7 kHz. Own envelope: DECAY is the release (127 = holds). GATE on = a drone with no trigs while the sequencer plays (STOP releases it, PLAY starts it again).
-
-| Control | Parameter | Default | What it does |
-| --- | --- | --- | --- |
-| PITCH | Pitch |  | Root of the chord: PITCH 64 + C4 = C3. |
-| COLOR | Color | 72 | Low-pass 110 Hz to 6.6 kHz: very dark at 72, 18 dB/oct when dark, opening to 12 dB/oct. |
-| SHAPE | Chord | 3 | OCT 5TH MIN MI7 MI9 M11 SU2 SU4 MAJ MA7 DRK CLU, shown by name (default MI7). CLU: a low root under a b7/octave/b9 cluster. |
-| SWEEP | Drift | 64 | Slow random swings (10 to 16 s each) of the cutoff (up to ±1.5 octaves) and the level (to −3 dB); 0 = still. |
-| CONTOUR | Space | 70 | Plate tail: 0 = dry, up = longer (about 1 to 12 s) and wetter (to 60 %). |
-| DECAY | Release | 90 | Release after the note, 10 ms to 30 s (about 3 s at 90); 127 = holds forever. |
-| LAYER + PITCH | Swell `SWEL` | 0 | Fade-in: 0 = 20 ms, about 1.5 s at 50, 10 s at 127. |
-| LAYER + DECAY | Air `AIR` | 0 | Breathy noise under the same filter; 0 = none. |
-| LAYER + COLOR | Wobble `WOBL` | 0 | Tape-like pitch wobble, 0.2 to 4 Hz, up to ±30 cents; 0 = none. |
-| LAYER + SHAPE | Width `WIDE` | 0 | Detune of each saw pair, 6 to 40 cents. The track is mono, so width becomes beating. |
-
-Recipes: dark pad: defaults, play a minor chord root around A2–D3. LF drone: GATE on, CLU, COLOR 55, Width 70, Swell 50. Slow filter swell: SWEEP 110–127 and wait 20 s.
-
-With COLOR, Air and SWEEP all at 127 it is bright and hissy by design (white noise through an open filter).
-
-Source: original code (MIT); plate after Jon Dattorro's published figure · CPU 10.2 / 16.5 % of a block (defaults / charge)
-
-### 28 SAMPLER Sample
+### 35 SAMPLER Sample
 
 Plays a sample you sent with Elektron Transfer (see Sampling). One sample per track, up to about 71 s. PITCH transposes (64 = as recorded) and so does the trig note (C4 = as recorded), −48 to +36 semitones. DECAY, GATE and PUNCH: the OS amp envelope, as on TONE. Start, End and Loop Start follow the knobs while a note plays, as on the Model:Samples: turn them and you hear it at once (a jump in the playback can click).
 
@@ -994,7 +1073,7 @@ Plays a sample you sent with Elektron Transfer (see Sampling). One sample per tr
 
 Source: original sampler; sample transfer after Model-TG (MIT) · CPU 2.6 / 4.5 % of a block (defaults / charge)
 
-### 29 GRANULAR Sample
+### 36 GRANULAR Sample
 
 Granular playback of the track's sample: up to 8 grains under a Hann-shaped window. DECAY, GATE and PUNCH: the OS amp envelope (the windows shape the grains, the envelope shapes the note).
 
@@ -1011,7 +1090,7 @@ Granular playback of the track's sample: up to 8 grains under a Hann-shaped wind
 
 Source: original granular engine · CPU 4.5 / 8.0 % of a block (defaults / charge)
 
-### 30 WAVETABLE Sample
+### 37 WAVETABLE Sample
 
 Turns the track's sample into a wavetable: frames of 2,048 samples, one period per frame (a short sample is one frame). The phase restarts on each trig. DECAY, GATE and PUNCH: the OS amp envelope.
 
@@ -1028,7 +1107,7 @@ Turns the track's sample into a wavetable: frames of 2,048 samples, one period p
 
 Source: original wavetable engine · CPU 3.3 / 6.0 % of a block (defaults / charge)
 
-### 31 EMPTY Utility
+### 38 EMPTY Utility
 
 Silence, at almost no CPU. A new project (or a cleared kit) puts EMPTY on all six tracks, so you start with the whole CPU budget free; pick the machines you want from there.
 
@@ -1040,7 +1119,7 @@ Its charge is 0, so it is never greyed out.
 
 Source: original code (MIT) · CPU 0.4 / 0 % of a block (defaults / charge)
 
-### 32 MIDI Utility
+### 39 MIDI Utility
 
 
 | Control | Parameter | Default | What it does |
@@ -1060,39 +1139,6 @@ A CC is sent when its value changes: when you turn the knob (with the sequencer 
 
 Source: original code (MIT) · CPU 0.4 / 0 % of a block (defaults / charge)
 
-### 33 UBSAW Synth
-
-The JP-8000 “supersaw”: seven detuned saws, plus two or three chord saws on the same chords as ATMOS, on the detune and mix curves measured on the original. Every saw starts at a random phase on each note and drifts slowly, so the sound stays wide and alive. Trance and hoover stabs, wide leads, pads. DECAY, PUNCH and GATE: the OS amp envelope. It comes after MIDI so that the machines of your earlier projects keep their numbers.
-
-| Control | Parameter | Default | What it does |
-| --- | --- | --- | --- |
-| COLOR | Detune | 64 | Spread of the six side saws, from unison to the full JP-8000 spread; most of the travel is in the subtle range, the top end opens fast. |
-| SHAPE | Mix | 80 | 0: the centre saw alone; up: the side saws come in as the centre one drops back. |
-| SWEEP | Chord | 0 | OFF, then the chords of ATMOS, shown by name: OCT 5TH MIN MI7 MI9 M11 SU2 SU4 MAJ MA7 DRK CLU. The note you play is the supersaw; the other notes of the chord come in as plain saws (OCT and 5TH add the octave below too). |
-| CONTOUR | Chord Level | 0 | How loud the chord saws are: 0 = balanced under the supersaw, up to three times louder. Does nothing with Chord OFF. |
-| LAYER + PITCH | Low Cut `LCUT` | 0 | Thins the low end with a high pass that follows the note, up to twice its pitch, like the JP-8000's supersaw filter. For a real filter, use the track filter. |
-| LAYER + DECAY | Drift `DRFT` | 0 | Adds a slower random detune to each saw, up to about 12 cents. |
-
-For a fade-in, use the track's Attack (knob layer, VOL + DIST); for a low pass, the track filter (LP or LP24). UBSAW has no filter or Attack of its own since the cleanup of 19/11/2026: projects saved before then sound different (CONTOUR is now Chord Level, the old Attack value becomes Low Cut, and the chord numbers follow the new list).
-
-Source: original code (MIT) on Adam Szabo's analysis of the JP-8000 super saw (2010); idea of Graham Keane's UberSaw (MIT), no code used · CPU 4.6 / 7.5 % of a block (defaults / charge)
-
-### 34 707 Percussion
-
-TR-707 style percussion: the parts the 909, 808 and 606 kits lack. SHAPE picks the part on each trig: CB cowbell, TB tambourine, CP hand clap, RS rim shot, CR crash, RD ride. Each part keeps ringing when another one plays on the same track (a crash under a cowbell); the knobs act on the last part played, the others keep the settings of their trig. Every part is synthesised, with no 707 sample, at the 707's lo-fi grain: 24 kHz and 8 bits, the cymbals 6 bits. PITCH tunes the part (64 = as named, ±2 octaves), DECAY sets its length (64 = as named, 0 = very short, 127 = six times longer), PUNCH is the accent. It comes after UBSAW so that the machines of your earlier projects keep their numbers.
-
-| Control | Parameter | Default | What it does |
-| --- | --- | --- | --- |
-| COLOR | Tone | 64 | CB and CP: the band, ±1 octave. TB: the pitch of the jingles. RS: drive into the clip. CR and RD: the high-pass, ±1 octave. |
-| SHAPE | Voice | CB | CB, TB, CP, RS, CR, RD, taken at each trig (p-lock it to play several parts on one track). |
-| SWEEP | Snap | 64 | CB: the stick click. TB: the shaker noise. CP: the tail. RS: the click. CR: noise in the metal. RD: bell ↔ wash. |
-| CONTOUR | Spread | 64 | CB: the interval of its two tones. TB: the spacing of the three shakes. CP: the spacing of the claps. RS: the upper tone. CR and RD: the spread of the metal tones. |
-| LAYER + PITCH | Drift `DRFT` | 0 | Pitch (up to ±25 cents) and level (±1 dB) vary a little from hit to hit. |
-| LAYER + DECAY | Long Decay `LONG` | 0 | Lengthens DECAY, up to 50 times: long crashes and rides. |
-| LAYER + COLOR | — | 0 | Unused. |
-| LAYER + SHAPE | Accent Level `ACC` | 0 | How much louder PUNCH hits are. |
-
-Source: original code (MIT) after the published descriptions of the TR-707; no sample, no code from elsewhere · CPU ≈ 5 / 14.0 % of a block (one part at defaults, estimated / charge)
 
 # Sampling
 
@@ -1332,7 +1378,7 @@ The stock Model:Cycles OS ignores every NRPN it receives. This firmware takes th
 
 | Parameter | CC | Parameter | CC |
 | --- | --- | --- | --- |
-| Machine (1–25) | 70 | Track Level | 95 |
+| Machine (1–39) | 70 | Track Level | 95 |
 | Pitch | 65 | Volume + Dist | 7 |
 | Decay | 80 | Pan | 10 |
 | Color / Shape / Sweep / Contour | 16 / 17 / 18 / 19 | Delay send / Reverb send | 12 / 13 |
@@ -1383,14 +1429,19 @@ DX 10.5 %, ATMOS 16.5 %.
 | 24 | **XMOD** | 5.1 % | 7.0 % |
 | 25 | **UBSAW** | 4.6 % | 7.5 % |
 | 26 | **DX** | 6.5 % | 10.5 % |
-| 27 | **ATMOS** | 10.2 % | 16.5 % |
-| 28 | **METL2** | 6.5 % | 9.0 % |
-| 29 | **SPEAK** | not measured | 15 % guard (provisional) |
-| 30 | **SAMPLER** | 2.6 % | 4.5 % |
-| 31 | **GRANULAR** | 4.5 % | 8.0 % |
-| 32 | **WAVETABLE** | 3.3 % | 6.0 % |
-| 33 | **EMPTY** | 0.4 % | 0 % |
-| 34 | **MIDI** | 0.4 % | 0 % |
+| 27 | **CHIPS** | ≈ 1.6 % | 4.5 % |
+| 28 | **MAXSAW** | ≈ 2.5 % | 4.5 % |
+| 29 | **TERRA** | ≈ 3.3 % | 9.0 % |
+| 30 | **VOSIM** | ≈ 2.9 % | 3.0 % |
+| 31 | **ATMOS** | 10.2 % | 16.5 % |
+| 32 | **METL2** | 6.5 % | 9.0 % |
+| 33 | **SPEAK** | not measured | 15 % guard (provisional) |
+| 34 | **SOLID** | ≈ 3.5 % | 9.0 % |
+| 35 | **SAMPLER** | 2.6 % | 4.5 % |
+| 36 | **GRANULAR** | 4.5 % | 8.0 % |
+| 37 | **WAVETABLE** | 3.3 % | 6.0 % |
+| 38 | **EMPTY** | 0.4 % | 0 % |
+| 39 | **MIDI** | 0.4 % | 0 % |
 | Added on top | Cost per track |
 | --- | --- |
 | Filter | LP / HP / BP 1.2 %, LP24 / HP24 1.7 % per filtered track; OFF costs nothing |
@@ -1408,6 +1459,8 @@ DX 10.5 %, ATMOS 16.5 %.
 - **Heaviest:** 909 with several parts ringing (20.5 %), ATMOS (16.5 %), 808 hat + cymbal (16 %), MACRO on its heaviest models (15 %), VACF (14 %), DX (10.5 %). An ATMOS drone costs its full price even between notes.
 - **Lightest:** 808BD, SAMPLER, BIAS, WAVETABLE, GRANULAR, and MACRO on simple models.
 - **Example** (the total as the MACHINES title shows it): 909BD, 808BD, 909, 808, ACID and SAMPLER = 31 + 63.5 = 94.5 % with every part at its heaviest, so the last machine you pick is greyed out at the default limit; with a lighter 808 track (or EMPTY) it fits.
+
+For SOLID, CHIPS, MAXSAW, TERRA and VOSIM, the displayed estimates are scaled from their MODEL27 emulation instruction counts against the six-TONE reference above; their final CPU charge still needs confirmation on the Model:Cycles.
 
 ## Troubleshooting
 

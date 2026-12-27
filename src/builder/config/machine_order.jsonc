@@ -38,6 +38,10 @@
   { "type": "own", "name": "XMOD" },
   { "type": "own", "name": "UBSAW" },
   { "type": "own", "name": "DX" },
+  { "type": "own", "name": "CHIPS" },
+  { "type": "own", "name": "MAXSAW" },
+  { "type": "own", "name": "TERRA" },
+  { "type": "own", "name": "VOSIM" },
 
   /// pad
   { "type": "own", "name": "ATMOS" },
@@ -45,6 +49,7 @@
   /// organic
   { "type": "own", "name": "METL2" },
   { "type": "own", "name": "SPEAK" },
+  { "type": "own", "name": "SOLID" },
 
   /// sample based
   { "type": "own", "name": "SMP" },

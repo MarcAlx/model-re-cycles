@@ -11,7 +11,8 @@ Every comment should be in english.
 ## Machine order
 
 Machine order is handled in src/builder/config/machine_order.jsonc, stock machines are not reorderable.
-SPEAK follows METL2. Keep its entry in sync with `NW` in
+SPEAK follows METL2. CHIPS, MAXSAW, TERRA, and VOSIM follow DX; SOLID follows
+SPEAK. Keep those entries in sync with `NW` and `CHARGES` in
 `src/builder/tools/gen_machines.py` and the machine tables in the manual.
 
 ## Repo structure
@@ -78,8 +79,8 @@ MCTE reference patches and the existing builder/patcher split.
 
 Five Syntakt DSP machines (**SD VINTAGE** / `SDVtg`, **CP VINTAGE** / `CPVtg`,
 **SY TOY** / `SYToy`, **SY BITS** / `SYBit`, **SY SWARM** / `SYSwm`) are
-integrated **in addition to** the 22 MCTE machines and SPEAK from SuperModel
-(34 total: 6 stock + 5 Syntakt + 22 MCTE + SPEAK), keeping the two-step JSON
+integrated **in addition to** the 22 MCTE machines, SPEAK from SuperModel, and
+five MODEL27 machines (39 total: 6 stock + 5 Syntakt + 22 MCTE + SPEAK + 5 MODEL27), keeping the two-step JSON
 patch workflow with no Elektron bytes stored in the JSON files.
 
 - **Extraction & relocation**: `src/builder/tools/os_dsp.py` unpacks and
@@ -108,6 +109,19 @@ patch workflow with no Elektron bytes stored in the JSON files.
   payload parts from `--syntakt`, use `pack_dense()` for Syntakt payloads, and
   keep compatibility with `--tweaks-dir references/MCTE/...`.
 
+## MODEL27 machines
+
+CHIPS, MAXSAW, TERRA, VOSIM, and SOLID are ported from
+`references/model27/tools/machines/` into matching folders under
+`src/builder/tools/machines/`. Their C and ColdFire assembly sources are
+compiled by the aggregate generator in `src/builder/tools/gen_machines.py`;
+`src/builder/build.py` invokes that generator to emit the machine JSON patch.
+Keep the machine metadata in `NW` and its CPU estimate in `CHARGES` in sync
+with `src/builder/config/machine_order.jsonc`, the machine tables in the
+manual, and the 39-machine count in README.md. MODEL27's license notices stay
+with the copied source. CHIPS, TERRA, and VOSIM also retain the Plaits or
+Braids license text alongside their source.
+
 ## SPEAK machine
 
 SPEAK is ported from `references/SuperModel/tools/machines/speak/` into
@@ -125,7 +139,8 @@ Typical workflow:
 
 1. Put the official Model:Cycles OS 1.13 (`model-cycles_OS1.13.syx`) and
    Syntakt OS 1.42 (`Syntakt_OS1.42.syx`) in `tools/official-firmwares/`.
-2. Run `./scripts/build.sh` to generate JSON patches.
+2. Run `./scripts/build.sh` to generate JSON patches, including the five
+   MODEL27 machines through `src/builder/tools/gen_machines.py`.
 3. Run `./scripts/patch.sh` to create `output/syx/model-re-cycles.syx`.
 4. Run `./scripts/test.sh` to boot the resulting firmware in digiemu.
 
