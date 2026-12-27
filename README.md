@@ -30,6 +30,7 @@ A firmware mod for the [Elektron Model:Cycles](https://www.elektron.se/explore/m
 ## Core philosophy
 
 - Extend Model:Cycles capabilities while keeping the original workflow and character
+- Added feature should bring value to the project and be CPU efficient
 - No Elektron firmware data is stored in this repository, including in JSON patches
 - No web flasher
 - A clean, well-structured repository
