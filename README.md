@@ -2,7 +2,7 @@
 
 ![Boot screen with the version at the top right](./docs/manual/model-re-cycles/img/boot-screen.png)
 
-![GitHub License](https://img.shields.io/github/license/marcalx/model-re-cycles) [![](https://img.shields.io/badge/by-marcalx-blue)](https://github.com/MarcAlx) ![https://img.shields.io/badge/v-1.0.0a-red](https://img.shields.io/badge/v-1.0.0a-red)
+![GitHub License](https://img.shields.io/github/license/marcalx/model-re-cycles?style=flat) [![](https://img.shields.io/badge/by-marcalx-blue)](https://github.com/MarcAlx) ![https://img.shields.io/badge/v-1.0.0a-red](https://img.shields.io/badge/v-1.0.0a-red)
 
 A firmware mod for the [Elektron Model:Cycles](https://www.elektron.se/explore/modelcycles), adding machines and effects and changing parts of the user interface. Check the full manual [here](./docs/manual/model-re-cycles/manual.md). The Model:Cycles is already a capable instrument. This project extends it without trying to port every feature that could be ported.
 
