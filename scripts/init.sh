@@ -65,6 +65,15 @@ download_file \
 download_file \
     'https://www.elektron.se/media/2025/01/Model-Cycles_User-Manual_JPN_OS1.11-2.pdf' \
     "$ROOT/docs/manual/official/Model-Cycles_User-Manual_JPN_OS1.11-2.pdf"
+download_file \
+    'https://www.elektron.se/media/2026/10/Syntakt-User-Manual_ENG_OS1.42_260930.pdf' \
+    "$ROOT/docs/manual/official/Syntakt-User-Manual_ENG_OS1.42_260930.pdf"
+download_file \
+    'https://www.elektron.se/media/2025/09/Syntakt_User_Manual_JA_OS1.20_230303.pdf' \
+    "$ROOT/docs/manual/official/Syntakt_User_Manual_JA_OS1.20_230303.pdf"
+download_file \
+    'https://www.elektron.se/media/2024/09/Syntakt_Quick_Guide_ENG_220928.pdf' \
+    "$ROOT/docs/manual/official/Syntakt_Quick_Guide_ENG_220928.pdf"
 extract_firmware \
     'https://www.elektron.se/media/2024/09/model-cycles_OS1.13.zip' \
     'model-cycles_OS1.13.zip' \
