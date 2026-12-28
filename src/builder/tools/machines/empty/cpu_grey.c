@@ -1,7 +1,7 @@
 /*
  * Budget de CPU de l'écran MACHINES (demande de m_reilly du 30/10/2026, notes/100), dans la charge utile du firmware sans
  * le Syntakt : chaque machine a une charge fixe (son coût tenu le plus lourd mesuré en émulation, en dixièmes de % d'un
- * bloc audio, CG_CHARGES de tools/gen_machines.py CHARGES), chaque piste ajoute son filtre et son FX d'insert. Sur
+ * bloc audio, CG_CHARGES généré depuis les champs charge de machines.jsonc), chaque piste ajoute son filtre et son FX d'insert. Sur
  * l'écran MACHINES (machine-click, notes/88), une machine dont la charge ferait passer les six pistes au-dessus du
  * budget est grisée (nom à moitié allumé) et le curseur la saute ; le titre montre la charge avec la machine montrée
  * sur la piste. Une machine qui n'augmente pas la charge est toujours permise : un vieux projet au-dessus du budget
@@ -55,9 +55,8 @@ typedef struct {                              /* std::function de l'OS : stockag
 #define VIEW_REDRAW   ((void (*)(void *))0x40076082)
 #define VALUE_TEXT    ((void (*)(void *, u32, s32, s32, u32, u32, u32, const char *, ...))0x40071c10)
 #define SAVE_SETTINGS ((void (*)(void))0x400449b8)
-/* -D CG_BASE (le reste de l'OS, dixièmes de %), CG_USB (l'audio USB quand l'hôte le lit), CG_CHARGES (une par machine,
- * dixièmes de %), CG_N, PAGE_H, ML_ROWS, ML_Y0, ML_DY, ML_X_NAME, ML_X_ARROW : de
- * tools/gen_machines.py */
+/* -D CG_BASE (le reste de l'OS, dixièmes de %), CG_USB (l'audio USB quand l'hôte le lit), CG_CHARGES (charges de
+ * machines.jsonc, dixièmes de %), CG_N, PAGE_H, ML_ROWS, ML_Y0, ML_DY, ML_X_NAME, ML_X_ARROW : de tools/gen_machines.py */
 
 #define REC     ((volatile u8 *)0x404e9b80)
 #define USB_ON  (*(volatile u32 *)0x404a0644)       /* l'audio USB part vers l'ordinateur (l'hôte le lit) */

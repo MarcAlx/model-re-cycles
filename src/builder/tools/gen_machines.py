@@ -35,6 +35,7 @@ T8_SRC = HERE / 'machines' / 't8'
 T8_CFLAGS = ['-mcpu=54418', '-O2', '-U_FORTIFY_SOURCE', '-ffreestanding', '-fno-builtin', '-fno-tree-loop-distribute-patterns', '-nostdlib', '-fno-pic', '-fno-common', '-ffunction-sections', '-fdata-sections', '-fomit-frame-pointer', '-Wall', '-Wextra', '-Werror', '-malign-int', '-DMC_RELEASE']
 HI_AT = 737280
 OWN_HI_AT = 745472
+DISPLAY_NAME_SIZE = 12 #13th char appears below scrollbar
 X_CFLAGS = ['-mcpu=54418', '-O2', '-malign-int', '-U_FORTIFY_SOURCE', '-ffreestanding', '-fno-builtin', '-fno-tree-loop-distribute-patterns', '-nostdlib', '-fno-pic', '-fno-common', '-ffunction-sections', '-fdata-sections', '-fomit-frame-pointer', '-Wall', '-Wextra', '-Werror']
 TURN_AT, TURN_OLD = (1073788970, OS('a22c:6:0dfb7dc97252fa7e'))
 SMP_SRC = HERE / 'machines' / 'smp_transfer' / 'smp_transfer.S'
@@ -135,7 +136,7 @@ NW_SRC = HERE / 'machines'
 
 def own_xb():
     return ()
-NW = ({'name': 'UBSAW', 'id': 'ubsaw', 'dir': 'ubersaw', 'src': ('ubersaw.c',), 'image': 4, 'decay': 64, 'update': 'ubersaw_update', 'render': 'ubersaw_render', 'knobs': (('Detune', 'DET', 64), ('Mix', 'MIX', 80), ('Chord', 'CHRD', 0, 0, 12), ('Chord Level', 'CHLV', 0))}, {'name': '606', 'id': '606', 'dir': 't606', 'src': ('t606.c',), 'image': 0, 'decay': 64, 'update': 't606_update', 'render': 't606_render', 'knobs': (('Tone', 'TONE', 64), ('Voice', 'VOIC', 0, 0, 6), ('Sweep', 'SWP', 64), ('Noise', 'NOIS', 64)), 'defs': ('MC_RELEASE',)}, {'name': '909', 'id': '909', 'dir': 't606', 'src': (), 'image': 3, 'decay': 64, 'update': 't909_update', 'render': 't909_render', 'knobs': (('Tone/ Noise', 'TONE', 64), ('Voice', 'VOIC', 0, 0, 9), ('Sweep/ Spread', 'SWP', 64), ('Time/ Burst', 'TIME', 64))}, {'name': 'SMP', 'disp': 'SAMPLER', 'id': 'smp', 'dir': 'smp', 'src': ('smp.c', 'smp_browser.S', 'smp_view.c'), 'image': 1, 'decay': 64, 'update': 'smp_update', 'render': 'smp_render', 'keep': ('smp_tick', 'smp_nrpn', 'sv_epi', 'sv_win', 'nv_ent', 'sf_state_at', 'sf_state_connect', 'smp_getentry', 'smp_parse', 'smp_bmark', 'smp_pick', 'smp_msg', 'smp_sel_hash', 'smp_slot'), 'knobs': (('Start', 'STRT', 0), ('End', 'END', 127), ('Mode', 'MODE', 0, 0, 5), ('Lofi', 'LOFI', 0))}, {'name': 'GRAN', 'disp': 'GRANULAR', 'id': 'gran', 'dir': 'smp', 'src': ('gran.c',), 'image': 1, 'decay': 64, 'update': 'gran_update', 'render': 'gran_render', 'knobs': (('Position', 'POS', 0), ('Size', 'SIZE', 64), ('Density', 'DENS', 64), ('Spray', 'SPRY', 0))}, {'name': 'WAVE', 'disp': 'WAVETABLE', 'id': 'wave', 'dir': 'smp', 'src': ('wave.c',), 'image': 1, 'decay': 64, 'update': 'wave_update', 'render': 'wave_render', 'knobs': (('Position', 'POS', 0), ('Warp', 'WARP', 0), ('Env', 'ENV', 0), ('Env Speed', 'ESPD', 64))}, {'name': 'RUMBL', 'id': 'rumbl', 'dir': 'mutable', 'src': ('rumbl.c',), 'image': 0, 'decay': 64, 'update': 'rumbl_update', 'render': 'rumbl_render', 'knobs': (('Tail', 'TAIL', 64), ('Damp', 'DAMP', 40), ('Drive', 'DRV', 40), ('Hold', 'HOLD', 0))}, {'name': 'VACF', 'id': 'vacf', 'dir': 'mutable', 'src': ('vacf.c',), 'image': 4, 'decay': 50, 'update': 'vacf_update', 'render': 'vacf_render', 'knobs': (('Cutoff', 'CUT', 50), ('Reso', 'RES', 40), ('Env Mod', 'ENV', 60), ('Wave', 'WAVE', 0))}, {'name': 'METL2', 'id': 'metl2', 'dir': 'mutable', 'src': ('metal2.c',), 'image': 2, 'decay': 70, 'update': 'metal2_update', 'render': 'metal2_render', 'knobs': (('Struct', 'STRC', 70), ('Bright', 'BRGT', 80), ('Position', 'POS', 20), ('Exciter', 'EXCT', 10))}, {'name': 'SPEAK', 'id': 'speak', 'dir': 'speak', 'src': ('speak.c',), 'image': 4, 'decay': 64, 'update': 'speak_update', 'render': 'speak_render', 'knobs': (('Voice', 'VOIC', 64), ('Word', 'WORD', 0, 0, 127), ('Speed', 'SPD', 64), ('Artic', 'ART', 64)), 'defs': ('SP_TALK=1', 'SP_SMOOTH=1', 'SP_LEVEL=1', 'SP_HOT155=1', 'SP_SPEED_FIX=1')}, {'name': 'XMOD', 'id': 'xmod', 'dir': 'mutable', 'src': ('xmod.c',), 'image': 4, 'decay': 50, 'update': 'xmod_update', 'render': 'xmod_render', 'knobs': (('Timbre', 'TIMB', 40), ('Mod Ratio', 'RATI', 40), ('Mod Wave', 'MWAV', 0), ('Algo', 'ALGO', 50))}, {'name': 'DX', 'id': 'dx', 'dir': 'dx', 'src': ('dx.c',), 'image': 4, 'decay': 100, 'update': 'dx_update', 'render': 'dx_render', 'knobs': (('Patch', 'PTCH', 0, 0, 31), ('Bright', 'BRGT', 64), ('Env Time', 'ETIM', 64), ('Algo', 'ALGO', 0, 0, 32))}, {'name': 'GROWL', 'id': 'growl', 'dir': 'growl', 'src': ('growl.c',), 'image': 4, 'decay': 80, 'update': 'growl_update', 'render': 'growl_render', 'knobs': (('Detune', 'DET', 40), ('Growl Rate', 'RATE', 72), ('Growl Depth', 'DPTH', 64), ('Tone', 'TONE', 60))}, {'name': 'ATMOS', 'id': 'atmos', 'dir': 'atmos', 'src': ('atmos.c',), 'image': 4, 'decay': 90, 'update': 'atmos_update', 'render': 'atmos_render', 'drone': True, 'knobs': (('Color', 'COLR', 72), ('Chord', 'CHRD', 3, 0, 11), ('Drift', 'DRFT', 64), ('Space', 'SPCE', 70))}, {'name': 'EMPTY', 'id': 'empty', 'dir': 'empty', 'src': ('empty.c', 'cpu_grey.c', 'cg_hooks.S', 'master_eq.c', 'eq_hooks.S', 'fx_early.S', 'sram_cache.c', 'fx_idle.c', 'fx_hooks.S', 'turing.c', 'tm_hooks.S', '../arp/arpx.c', '../arp/arpx_hooks.S', 'scl_hooks.S'), 'image': 4, 'decay': 64, 'update': 'empty_update', 'render': 'empty_render', 'keep': ('cg_default', 'cg_tab', 'eq_out', 'eq_psave', 'eq_pload', 'eq_enc', 'eq_draw', 'eq_nrpn', 'eq_tick', 'eq_load', 'eq_enc_th', 'fx_early', 'sc_tick', 'fx_dly', 'fx_rev', 'fx_wb', 'vd_a', 'vd_b', 'fx_load', 'fx_off', 'fx_skip', 'fx_setup', 'fx_cnt', 'vd_skip', 'tm_rnd', 'tm_quant', 'tm_fmt', 'tm_draw', 'tm_init', 'tm_step', 'tm_seed', 'tm_ready', 'arpx_filter_hook', 'arpx_rate_d3', 'arpx_rate_d2', 'arpx_menu_tail', 'arpx_post_on', 'arpx_hdr_hook', 'arp_tick', 'arp_nrpn', 'arp_copy', 'scl_mode'), 'knobs': (('Unused', '----', 0), ('Unused', '----', 0), ('Unused', '----', 0), ('Unused', '----', 0)), 'defs': ('MC_RELEASE',)}, {'name': 'BIAS', 'id': 'bias', 'dir': 'bias', 'src': ('bias.c',), 'image': 3, 'decay': 60, 'update': 'bias_update', 'render': 'bias_render', 'knobs': (('Harm', 'HARM', 40), ('Morph', 'MRPH', 43), ('Spread', 'SPRD', 16), ('Fold', 'FOLD', 24))}, {'name': '707', 'id': '707', 'dir': 't707', 'src': ('t707.c',), 'image': 3, 'decay': 64, 'update': 't707_update', 'render': 't707_render', 'knobs': (('Tone', 'TONE', 64), ('Voice', 'VOIC', 0, 0, 5), ('Snap', 'SNAP', 64), ('Spread', 'SPRD', 64)), 'defs': ('MC_RELEASE',)}, {'name': 'MIDI', 'id': 'midi', 'dir': 'midi', 'src': ('midi.c', 'mo_hooks.S'), 'image': 4, 'decay': 0, 'update': 'midi_update', 'render': 'midi_render', 'keep': ('mo_note', 'mo_tick', 'mo_hook'), 'knobs': (('CC A', 'CC A', 64), ('CC B', 'CC B', 64), ('CC C', 'CC C', 64), ('CC D', 'CC D', 64))},
+NW = ({'name': 'UBSAW', 'id': 'ubsaw', 'dir': 'ubersaw', 'src': ('ubersaw.c',), 'image': 4, 'decay': 64, 'update': 'ubersaw_update', 'render': 'ubersaw_render', 'knobs': (('Detune', 'DET', 64), ('Mix', 'MIX', 80), ('Chord', 'CHRD', 0, 0, 12), ('Chord Level', 'CHLV', 0))}, {'name': '606', 'id': '606', 'dir': 't606', 'src': ('t606.c',), 'image': 0, 'decay': 64, 'update': 't606_update', 'render': 't606_render', 'knobs': (('Tone', 'TONE', 64), ('Voice', 'VOIC', 0, 0, 6), ('Sweep', 'SWP', 64), ('Noise', 'NOIS', 64)), 'defs': ('MC_RELEASE',)}, {'name': '909', 'id': '909', 'dir': 't606', 'src': (), 'image': 3, 'decay': 64, 'update': 't909_update', 'render': 't909_render', 'knobs': (('Tone/ Noise', 'TONE', 64), ('Voice', 'VOIC', 0, 0, 9), ('Sweep/ Spread', 'SWP', 64), ('Time/ Burst', 'TIME', 64))}, {'name': 'SMP', 'id': 'smp', 'dir': 'smp', 'src': ('smp.c', 'smp_browser.S', 'smp_view.c'), 'image': 1, 'decay': 64, 'update': 'smp_update', 'render': 'smp_render', 'keep': ('smp_tick', 'smp_nrpn', 'sv_epi', 'sv_win', 'nv_ent', 'sf_state_at', 'sf_state_connect', 'smp_getentry', 'smp_parse', 'smp_bmark', 'smp_pick', 'smp_msg', 'smp_sel_hash', 'smp_slot'), 'knobs': (('Start', 'STRT', 0), ('End', 'END', 127), ('Mode', 'MODE', 0, 0, 5), ('Lofi', 'LOFI', 0))}, {'name': 'GRAN', 'id': 'gran', 'dir': 'smp', 'src': ('gran.c',), 'image': 1, 'decay': 64, 'update': 'gran_update', 'render': 'gran_render', 'knobs': (('Position', 'POS', 0), ('Size', 'SIZE', 64), ('Density', 'DENS', 64), ('Spray', 'SPRY', 0))}, {'name': 'WAVE', 'id': 'wave', 'dir': 'smp', 'src': ('wave.c',), 'image': 1, 'decay': 64, 'update': 'wave_update', 'render': 'wave_render', 'knobs': (('Position', 'POS', 0), ('Warp', 'WARP', 0), ('Env', 'ENV', 0), ('Env Speed', 'ESPD', 64))}, {'name': 'RUMBL', 'id': 'rumbl', 'dir': 'mutable', 'src': ('rumbl.c',), 'image': 0, 'decay': 64, 'update': 'rumbl_update', 'render': 'rumbl_render', 'knobs': (('Tail', 'TAIL', 64), ('Damp', 'DAMP', 40), ('Drive', 'DRV', 40), ('Hold', 'HOLD', 0))}, {'name': 'VACF', 'id': 'vacf', 'dir': 'mutable', 'src': ('vacf.c',), 'image': 4, 'decay': 50, 'update': 'vacf_update', 'render': 'vacf_render', 'knobs': (('Cutoff', 'CUT', 50), ('Reso', 'RES', 40), ('Env Mod', 'ENV', 60), ('Wave', 'WAVE', 0))}, {'name': 'METL2', 'id': 'metl2', 'dir': 'mutable', 'src': ('metal2.c',), 'image': 2, 'decay': 70, 'update': 'metal2_update', 'render': 'metal2_render', 'knobs': (('Struct', 'STRC', 70), ('Bright', 'BRGT', 80), ('Position', 'POS', 20), ('Exciter', 'EXCT', 10))}, {'name': 'SPEAK', 'id': 'speak', 'dir': 'speak', 'src': ('speak.c',), 'image': 4, 'decay': 64, 'update': 'speak_update', 'render': 'speak_render', 'knobs': (('Voice', 'VOIC', 64), ('Word', 'WORD', 0, 0, 127), ('Speed', 'SPD', 64), ('Artic', 'ART', 64)), 'defs': ('SP_TALK=1', 'SP_SMOOTH=1', 'SP_LEVEL=1', 'SP_HOT155=1', 'SP_SPEED_FIX=1')}, {'name': 'XMOD', 'id': 'xmod', 'dir': 'mutable', 'src': ('xmod.c',), 'image': 4, 'decay': 50, 'update': 'xmod_update', 'render': 'xmod_render', 'knobs': (('Timbre', 'TIMB', 40), ('Mod Ratio', 'RATI', 40), ('Mod Wave', 'MWAV', 0), ('Algo', 'ALGO', 50))}, {'name': 'DX', 'id': 'dx', 'dir': 'dx', 'src': ('dx.c',), 'image': 4, 'decay': 100, 'update': 'dx_update', 'render': 'dx_render', 'knobs': (('Patch', 'PTCH', 0, 0, 31), ('Bright', 'BRGT', 64), ('Env Time', 'ETIM', 64), ('Algo', 'ALGO', 0, 0, 32))}, {'name': 'GROWL', 'id': 'growl', 'dir': 'growl', 'src': ('growl.c',), 'image': 4, 'decay': 80, 'update': 'growl_update', 'render': 'growl_render', 'knobs': (('Detune', 'DET', 40), ('Growl Rate', 'RATE', 72), ('Growl Depth', 'DPTH', 64), ('Tone', 'TONE', 60))}, {'name': 'ATMOS', 'id': 'atmos', 'dir': 'atmos', 'src': ('atmos.c',), 'image': 4, 'decay': 90, 'update': 'atmos_update', 'render': 'atmos_render', 'drone': True, 'knobs': (('Color', 'COLR', 72), ('Chord', 'CHRD', 3, 0, 11), ('Drift', 'DRFT', 64), ('Space', 'SPCE', 70))}, {'name': 'EMPTY', 'id': 'empty', 'dir': 'empty', 'src': ('empty.c', 'cpu_grey.c', 'cg_hooks.S', 'master_eq.c', 'eq_hooks.S', 'fx_early.S', 'sram_cache.c', 'fx_idle.c', 'fx_hooks.S', 'turing.c', 'tm_hooks.S', '../arp/arpx.c', '../arp/arpx_hooks.S', 'scl_hooks.S'), 'image': 4, 'decay': 64, 'update': 'empty_update', 'render': 'empty_render', 'keep': ('cg_default', 'cg_tab', 'eq_out', 'eq_psave', 'eq_pload', 'eq_enc', 'eq_draw', 'eq_nrpn', 'eq_tick', 'eq_load', 'eq_enc_th', 'fx_early', 'sc_tick', 'fx_dly', 'fx_rev', 'fx_wb', 'vd_a', 'vd_b', 'fx_load', 'fx_off', 'fx_skip', 'fx_setup', 'fx_cnt', 'vd_skip', 'tm_rnd', 'tm_quant', 'tm_fmt', 'tm_draw', 'tm_init', 'tm_step', 'tm_seed', 'tm_ready', 'arpx_filter_hook', 'arpx_rate_d3', 'arpx_rate_d2', 'arpx_menu_tail', 'arpx_post_on', 'arpx_hdr_hook', 'arp_tick', 'arp_nrpn', 'arp_copy', 'scl_mode'), 'knobs': (('Unused', '----', 0), ('Unused', '----', 0), ('Unused', '----', 0), ('Unused', '----', 0)), 'defs': ('MC_RELEASE',)}, {'name': 'BIAS', 'id': 'bias', 'dir': 'bias', 'src': ('bias.c',), 'image': 3, 'decay': 60, 'update': 'bias_update', 'render': 'bias_render', 'knobs': (('Harm', 'HARM', 40), ('Morph', 'MRPH', 43), ('Spread', 'SPRD', 16), ('Fold', 'FOLD', 24))}, {'name': '707', 'id': '707', 'dir': 't707', 'src': ('t707.c',), 'image': 3, 'decay': 64, 'update': 't707_update', 'render': 't707_render', 'knobs': (('Tone', 'TONE', 64), ('Voice', 'VOIC', 0, 0, 5), ('Snap', 'SNAP', 64), ('Spread', 'SPRD', 64)), 'defs': ('MC_RELEASE',)}, {'name': 'MIDI', 'id': 'midi', 'dir': 'midi', 'src': ('midi.c', 'mo_hooks.S'), 'image': 4, 'decay': 0, 'update': 'midi_update', 'render': 'midi_render', 'keep': ('mo_note', 'mo_tick', 'mo_hook'), 'knobs': (('CC A', 'CC A', 64), ('CC B', 'CC B', 64), ('CC C', 'CC C', 64), ('CC D', 'CC D', 64))},
     {'name': 'SOLID', 'id': 'solid', 'dir': 'solid', 'src': ('solid.c', 'ring_cf.S'), 'image': 3, 'decay': 80, 'update': 'solid_update', 'render': 'solid_render', 'knobs': (('Bright', 'BRGT', 64), ('Body', 'BODY', 64), ('Pickup', 'PICK', 64), ('Exciter', 'EXCT', 32))},
     {'name': 'CHIPS', 'id': 'chips', 'dir': 'chips', 'src': ('chips.c',), 'image': 4, 'decay': 64, 'update': 'chips_update', 'render': 'chips_render', 'knobs': (('Wave', 'WAVE', 64), ('Chord', 'CHRD', 0, 0, 10), ('Sweep', 'SWP', 64), ('Arp', 'ARP', 64))},
     {'name': 'MAXSAW', 'id': 'maxsaw', 'dir': 'maxsaw', 'src': ('maxsaw.c', 'maxsaw_cf.S'), 'image': 4, 'decay': 80, 'update': 'maxsaw_update', 'render': 'maxsaw_render', 'knobs': (('Detune', 'DET', 64), ('Mix', 'MIX', 95), ('Tone', 'TONE', 32), ('Phase', 'PHAS', 127))},
@@ -144,7 +145,6 @@ NW = ({'name': 'UBSAW', 'id': 'ubsaw', 'dir': 'ubersaw', 'src': ('ubersaw.c',), 
 OWN_T9 = ({'name': '909BD', 'image': 0, 'decay': 64, 'update': 't9_bd_update', 'render': 't9_bd_render', 'knobs': (('BD Attack', 'ATCK', 64), ('BD Shape', 'SHPE', 64), ('BD Sweep', 'SWP', 64), ('Sweep Time', 'STIM', 64))},)
 OWN_T8 = ({'name': '808BD', 'image': 0, 'decay': 64, 'update': 'tr808_bd_update', 'render': 'tr808_render32', 'knobs': (('BD Tone', 'TONE', 64), ('BD Drop', 'DROP', 64), ('Drop Time', 'DTIM', 64), ('Accent', 'ACC', 0))}, {'name': '808', 'image': 2, 'decay': 32, 'update': 'tr808_mt_update', 'render': 'tr808_mt_render', 'knobs': (('Color/ Tone', 'TONE', 64), ('Voice HPF', 'HPF', 32), ('Res/Hi Decay', 'RES', 64), ('Noise/ Spread', 'NOIS', 0))})
 PERC_KEEP = ('t9_perc_update', 't9_perc_render')
-CHARGES = {'KICK': 75, 'SNARE': 75, 'METAL': 70, 'PERC': 65, 'TONE': 60, 'CHORD': 85, 'SDVtg': 90, 'CPVtg': 95, 'SYToy': 75, 'SYBit': 80, 'SYSwm': 115, '909BD': 90, '808BD': 45, 'RUMBL': 90, '909': 205, '606': 95, '808': 160, 'METL2': 90, 'SPEAK': 150, 'ACID': 90, 'GROWL': 70, 'MACRO': 150, 'VACF': 140, 'UBSAW': 75, 'XMOD': 70, 'DX': 105, 'ATMOS': 165, 'SMP': 45, 'GRAN': 80, 'WAVE': 60, 'EMPTY': 0, 'BIAS': 60, 'MIDI': 0, '707': 140, 'SOLID': 90, 'CHIPS': 45, 'MAXSAW': 45, 'TERRA': 90, 'VOSIM': 30, 'Vlvt': 80, 'Monom': 95, 'Shadow': 150, 'ELDER': 130}
 BASE_LOAD = 310
 USB_LOAD = 80
 STOCK_NAMES = ('KICK', 'SNARE', 'METAL', 'PERC', 'TONE', 'CHORD')
@@ -203,21 +203,31 @@ def load_machine_config():
     syn_by_name = {m['name']: code for code, m in se.CATALOG.items()}
     own_available = {'MACRO', 'ACID'} | {m['name'] for m in own_md() + tuple(own_xb()) + tuple(NW)}
     seen = set()
+    charges = {}
     for row in data:
-        if not isinstance(row, dict) or set(row) != {'type', 'name'}:
-            raise SystemExit(f'!! entrée attendue dans {CONFIG} : {{"type": "syntakt|own", "name": "..."}}')
-        kind, name = row['type'], row['name']
-        if kind not in ('syntakt', 'own') or not isinstance(name, str):
+        if not isinstance(row, dict) or not {'type', 'name', 'charge'} <= set(row) or set(row) - {'type', 'name', 'charge', 'displayname'}:
+            raise SystemExit(f'!! entrée attendue dans {CONFIG} : {{"type": "stock|syntakt|own", "name": "...", "charge": 0..255, "displayname": "..."}}')
+        kind, name, charge = row['type'], row['name'], row['charge']
+        if 'displayname' in row and (not isinstance(row['displayname'], str) or not row['displayname']):
+            raise SystemExit(f'!! displayname invalide dans {CONFIG} pour {name}: {row["displayname"]!r}')
+        if kind == 'stock' and row.get('displayname', name) != name:
+            raise SystemExit(f'!! displayname des machines stock doit rester identique à name : {name}')
+        if kind in ('stock', 'own', 'syntakt') and 'displayname' not in row:
+            raise SystemExit(f'!! displayname requis dans {CONFIG} pour {name}')
+        if 'displayname' in row and len(row['displayname']) > DISPLAY_NAME_SIZE:
+            raise SystemExit(f'!! displayname trop long dans {CONFIG} pour {name}: maximum {DISPLAY_NAME_SIZE} caractères')
+        if kind not in ('stock', 'syntakt', 'own') or not isinstance(name, str):
             raise SystemExit(f'!! type ou nom invalide dans {CONFIG} : {row!r}')
-        key = (kind, name)
-        if key in seen:
-            raise SystemExit(f'!! entrée en double dans {CONFIG} : {name}')
-        seen.add(key)
-        if (kind == 'syntakt' and name not in syn_by_name) or (kind == 'own' and name not in own_available):
+        if not isinstance(charge, int) or isinstance(charge, bool) or not 0 <= charge <= 255:
+            raise SystemExit(f'!! charge CPU invalide dans {CONFIG} pour {name}: {charge!r}')
+        if (kind == 'stock' and name not in STOCK_NAMES) or (kind == 'syntakt' and name not in syn_by_name) or (kind == 'own' and name not in own_available):
             raise SystemExit(f'!! machine inconnue dans {CONFIG} : {kind} {name}')
-    configured_own = {name for kind, name in seen if kind == 'own'}
-    if not {'MACRO', 'ACID'} <= configured_own:
-        raise SystemExit(f'!! MACRO et ACID doivent rester actifs dans {CONFIG}')
+        if name in charges:
+            raise SystemExit(f'!! entrée en double dans {CONFIG} : {name}')
+        seen.add((kind, name))
+        charges[name] = charge
+    if {name for kind, name in seen if kind == 'stock'} != set(STOCK_NAMES):
+        raise SystemExit(f'!! les six entrées stock doivent rester présentes dans {CONFIG}')
     return data
 OWN_BOOT2 = 4096
 EXTRAS = {'MACRO': (('Attack', 'ATK', 0), ('Env Color', 'ENVC', 0), ('Lofi Bits', 'BITS', 0), ('Lofi Rate', 'RATE', 0)), 'ACID': (('Slide Time', 'SLID', 0), ('Filter FM', 'FFM', 0), ('Muffler', 'MUFF', 0), ('Accent', 'ACC', 0)), '909BD': (('Accent', 'ACC', 0), ('Tune Decay', 'TDEC', 0), ('Click', 'CLIK', 0), ('Tone', 'TONE', 0)), '909TM': (('Drive', 'DRV', 0), ('Tune Range', 'TRNG', 0), ('Crush', 'CRSH', 0), ('Drive Tone', 'TONE', 0)), '909RC': (('Drive', 'DRV', 0), ('Clap Tail', 'TAIL', 0), ('Crush', 'CRSH', 0), ('Drive Tone', 'TONE', 0)), '909': (('Accent', 'ACC', 0), ('Range/ Tail', 'TAIL', 0), ('Drift', 'DRFT', 0), ('Tone', 'TONE', 0)), '808BD': (('Drift', 'DRFT', 0), ('Tail', 'TAIL', 0), ('Click', 'CLIK', 0), None), '808HH': (('Metal Tune', 'TUNE', 0), ('Drive', 'DRV', 0), ('Open Closed Filter', 'FILT', 0), ('Accent Level', 'ACC', 0)), '808CY': (('Metal Tune', 'TUNE', 0), ('Drive', 'DRV', 0), ('Decay Curve', 'CURV', 0), ('Accent Level', 'ACC', 0)), '808': (('Metal Tune', 'TUNE', 0), ('Drift', 'DRFT', 0), ('Filter/ Curve', 'FCRV', 0), ('Accent Level', 'ACC', 0)), 'UBSAW': (('Low Cut', 'LCUT', 0), ('Drift', 'DRFT', 0), None, None), '606': (('Drift', 'DRFT', 0), ('Long Decay', 'LONG', 0), ('Sweep', 'SWP', 0), ('Accent Level', 'ACC', 0)), 'SMP': (('Fine', 'FINE', 0), ('Attack', 'ATK', 0), ('Loop Start', 'LPST', 0), ('Drive', 'DRV', 0)), 'GRAN': (('Spread', 'SPRD', 0), ('Window', 'WIN', 0), ('Scan', 'SCAN', 0), ('Reverse', 'REV', 0)), 'WAVE': (('Sub', 'SUB', 0), ('Detune', 'DET', 0), ('Crush', 'CRSH', 0), ('Drive', 'DRV', 0)), 'RUMBL': (('Sweep', 'SWP', 0), ('Sweep Time', 'STIM', 0), ('Rumble Level', 'RLVL', 0), ('Tail Pitch', 'TPIT', 0)), 'VACF': (('Sync', 'SYNC', 0), ('Detune', 'DET', 0), ('Sub', 'SUB', 0), ('Drive', 'DRV', 0)), 'METL2': (('Dent', 'DENT', 0), ('Scrape', 'SCRP', 0), ('Hi Damp', 'HDMP', 0), ('Drive', 'DRV', 0)), 'XMOD': (('Car Wave', 'CWAV', 0), ('Mod Env', 'MENV', 0), ('Detune', 'DET', 0), ('Crush', 'CRSH', 0)), 'GROWL': (('Sub Level', 'SUB', 0), ('Attack', 'ATK', 0), ('Noise', 'NOIS', 0), ('Drive', 'DRV', 0)), 'ATMOS': (('Swell', 'SWEL', 0), ('Air', 'AIR', 0), ('Wobble', 'WOBL', 0), ('Width', 'WIDE', 0)), 'DX': (('Feedback', 'FB', 0), ('Op6 Ratio', 'OP6R', 0), ('Vel Sens', 'VELS', 0), ('Detune', 'DET', 0)), 'BIAS': (('Liquid', 'LIQ', 0), ('Liq Time', 'LQTM', 0), ('Strike', 'STRK', 0), ('Drive', 'DRV', 0)), '707': (('Drift', 'DRFT', 0), ('Long Decay', 'LONG', 0), None, ('Accent Level', 'ACC', 0)), 'MIDI': (('CC A Number', 'CCA#', 0), ('CC B Number', 'CCB#', 0), ('CC C Number', 'CCC#', 0), ('CC D Number', 'CCD#', 0)), 'Monom': (('Glide', 'GLID', 0), ('Noise', 'NOIS', 0), None, None), 'Vlvt': (('Strum Time', 'STIM', 0), ('Strum Pattern', 'SPAT', 0), None, None), 'Shadow': (None, None, None, None), 'ELDER': (None, None, None, None)}
@@ -268,9 +278,12 @@ LN_EXTRAS = (('LN_XC', 'XMOD', 0), ('LN_M0', 'MIDI', 0), ('LN_M1', 'MIDI', 1), (
 
 def cg_defs(m, order):
     names = STOCK_NAMES + tuple(order)
-    missing = [n for n in names if n not in CHARGES]
+    configured_charges = {row['name']: row['charge'] for row in load_machine_config()}
+    missing = [n for n in names if n not in configured_charges]
+    if missing:
+        raise SystemExit(f'!! charges CPU absentes dans {CONFIG} : {", ".join(missing)}')
     ms = json.loads((gs.DEV / '12-mod-settings.json').read_text(encoding='utf-8'))
-    return dict(m, defs=tuple(m.get('defs', ())) + (f'CG_N={len(names)}', f'CG_BASE={BASE_LOAD}', f'CG_USB={USB_LOAD}', 'CG_CHARGES=' + ','.join((str(CHARGES[n]) for n in names)), f"CG_EMPTY={len(STOCK_NAMES) + order.index('EMPTY')}", f"PAGE_H={ms['symbols']['page_h']}") + tuple((f'ML_{k}={getattr(machine_list, k)}' for k in ('ROWS', 'Y0', 'DY', 'X_NAME', 'X_ARROW'))))
+    return dict(m, defs=tuple(m.get('defs', ())) + (f'CG_N={len(names)}', f'CG_BASE={BASE_LOAD}', f'CG_USB={USB_LOAD}', 'CG_CHARGES=' + ','.join((str(configured_charges[n]) for n in names)), f"CG_EMPTY={len(STOCK_NAMES) + order.index('EMPTY')}", f"PAGE_H={ms['symbols']['page_h']}") + tuple((f'ML_{k}={getattr(machine_list, k)}' for k in ('ROWS', 'Y0', 'DY', 'X_NAME', 'X_ARROW'))))
 
 def build_own(img, repo, md_syx=None, md_data=None, new=NW, hot=None, st_img=None, syntakt_codes=()):
     selected = {row['name'] for row in load_machine_config() if row['type'] == 'own'}
@@ -288,7 +301,12 @@ def _build_own(img, repo, md_syx, md_data, new, elfs, hot, st_img=None, syntakt_
     lay = se.analyse(st_img, se.generation(syntakt_codes), pay, gs.TABLES_AT)['lay'] if syntakt_codes else None
     recipes = []
     configured = load_machine_config()
+    display_names = {row['name']: row.get('displayname', row['name']) for row in configured}
+    def display(m):
+        label = display_names.get(m['name'], m['name'])
+        return dict(m, disp=label, label=label)
     selected = {row['name'] for row in configured if row['type'] == 'own'}
+    has_macro, has_acid = ('MACRO' in selected, 'ACID' in selected)
     md_defs = tuple(m for m in OWN_T9 + OWN_T8 if m['name'] in selected)
     compile_t9 = bool(selected & {'909BD', '606', '909', '707'})
     compile_t8 = bool(selected & {'808BD', '808'})
@@ -296,14 +314,14 @@ def _build_own(img, repo, md_syx, md_data, new, elfs, hot, st_img=None, syntakt_
         blob, syms, end = compile_md(md_syx, pay, compile_t9, compile_t8, (m['name'] for m in md_defs))
     else:
         blob, syms, end = b'', {}, pay + MD_AT
-    md = [dict(m, label=m['name'], update=syms[m['update']], render=syms[render_of(m)]) for m in md_defs]
+    md = [dict(display(m), label=display_names.get(m['name'], m['name']), update=syms[m['update']], render=syms[render_of(m)]) for m in md_defs]
     kx = ()
     xbm = tuple(m for m in own_xb() if m['name'] in selected)
     syn_by_name = {m['name']: code for code, m in se.CATALOG.items()}
-    order = [row['name'] for row in configured if row['type'] == 'own' or syntakt_codes]
-    syntakt_machines = [dict(se.CATALOG[syn_by_name[row['name']]], code=syn_by_name[row['name']]) for row in configured if row['type'] == 'syntakt'] if syntakt_codes else []
+    order = [row['name'] for row in configured if row['type'] == 'own' or (row['type'] == 'syntakt' and syntakt_codes)]
+    syntakt_machines = [dict(display(se.CATALOG[syn_by_name[row['name']]]), code=syn_by_name[row['name']]) for row in configured if row['type'] == 'syntakt'] if syntakt_codes else []
     rank = {nm: i for i, nm in enumerate(order)}
-    macro_shape = 76 + 5 * rank['MACRO'] + 1
+    macro_shape = 76 + 5 * rank['MACRO'] + 1 if has_macro else 0
     shape_b = 0
     xnum, x = ({}, 76 + 5 * len(order))
     for nm in order:
@@ -315,11 +333,17 @@ def _build_own(img, repo, md_syx, md_data, new, elfs, hot, st_img=None, syntakt_
     sv_d = [76 + 5 * rank[nm] + j if nm in rank else -1 for nm, j in (('SMP', 0), ('SMP', 1), ('GRAN', 0), ('GRAN', 3), ('GRAN', 2))] + [xnum.get(('GRAN', 2), -1)] + [76 + 5 * rank['WAVE'] + j if 'WAVE' in rank else -1 for j in range(4)]
     new = tuple(m for m in NW if m['name'] in selected)
     new = tuple((dict(m, defs=tuple(m.get('defs', ())) + tuple((f'{k}_MACHINE={6 + rank[k]}' for k in ('SMP', 'GRAN', 'WAVE') if k in rank)) + (('MIDI_TICK',) if 'MIDI' in rank else ()) + tuple((f'SV_D{i}={d}' for i, d in enumerate(sv_d)))) if m['id'] == 'smp' else dict(m, defs=tuple(m.get('defs', ())) + tuple((f'{k.upper()}={syms[k]:#x}' for k in PERC_KEEP))) if m['id'] == '606' else dict(cg_defs(m, order), defs=cg_defs(m, order)['defs'] + (('SC_DISABLED',) if syntakt_codes else ())) if m['id'] == 'empty' else dict(m, defs=tuple(m.get('defs', ())) + (f"MIDI_MACH={6 + rank['MIDI']}", 'MO_DEF=' + ','.join(map(str, MIDI_CC)))) if m['id'] == 'midi' else m for m in new))
+    new = tuple(display(m) for m in new)
+    kx = tuple(display(m) for m in kx)
+    xbm = tuple(display(m) for m in xbm)
     hblob, hsyms, hend = compile_hi(pay, macro_shape, shape_b, kx + new, lists, OWN_HI_AT, bool(xbm))
     sc.SC_TAB, sc.SC_END = (sc.SC_TAB0, sc.SC_END0)
-    mblob, msyms, mend = gms.compile_macro(repo, pay)
-    acid_ = gac.acid_part(pay)
-    machines = [dict(gm.MACHINE, label='MACRO', update=msyms['macro_update'], render=msyms['macro_render']), acid_['machine']] + [dict(m, label=m.get('disp', m['name']), update=hsyms[m['update']], render=hsyms[m['render']]) for m in kx] + md + [dict(m, label=m.get('disp', m['name']), update=hsyms[m['update']], render=hsyms[m['render']]) for m in xbm + tuple(new)]
+    if has_macro:
+        mblob, msyms, mend = gms.compile_macro(repo, pay)
+    else:
+        mblob, msyms, mend = b'', {}, pay + gms.MACRO_AT
+    acid_ = gac.acid_part(pay) if has_acid else None
+    machines = ([dict(display(gm.MACHINE), label=display_names.get('MACRO', 'MACRO'), update=msyms['macro_update'], render=msyms['macro_render'])] if has_macro else []) + ([dict(display(acid_['machine']), label=display_names.get('ACID', 'ACID'))] if has_acid else []) + [dict(m, label=m.get('disp', m['name']), update=hsyms[m['update']], render=hsyms[m['render']]) for m in kx] + md + [dict(m, label=m.get('disp', m['name']), update=hsyms[m['update']], render=hsyms[m['render']]) for m in xbm + tuple(new)]
     machines = [dict(m, image=OWN_STOCK_IMAGE.get(m['name'], m['image'])) for m in machines]
     machines = [dict(m, image=(m['image'], hsyms['mi_icons'] + machine_icons.DESC * machine_icons.index(OWN_ICONS[m['name']]))) if m['name'] in OWN_ICONS else m for m in machines]
     machines.sort(key=lambda m: rank[m['name']])
@@ -330,8 +354,8 @@ def _build_own(img, repo, md_syx, md_data, new, elfs, hot, st_img=None, syntakt_
     gblob, gsyms = compile_gov(pay, lay, syntakt_machines)
     gov = {k: f'{v:#x}' for k, v in gsyms.items() if k.startswith('gov_') or k in ('audio_end', 'voice_gate', 'voice_after')}
     bridge = dict(bridge=gblob, hot=[], syms=gsyms, gov=gov, extra=[])
-    parts = [{'dest': f'{pay + gm_at:#x}', 'hex': b_.hex()} for gm_at, b_ in ((gms.MACRO_AT, mblob),)] + [{'dest': f"{acid_['at']:#x}", 'hex': acid_['blob'].hex()}, {'dest': f'{pay + MD_AT:#x}', 'hex': blob.hex()}, {'dest': f'{pay + OWN_HI_AT:#x}', 'hex': hblob.hex()}] + ([{'dest': f'{sc.SC_TAB:#x}', 'hex': sc_blob.hex()}] if elfs else [])
-    ui = {'MACRO': {1: (hsyms['macro_state_at'], hsyms['macro_state_connect'])}}
+    parts = ([{'dest': f'{pay + gms.MACRO_AT:#x}', 'hex': mblob.hex()}] if has_macro else []) + ([{'dest': f"{acid_['at']:#x}", 'hex': acid_['blob'].hex()}] if has_acid else []) + [{'dest': f'{pay + MD_AT:#x}', 'hex': blob.hex()}, {'dest': f'{pay + OWN_HI_AT:#x}', 'hex': hblob.hex()}] + ([{'dest': f'{sc.SC_TAB:#x}', 'hex': sc_blob.hex()}] if elfs else [])
+    ui = {'MACRO': {1: (hsyms['macro_state_at'], hsyms['macro_state_connect'])}} if has_macro else {}
     for m in new:
         for slot, (a_, c_) in m.get('ui', {}).items():
             ui.setdefault(m['name'], {})[slot] = (hsyms[a_], hsyms[c_])
@@ -345,7 +369,7 @@ def _build_own(img, repo, md_syx, md_data, new, elfs, hot, st_img=None, syntakt_
     xd = [(m['name'], EXTRAS[m['name']]) for m in machines if m.get('name') in EXTRAS]
     (c1, e1), (c2, e2) = sc.CHORD_BANKS
     boot2 = (((lay['end'] + 15) & ~15, pay + gms.MACRO_AT) if lay else (pay + OWN_BOOT2, pay + gs.OWN_STUBS))
-    own = dict(machines=machines, bridge=bridge, end=end, xdesc=xd, boot2=boot2, parts=parts, boot2_defs=() + ((f'-DCHORD_KEEP_AT={sc.CHORD_AT:#x}', f'-DCHORD_SRC1={c1:#x}', f'-DCHORD_LONGS1={(e1 - c1) // 4}', f'-DCHORD_SRC2={c2:#x}', f'-DCHORD_LONGS2={(e2 - c2) // 4}') if elfs else ()), ui=ui, high_end=sc.SC_TAB + len(sc_blob) if elfs else hend, chord_at=lay['chord_at'] if lay else (sc.CHORD_AT if elfs else None))
+    own = dict(machines=machines, displaynames=display_names, bridge=bridge, end=end, xdesc=xd, boot2=boot2, parts=parts, boot2_defs=() + ((f'-DCHORD_KEEP_AT={sc.CHORD_AT:#x}', f'-DCHORD_SRC1={c1:#x}', f'-DCHORD_LONGS1={(e1 - c1) // 4}', f'-DCHORD_SRC2={c2:#x}', f'-DCHORD_LONGS2={(e2 - c2) // 4}') if elfs else ()), ui=ui, high_end=sc.SC_TAB + len(sc_blob) if elfs else hend, chord_at=lay['chord_at'] if lay else (sc.CHORD_AT if elfs else None))
     out, ndesc = gs.build_tweak(img, st_img, list(syntakt_codes), own=own, machine_order=order)
     if gs.BIG_END and gs.BIG_END > pay + OWN_HI_AT:
         raise SystemExit(f'!! descripteurs/rangées {gs.BIG_END:#x} dépassent OWN_HI_AT {pay + OWN_HI_AT:#x}')
@@ -398,11 +422,25 @@ def _build_own(img, repo, md_syx, md_data, new, elfs, hot, st_img=None, syntakt_
     which = ', '.join((f'{n} (machine {first + i + 1})' for i, n in enumerate(names)))
     syn_tag = ('-syntakt-' + '-'.join(syntakt_codes)) if syntakt_codes else ''
     md_tag = ('-t9' if compile_t9 else '') + ('-t8' if compile_t8 else '')
-    tid = 'rel' + syn_tag + '-macro-acid' + ''.join(('-' + m['id'] for m in kx)) + md_tag + ('-xb' if xbm else '') + ''.join(('-' + m['id'] for m in new))
-    out.update({'id': tid, 'order': 24, 'machine_order': [m['name'] for m in all_machines], 'name': 'Version publique : ' + ', '.join(names), 'description': ['Version publique Modded Cycles Techno Edition (demande de m_reilly, 05/11/2026, notes/112) : ' + which + '.', 'Moteurs Syntakt (OS 1.42 / 1.41) extraits au build/patch de Syntakt_OS1.42.syx ; MACRO compilé comme 25-macro.json ; ' + gac.acid_line() + ' Batteries 909BD, 808BD, 909 (avec un SD), 606, 808 compilées avec -DMC_RELEASE : Accent et Drift à la place de Drive, Grit et Crush (xrel.h).', 'Les nouvelles machines'] + ['dans tools/machines/ (MIT). Régulateur de charge de bridge_engines.c, puis en', 'assembleur (gov_asm). Charge utile compressée (aPLib). Généré par tools/gen_machines.py --own.', gms.gov_asm.NOTE] + (["EMPTY sur les 6 pistes d'un kit neuf (0x4005a79c -> cg_default) et budget de CPU de l'écran MACHINES (tools/machines/empty/cpu_grey.c, appelé par machine-click, ligne CPU Lim ; notes/100).", 'EQ master DJ 3 bandes sur le mix (tools/machines/empty/master_eq.c, notes/101) : étage de sortie 0x40056b38, page des paramètres (dessin, potards), projet (+50..+56 du bloc de réglages) ; couche de GATE de machine-click, NRPN 1:63..1:65 par smp_nrpn.'] if any((m['id'] == 'empty' for m in new)) else []), 'status': 'experimental', 'conflicts': sorted((set() | {'model-tg-st', 'lfo-plus', 'arp'} | own_ids()) - {tid})})
+    base_tag = ('-macro' if has_macro else '') + ('-acid' if has_acid else '')
+    tid = 'rel' + syn_tag + base_tag + ''.join(('-' + m['id'] for m in kx)) + md_tag + ('-xb' if xbm else '') + ''.join(('-' + m['id'] for m in new))
+    desc = ['Version publique Modded Cycles Techno Edition (demande de m_reilly, 05/11/2026, notes/112) : ' + which + '.']
+    if syntakt_codes:
+        desc.append('Moteurs Syntakt (OS 1.42 / 1.41) extraits au build/patch de Syntakt_OS1.42.syx.')
+    if has_macro:
+        desc.append('MACRO compilé comme 25-macro.json.')
+    if has_acid:
+        desc.append(gac.acid_line())
+    if compile_t9 or compile_t8:
+        desc.append('Batteries 909BD, 808BD, 909 (avec un SD), 606, 808 compilées avec -DMC_RELEASE : Accent et Drift à la place de Drive, Grit et Crush (xrel.h).')
+    desc += ['Les nouvelles machines dans tools/machines/ (MIT). Régulateur de charge de bridge_engines.c, puis en assembleur (gov_asm).', 'Charge utile compressée (aPLib). Généré par tools/gen_machines.py --own.', gms.gov_asm.NOTE]
+    if any((m['id'] == 'empty' for m in new)):
+        desc += ["EMPTY sur les 6 pistes d'un kit neuf (0x4005a79c -> cg_default) et budget de CPU de l'écran MACHINES (tools/machines/empty/cpu_grey.c, appelé par machine-click, ligne CPU Lim ; notes/100).", 'EQ master DJ 3 bandes sur le mix (tools/machines/empty/master_eq.c, notes/101) : étage de sortie 0x40056b38, page des paramètres (dessin, potards), projet (+50..+56 du bloc de réglages) ; couche de GATE de machine-click, NRPN 1:63..1:65 par smp_nrpn.']
+    out.update({'id': tid, 'order': 24, 'machine_order': [m['name'] for m in all_machines], 'name': 'Version publique : ' + ', '.join(names), 'description': desc, 'status': 'experimental', 'conflicts': sorted((set() | {'model-tg-st', 'lfo-plus', 'arp'} | own_ids()) - {tid})})
     own_mm = md_defs
-    sy = {k: f'{msyms[n]:#x}' for k, n in (('macro_update', 'macro_update'), ('macro_render', 'macro_render'), ('braids_render', gm.BRAIDS_RENDER))}
-    sy.update({k: f"{acid_['syms'][k]:#x}" for k in ('acid_update', 'acid_render', 'trk')})
+    sy = ({k: f'{msyms[n]:#x}' for k, n in (('macro_update', 'macro_update'), ('macro_render', 'macro_render'), ('braids_render', gm.BRAIDS_RENDER))} if has_macro else {})
+    if has_acid:
+        sy.update({k: f"{acid_['syms'][k]:#x}" for k in ('acid_update', 'acid_render', 'trk')})
     sy.update({k: f'{syms[k]:#x}' for k in [m['update'] for m in own_mm] + list(dict.fromkeys((render_of(m) for m in own_mm))) + (list(PERC_KEEP) if compile_t9 else [])})
     sy.update({k: f'{v:#x}' for k, v in hsyms.items() if k.startswith(('macro_', 'ui_')) or any((k.startswith(m['update'].split('_')[0] + '_') for m in kx + new)) or k.startswith(('sv_', 'nv_', 'sf_', 'mi_', 'cg_', 'eq_', 'sc_', 'fx_', 'fxi_', 'vd_', 'mo_', 'ln_fmt_m0', 'ln_fmt_m1', 'ln_fmt_m2', 'ln_fmt_m3', 'tm_', 'arp', 'scl_'))})
     if new:
@@ -428,9 +466,10 @@ def main():
     if len(img) != gx.IMAGE_LEN:
         raise SystemExit("!! ce n'est pas le MAIN OS 1.13 officiel")
     repo = pathlib.Path(args.eurorack).resolve()
-    gm.check_sources(repo)
-    st_img = os_dsp.dsp_image(args.syntakt) if args.syntakt else None
     configured = load_machine_config()
+    if any(row['type'] == 'own' and row['name'] == 'MACRO' for row in configured):
+        gm.check_sources(repo)
+    st_img = os_dsp.dsp_image(args.syntakt) if args.syntakt else None
     syn_by_name = {m['name']: code for code, m in se.CATALOG.items()}
     syntakt_codes = tuple(syn_by_name[row['name']] for row in configured if row['type'] == 'syntakt') if args.syntakt else ()
     bad = 0

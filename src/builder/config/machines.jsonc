@@ -1,69 +1,83 @@
 [
-  // Stock machines not considered here, added here just for reference, un commenting will have no effect and will produce failure
-  // { "type": "stock", "name": "KICK" },
-  // { "type": "stock", "name": "SNARE" },
-  // { "type": "stock", "name": "METAL" },
-  // { "type": "stock", "name": "PERC" },
-  // { "type": "stock", "name": "TONE" },
-  // { "type": "stock", "name": "CHORD" },
+  //describes machines:
+  // - order in this array mean order on device, 
+  // - "charge" is in tenths of a percent of one audio block: 75 means 7.5%
+  // - "displayname" is the device label (up to 12 characters); 
+  // - stock machines are only there to reference their charge.
 
-  // Active rows set the machines included in the generated firmware and their order. Comment out a row to disable it.
-  //n.b machines commented below can't be enabled all at once, this would produce this error message: "!! image finale dépasse 0x40200000 (0x4020511c)"
+  // Stock machines are always first in the firmware; aside from CPU charges their rows can't be edited/removed.
+  { "type": "stock", "name": "KICK",  "displayname": "KICK",  "charge": 75 },
+  { "type": "stock", "name": "SNARE", "displayname": "SNARE", "charge": 75 },
+  { "type": "stock", "name": "METAL", "displayname": "METAL", "charge": 70 },
+  { "type": "stock", "name": "PERC",  "displayname": "PERC",  "charge": 65 },
+  { "type": "stock", "name": "TONE",  "displayname": "TONE",  "charge": 60 },
+  { "type": "stock", "name": "CHORD", "displayname": "CHORD", "charge": 85 },
+
+  //Comment out a row to disable the associated machine.
 
   // Syntakt machines
-  { "type": "syntakt", "name": "SDVtg" },
-  { "type": "syntakt", "name": "CPVtg" },
-  { "type": "syntakt", "name": "SYToy" },
-  { "type": "syntakt", "name": "SYBit" },
-  { "type": "syntakt", "name": "SYSwm" },
+  { "type": "syntakt", "name": "SDVtg", "displayname": "SD VINTAGE", "charge": 90 },
+  { "type": "syntakt", "name": "CPVtg", "displayname": "CP VINTAGE", "charge": 95 },
+  { "type": "syntakt", "name": "SYToy", "displayname": "SY TOY",     "charge": 75 },
+  { "type": "syntakt", "name": "SYBit", "displayname": "SY BITS",    "charge": 80 },
+  { "type": "syntakt", "name": "SYSwm", "displayname": "SY SWARM",   "charge": 115 },
 
   // model:re:cyles machines
 
   /// drums
-  //// kicks
-  { "type": "own", "name": "RUMBL" },
-  //{ "type": "own", "name": "808BD" },
-  //{ "type": "own", "name": "909BD" },
-  //// percs
-  //{ "type": "own", "name": "606" },
-  //{ "type": "own", "name": "707" },
-  //{ "type": "own", "name": "808" },
-  //{ "type": "own", "name": "909" },
-  { "type": "own", "name": "BIAS" },
+  { "type": "own", "name": "RUMBL", "displayname": "RUMBL", "charge": 90 },
+  { "type": "own", "name": "BIAS",  "displayname": "BIAS",  "charge": 60 },
 
   /// bass
-  { "type": "own", "name": "ACID" },//do not disable
-  { "type": "own", "name": "GROWL" },
+  { "type": "own", "name": "ACID",  "displayname": "ACID",  "charge": 90 },
+  { "type": "own", "name": "GROWL", "displayname": "GROWL", "charge": 70 },
   
   /// synth
-  { "type": "own", "name": "MACRO" },//do not disable
-  { "type": "own", "name": "VACF" },
-  { "type": "own", "name": "XMOD" },
-  { "type": "own", "name": "UBSAW" },
-  { "type": "own", "name": "MAXSAW" },
-  { "type": "own", "name": "CHIPS" },
-  //{ "type": "own", "name": "DX" },
-  //{ "type": "own", "name": "TERRA" },//heavy one
-  { "type": "own", "name": "VOSIM" },
-  { "type": "own", "name": "Vlvt" },
-  { "type": "own", "name": "Monom" },
-  { "type": "own", "name": "Shadow" },
-  { "type": "own", "name": "ELDER" },
+  { "type": "own", "name": "MACRO",  "displayname": "MACRO",  "charge": 150 },
+  { "type": "own", "name": "VACF",   "displayname": "VACF",   "charge": 140 },
+  { "type": "own", "name": "XMOD",   "displayname": "XMOD",   "charge": 70 },
+  { "type": "own", "name": "UBSAW",  "displayname": "UBSAW",  "charge": 75 },
+  { "type": "own", "name": "MAXSAW", "displayname": "MAXSAW", "charge": 45 },
+  { "type": "own", "name": "CHIPS",  "displayname": "CHIPS",  "charge": 45 },
+  { "type": "own", "name": "VOSIM",  "displayname": "VOSIM",  "charge": 30 },
+  { "type": "own", "name": "Vlvt",   "displayname": "Vlvt",   "charge": 80 },
+  { "type": "own", "name": "Monom",  "displayname": "Monom",  "charge": 95 },
+  { "type": "own", "name": "Shadow", "displayname": "Shadow", "charge": 150 },
+  { "type": "own", "name": "ELDER",  "displayname": "ELDER",  "charge": 130 },
 
   /// pad
-  { "type": "own", "name": "ATMOS" },
+  { "type": "own", "name": "ATMOS", "displayname": "ATMOS", "charge": 165 },
 
   /// organic
-  { "type": "own", "name": "METL2" },
-  { "type": "own", "name": "SPEAK" },
-  { "type": "own", "name": "SOLID" },
+  { "type": "own", "name": "METL2", "displayname": "METL2", "charge": 90 },
+  { "type": "own", "name": "SPEAK", "displayname": "SPEAK", "charge": 150 },
+  { "type": "own", "name": "SOLID", "displayname": "SOLID", "charge": 90 },
 
   /// sample based
-  { "type": "own", "name": "SMP" },
-  { "type": "own", "name": "GRAN" },
-  { "type": "own", "name": "WAVE" },
+  { "type": "own", "name": "SMP",  "displayname": "SAMPLER",   "charge": 45 },
+  { "type": "own", "name": "GRAN", "displayname": "GRANULAR",  "charge": 80 },
+  { "type": "own", "name": "WAVE", "displayname": "WAVETABLE", "charge": 60 },
 
   /// utils
-  { "type": "own", "name": "EMPTY" },
-  { "type": "own", "name": "MIDI" }
+  { "type": "own", "name": "EMPTY", "displayname": "EMPTY", "charge": 0 },
+  { "type": "own", "name": "MIDI",  "displayname": "MIDI",  "charge": 0 }
+
+  // unused working machines:
+  // - can't be enabled all at once, this would produce this overflow error message: "!! image finale dépasse 0x40200000 (0x4020511c)"
+  // - some are commented because not considered
+  // - if you want them put each machine in its own section to keep consistency
+  //
+  // drums
+  //{ "type": "own", "name": "808BD", "displayname": "808BD", "charge": 45 },
+  //{ "type": "own", "name": "909BD", "displayname": "909BD", "charge": 90 },
+  //
+  //// percs
+  //{ "type": "own", "name": "606", "displayname": "606", "charge": 95 },
+  //{ "type": "own", "name": "707", "displayname": "707", "charge": 140 },
+  //{ "type": "own", "name": "808", "displayname": "808", "charge": 160 },
+  //{ "type": "own", "name": "909", "displayname": "909", "charge": 205 },
+  //
+  //synth 
+  //{ "type": "own", "name": "DX", "displayname": "DX", "charge": 105 },
+  //{ "type": "own", "name": "TERRA", "displayname": "TERRA", "charge": 90 },//heavy one
 ]

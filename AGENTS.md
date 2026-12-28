@@ -13,10 +13,19 @@ Every comment should be in english.
 `src/builder/config/machines.jsonc` selects and orders machines in the
 generated firmware. Comment out an active row to leave that machine out; the
 JSONC reader accepts trailing commas so the last row can be disabled too.
-MACRO and ACID are required by the current builder. Stock machines are not
-reorderable. Keep enabled machine entries in sync with `NW` and `CHARGES` in
-`src/builder/tools/gen_machines.py` and the full default machine tables in the
-manual.
+Every machine row has a `charge` field in tenths of a percent of one audio
+block; this is the fixed worst-case CPU estimate used by the MACHINES screen's
+CPU budget. Every `own` and `syntakt` row must set `displayname` to the label
+shown on the device; it is limited to 12 characters; a 13th character runs into the scrollbar. Stock rows also carry `displayname`, which must match `name` because stock labels cannot be renamed. `src/builder/tools/gen_machines.py` reads these values from the
+config and emits them in firmware machine order. Keep the estimates aligned
+with the CPU appendix in the manual.
+
+The six `type: "stock"` rows must remain active in the config. They declare
+charges for the stock machines, which are always first in firmware and cannot
+be reordered or disabled here. Active `own` and `syntakt` rows select and order
+added machines; comment one out to disable it. A disabled row can keep its
+charge as a commented reference, and uncommenting it makes that charge part of
+the config. The current config enables 35 machines (six stock and 29 added); eight catalog entries are commented out. MACRO and ACID are optional entries and may be commented out.
 
 ## Repo structure
 
@@ -74,8 +83,8 @@ To update `docs/manual/model-re-cycles/img/boot-screen.png` run:
 ## MCTE machines
 
 The builder and patcher follow the MCTE Model:Cycles OS 1.13 patch set. The
-aggregate MCTE machine patch includes MACRO and ACID; MACRO is compiled from
-`deps/eurorack` and its `stmlib` submodule. Keep changes compatible with the
+aggregate generator supports MACRO and ACID as optional entries; MACRO is
+compiled from `deps/eurorack` and its `stmlib` submodule when enabled. Keep changes compatible with the
 MCTE reference patches and the existing builder/patcher split.
 
 ## Syntakt integration
@@ -83,7 +92,7 @@ MCTE reference patches and the existing builder/patcher split.
 Five Syntakt DSP machines (**SD VINTAGE** / `SDVtg`, **CP VINTAGE** / `CPVtg`,
 **SY TOY** / `SYToy`, **SY BITS** / `SYBit`, **SY SWARM** / `SYSwm`) are
 integrated **in addition to** the 22 MCTE machines, SPEAK, Shadow and ELDER from SuperModel,
-five MODEL27 machines and two PPPCCC machines (43 in the full machine catalog: 6 stock + 5 Syntakt + 22 MCTE + 3 SuperModel + 5 MODEL27 + Vlvt + Monom), keeping the two-step JSON
+five MODEL27 machines and two PPPCCC machines (43 in the full machine catalog: 6 stock + 5 Syntakt + 22 MCTE + 3 SuperModel + 5 MODEL27 + Vlvt + Monom; the current config enables 35), keeping the two-step JSON
 patch workflow with no Elektron bytes stored in the JSON files.
 
 - **Extraction & relocation**: `src/builder/tools/os_dsp.py` unpacks and
@@ -119,10 +128,9 @@ CHIPS, MAXSAW, TERRA, VOSIM, and SOLID are ported from
 `src/builder/tools/machines/`. Their C and ColdFire assembly sources are
 compiled by the aggregate generator in `src/builder/tools/gen_machines.py`;
 `src/builder/build.py` invokes that generator to emit the machine JSON patch.
-Keep the machine metadata in `NW` and its CPU estimate in `CHARGES` in sync
-with the active rows in `src/builder/config/machines.jsonc`, the full
-default machine tables in the manual, and the 43-machine catalog count in
-README.md. MODEL27's license notices stay
+Keep the machine metadata in `NW` and its `charge` field in
+`src/builder/config/machines.jsonc` aligned with the full default machine
+tables in the manual and the 43-machine catalog count in README.md. MODEL27's license notices stay
 with the copied source. CHIPS, TERRA, and VOSIM also retain the Plaits or
 Braids license text alongside their source.
 
@@ -133,12 +141,12 @@ Vlvt and Monom are registered immediately after VOSIM in
 `src/builder/tools/machines/vlvt/vlvt.c` and
 `src/builder/tools/machines/monom/monom.c`; `src/builder/tools/gen_machines.py`
 compiles them into the aggregate machine patch. Keep their `NW` metadata and
-`CHARGES` estimates aligned with the machine order, README, and manual. Their
+config `charge` estimates aligned with the machine order, README, and manual. Their
 MIT license copies stay with both machines: `src/builder/tools/machines/vlvt/LICENSE` and `src/builder/tools/machines/monom/LICENSE`.
 
 ## SuperModel machines
 
-SPEAK, Shadow and ELDER are ported from `references/SuperModel/tools/machines/` into matching folders under `src/builder/tools/machines/`. `src/builder/tools/gen_machines.py` compiles their C sources as part of the aggregate patch. ELDER is the project display name for the original `junior` source; `junior.c` defaults its `JR_NAME` to `ELDER`. Keep their active rows after Monom in `src/builder/config/machines.jsonc`, the `NW` and `CHARGES` metadata, README counts and manual tables aligned. The README license table credits these SuperModel engines to AveyCole and contributors under MIT.
+SPEAK, Shadow and ELDER are ported from `references/SuperModel/tools/machines/` into matching folders under `src/builder/tools/machines/`. `src/builder/tools/gen_machines.py` compiles their C sources as part of the aggregate patch. ELDER is the project display name for the original `junior` source; `junior.c` defaults its `JR_NAME` to `ELDER`. Keep their active rows after Monom in `src/builder/config/machines.jsonc`, the `NW` metadata and config `charge` values, README counts and manual tables aligned. The README license table credits these SuperModel engines to AveyCole and contributors under MIT.
 
 ## SPEAK machine
 

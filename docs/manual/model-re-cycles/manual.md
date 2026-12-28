@@ -1,14 +1,15 @@
 # Introduction
 
-model:re:cycles turns the Model:Cycles into a 43-machine instrument: 37 new machines next to
-Elektron's six, from circuit-modelled 909, 808 and 606 drums and 707 percussion to acid and FM basses, pads and a sampler, with a filter and
+model:re:cycles has a 43-machine catalog: 37 added machines next to Elektron's six. The current
+configuration enables 35 machines (29 added and six stock). The catalog also documents machines commented out in
+`src/builder/config/machines.jsonc`, from circuit-modelled 909, 808 and 606 drums and 707 percussion to acid and FM basses, pads and a sampler, with a filter and
 an insert effect on every track, four extra parameters per machine, a sidechain, a master EQ, switchable 6-channel USB
 audio, and a MIDI machine that plays your other gear from the sequencer.
 
-This manual documents the full machine catalog, including machines disabled in the current config. The generated firmware's
+This manual documents the full machine catalog, including machines commented out in the current config. The generated firmware's
 machine selection and order come from active rows in
 `src/builder/config/machines.jsonc`; commenting out a row removes that
-machine and renumbers the following machines. MACRO and ACID are required.
+machine and renumbers the following machines. The current config enables MACRO and ACID.
 
 ## What is in this firmware
 
@@ -16,7 +17,7 @@ The firmware is based on Elektron’s Model:Cycles OS 1.13 and adds the followin
 
 | Mod | What you get | Where |
 | --- | --- | --- |
-| **37 added machines** | SD VINTAGE, CP VINTAGE, SY TOY, SY BITS and SY SWARM, plus RUMBL, 808BD, 909BD, 606, 707, 808, 909, BIAS, ACID, GROWL, MACRO, VACF, XMOD, UBSAW, DX, CHIPS, MAXSAW, TERRA, VOSIM, Vlvt, Monom, Shadow, ELDER, ATMOS, METL2, SPEAK, SOLID, SAMPLER, GRANULAR, WAVETABLE, EMPTY and MIDI, after Elektron's six (43 in total). | Ch. 6 |
+| **Machine catalog** | 37 added machines in the full catalog. The current config enables 29 of them, after Elektron's six stock machines (35 total). Machines commented out in the config remain documented below. | Ch. 6 |
 | **Machine selection** | A MACHINES list with each machine's icon and name; press LEVEL/DATA to load (Mch Clk); machines that would overload the CPU are greyed out. | Ch. 3, 8 |
 | **Knob layer** | Double-tap PUNCH and the knobs play the extras, the filter and the insert FX; the PUNCH LED blinks. Punch itself moves to a long press. | Ch. 3, 8 |
 | **Extra parameters** | Up to four more parameters per added machine, on the knob layer's PITCH / DECAY / COLOR / SHAPE. The drum machines get Accent and Drift, after the real 909, 808 and 606. | Ch. 5 |
@@ -61,7 +62,7 @@ official OS update.
 > To go back to the stock firmware, send Elektron's official OS 1.13 file the same way.
 
 > Projects saved on this firmware open on the official OS without crashing, but not everything comes with them.
-**Before going back, set every track that uses an added machine (7–43, EMPTY included) to one of the six original
+**Before going back, set every track that uses an added machine (7–35 in the current config; EMPTY included) to one of the six original
 machines, and save the project.** Otherwise:
 > **A track on an added machine** plays CHORD with the wrong settings; the MACHINES screen shows *Error* and the knobs do nothing. Turn LEVEL/DATA on the MACHINES screen: the track lands on CHORD with its own settings, and you can pick any original machine from there.
 > **A project started on this firmware** has EMPTY on all six tracks, so on the official OS all six show *Error* until you change them.
@@ -97,7 +98,7 @@ added machine.
 | Layer + `CHANCE` | Every track | Insert FX Amount, 0–127 (CC 28). |
 | Layer + `VOL + DIST` | Every track | Attack: a fade-in on every note, 0 = off to 2 s (CC 29). |
 | `MACHINES` held + any of the knobs above | Any track | The same parameters as the layer, while MACHINES is held. |
-| `MACHINES` | Any track | Opens the MACHINES list; turn LEVEL/DATA to choose one of 43 machines. |
+| `MACHINES` | Any track | Opens the MACHINES list; turn LEVEL/DATA to choose one of 35 configured machines. |
 | `LEVEL/DATA` (press) | MACHINES list, Mch Clk ON | Loads the machine under the “>” and closes the list. Turning alone only moves the cursor; the loaded machine keeps its box. |
 | Knobs while the MACHINES list is open | Knb Lyr MACH | The layer's parameters. Press MACHINES to leave. |
 | Hold trig + `LEVEL/DATA` | MACHINES list | Locks a machine on that trig (stock behaviour; the locked line is framed). |
@@ -126,55 +127,59 @@ added machine.
 | Hold trig + `PAGE` | Sequencer stopped or paused | Trig preview: that step plays; the page does not turn. |
 | Hold `FUNC` at power-on, then `TRIG 4` | Startup | Startup menu, OS UPGRADE over MIDI IN (recovery). |
 
-## The 43 machines
+## The full 43-machine catalog
 
-| # | Machine | Type |
-| --- | --- | --- |
-| 1 | KICK | Stock |
-| 2 | SNARE | Stock |
-| 3 | METAL | Stock |
-| 4 | PERC | Stock |
-| 5 | TONE | Stock |
-| 6 | CHORD | Stock |
-| 7 | SD VINTAGE | Syntakt |
-| 8 | CP VINTAGE | Syntakt |
-| 9 | SY TOY | Syntakt |
-| 10 | SY BITS | Syntakt |
-| 11 | SY SWARM | Syntakt |
-| 12 | RUMBL | Kick |
-| 13 | 808BD | Kick |
-| 14 | 909BD | Kick |
-| 15 | 606 | Drums |
-| 16 | 707 | Percussion |
-| 17 | 808 | Hats & cymbal |
-| 18 | 909 | Drums |
-| 19 | BIAS | Percussion |
-| 20 | ACID | Bass |
-| 21 | GROWL | Bass |
-| 22 | MACRO | Synth |
-| 23 | VACF | Synth |
-| 24 | XMOD | Synth |
-| 25 | UBSAW | Synth |
-| 26 | DX | Synth |
-| 27 | CHIPS | Chiptune |
-| 28 | MAXSAW | Synth |
-| 29 | TERRA | Synth |
-| 30 | VOSIM | Synth |
-| 31 | Vlvt | String ensemble |
-| 32 | Monom | Monophonic synth |
-| 33 | Shadow | Pulsar / granular synth |
-| 34 | ELDER | Wavetable synth |
-| 35 | ATMOS | Pad |
-| 36 | METL2 | Organic |
-| 37 | SPEAK | Voice |
-| 38 | SOLID | Physical model |
-| 39 | SAMPLER | Sample |
-| 40 | GRANULAR | Sample |
-| 41 | WAVETABLE | Sample |
-| 42 | EMPTY | Utility |
-| 43 | MIDI | Utility |
+The table keeps the full catalog order. “Commented out” means the machine is not included by the current config; enabled machines are renumbered on the device after those entries are omitted.
+
+| Catalog # | Device # | Device name | Type | Current config |
+| --- | --- | --- | --- | --- |
+| 1 | 1 | KICK | Stock | Enabled |
+| 2 | 2 | SNARE | Stock | Enabled |
+| 3 | 3 | METAL | Stock | Enabled |
+| 4 | 4 | PERC | Stock | Enabled |
+| 5 | 5 | TONE | Stock | Enabled |
+| 6 | 6 | CHORD | Stock | Enabled |
+| 7 | 7 | SD VINTAGE | Syntakt | Enabled |
+| 8 | 8 | CP VINTAGE | Syntakt | Enabled |
+| 9 | 9 | SY TOY | Syntakt | Enabled |
+| 10 | 10 | SY BITS | Syntakt | Enabled |
+| 11 | 11 | SY SWARM | Syntakt | Enabled |
+| 12 | 12 | RUMBL | Kick | Enabled |
+| 13 | — | 808BD | Kick | Commented out |
+| 14 | — | 909BD | Kick | Commented out |
+| 15 | — | 606 | Drums | Commented out |
+| 16 | — | 707 | Percussion | Commented out |
+| 17 | — | 808 | Hats & cymbal | Commented out |
+| 18 | — | 909 | Drums | Commented out |
+| 19 | 13 | BIAS | Percussion | Enabled |
+| 20 | 14 | ACID | Bass | Enabled |
+| 21 | 15 | GROWL | Bass | Enabled |
+| 22 | 16 | MACRO | Synth | Enabled |
+| 23 | 17 | VACF | Synth | Enabled |
+| 24 | 18 | XMOD | Synth | Enabled |
+| 25 | 19 | UBSAW | Synth | Enabled |
+| 26 | — | DX | Synth | Commented out |
+| 27 | 21 | CHIPS | Chiptune | Enabled |
+| 28 | 20 | MAXSAW | Synth | Enabled |
+| 29 | — | TERRA | Synth | Commented out |
+| 30 | 22 | VOSIM | Synth | Enabled |
+| 31 | 23 | Vlvt | String ensemble | Enabled |
+| 32 | 24 | Monom | Monophonic synth | Enabled |
+| 33 | 25 | Shadow | Pulsar / granular synth | Enabled |
+| 34 | 26 | ELDER | Wavetable synth | Enabled |
+| 35 | 27 | ATMOS | Pad | Enabled |
+| 36 | 28 | METL2 | Organic | Enabled |
+| 37 | 29 | SPEAK | Voice | Enabled |
+| 38 | 30 | SOLID | Physical model | Enabled |
+| 39 | 31 | SAMPLER | Sample | Enabled |
+| 40 | 32 | GRANULAR | Sample | Enabled |
+| 41 | 33 | WAVETABLE | Sample | Enabled |
+| 42 | 34 | EMPTY | Utility | Enabled |
+| 43 | 35 | MIDI | Utility | Enabled |
 
 ## Main knobs of the added machines
+
+Numbers in the machine reference tables and section headings use the full catalog numbering. The “Device #” column above shows the compact numbering in the current firmware; commented-out machines have no device number.
 
 The stock machines (1–6) keep Elektron's knobs. CC numbers are those the Model:Cycles uses for every machine.
 
@@ -259,8 +264,8 @@ The screens you meet all the time: the MACHINES list, the sound browser and the 
 
 Select a track and press `MACHINES`. The screen shows the machine's small icon on the left
 (K, S, M, P, T, C, or the bars, saw-teeth, waves and static icons of the added types), four machine names on the right
-with a “>” in front of the selected one, arrows at the right edge, and a counter (for example 09/43) in the title
-bar. Turn `LEVEL/DATA` to move through the 43 machines; the arrows go hollow at either end.
+with a “>” in front of the selected one, arrows at the right edge, and a counter (for example 09/35) in the title
+bar. Turn `LEVEL/DATA` to move through the 35 configured machines; the arrows go hollow at either end.
 
 **Click to load (Mch Clk ON, the default).** Turning LEVEL/DATA only moves the “>”; the machine that is
 loaded keeps its line in an inverted box. **Press LEVEL/DATA** to load the machine under the “>”, and the screen
@@ -271,7 +276,7 @@ steps, as TRK + turn does on the stock OS. With Mch Clk OFF, turning loads at on
 A machine can be locked on a trig as on the stock OS: hold the trig and turn LEVEL/DATA (this always works at once,
 Mch Clk or not). The locked machine's line is framed.
 
-Names can be up to 11 characters on this screen, so SAMPLER and WAVETABLE are spelled out in full.
+Display names can be up to 12 characters on this screen; a 13th character runs into the scrollbar. SAMPLER and WAVETABLE fit within that limit.
 
 **CPU budget (greyed-out machines).** Each machine has a fixed CPU charge (its heaviest measured cost; see the
 appendix), and each track adds its filter and insert FX. A machine that would take the six tracks over the limit set in
@@ -1511,6 +1516,8 @@ Model:Cycles ignores CC 20–29 and 111–115. The Model:Cycles does not send p-
 # Appendix
 
 ## CPU budget
+
+Machine numbers in this appendix follow the full catalog above; rows for machines commented out in the current config are kept for reference.
 
 The figures below are the share of one 32-sample block that one track playing each machine takes, measured on the
 emulated OS running this firmware's own code, the OS voice chain included. **Defaults** is the machine at its

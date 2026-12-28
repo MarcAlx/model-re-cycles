@@ -686,6 +686,12 @@ def build_tweak(img, st_img, codes, generic=False, meter=False, tg=None, own=Non
         machines = [dict(by_name[name], index=first + i) for i, name in enumerate(machine_order)]
     else:
         machines = [dict(m, index=first + i) for i, m in enumerate(machines)]
+    if own:
+        for m in machines:
+            label = own.get('displaynames', {}).get(m.get('name'))
+            if label is not None:
+                m['label'] = label
+                m['disp'] = label
     for m in machines:
         if own and m.get('name') in own.get('ui', {}):
             m['ui'] = own['ui'][m['name']]
