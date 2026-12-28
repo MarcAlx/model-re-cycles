@@ -95,6 +95,38 @@ integrated **in addition to** the 22 MCTE machines, SPEAK, Shadow and ELDER from
 five MODEL27 machines and two PPPCCC machines (43 in the full machine catalog: 6 stock + 5 Syntakt + 22 MCTE + 3 SuperModel + 5 MODEL27 + Vlvt + Monom; the current config enables 35), keeping the two-step JSON
 patch workflow with no Elektron bytes stored in the JSON files.
 
+### Syntakt digital machine coverage
+
+The Syntakt manual's A.2 digital machines map to the Model:Cycles as follows.
+The six original Cycles engines are already present; five additional digital
+Syntakt engines are ported. `SP TWINSHOT` is the only remaining digital engine
+not ported: its playback code is present in the Syntakt audio firmware, but it
+depends on factory samples that are absent from the OS file. The reference
+analysis estimates that the sample bank would also exceed the remaining space
+in the Cycles firmware image. See
+`references/Modded-Cycles/notes/24-moteurs-restants.md`.
+
+| Syntakt digital machine | Model:Cycles status |
+|---|---|
+| BD MODERN | Existing stock engine |
+| SD BASIC | Existing stock engine |
+| SD VINTAGE | Ported as `SDVtg` |
+| PC CARBON | Existing stock engine |
+| CP VINTAGE | Ported as `CPVtg` |
+| CY ALLOY | Existing stock engine |
+| SY BITS | Ported as `SYBit` |
+| SY TONE | Existing stock engine |
+| SY CHORD | Existing stock engine |
+| SY TOY | Ported as `SYToy` |
+| SY SWARM | Ported as `SYSwm` |
+| SP TWINSHOT | Not ported: factory samples are absent from the OS file and too large for the available firmware space |
+
+The other Syntakt machines listed in its full catalog are analog voices. Their
+firmware contains circuit control and calibration code, not standalone digital
+synthesis engines that can be copied to the Model:Cycles. Recreating them
+would require new software synthesis implementations and would not be an exact
+port.
+
 - **Extraction & relocation**: `src/builder/tools/os_dsp.py` unpacks and
   SHA-256-verifies section 7 of `tools/official-firmwares/Syntakt_OS1.42.syx` (or
   1.41). `src/builder/tools/syntakt_engines.py` analyzes, relocates, and builds
