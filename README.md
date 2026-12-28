@@ -2,26 +2,32 @@
 
 ![Boot screen with the version at the top right](./docs/manual/model-re-cycles/img/boot-screen.png)
 
+![GitHub License](https://img.shields.io/github/license/marcalx/model-re-cycles) [![](https://img.shields.io/badge/by-marcalx-blue)](https://github.com/MarcAlx) ![https://img.shields.io/badge/v-1.0.0a-red](https://img.shields.io/badge/v-1.0.0a-red)
+
 A firmware mod for the [Elektron Model:Cycles](https://www.elektron.se/explore/modelcycles), adding machines and effects and changing parts of the user interface. Check the full manual [here](./docs/manual/model-re-cycles/manual.md). The Model:Cycles is already a capable instrument. This project extends it without trying to port every feature that could be ported.
 
 **This project is unofficial and is not endorsed by [Elektron](https://www.elektron.se). Official firmware files and pre-built `.syx` files are not stored in this repository.**
 
 > [!CAUTION]
 > Work in progress / experimental:
-> - Features may be incomplete or behave unexpectedly. The firmware has only been tested in digiemu and may not be reliable enough for live performance.
+> - Features may be incomplete or behave unexpectedly.  
+> - It may not be reliable enough for live performance.
+> - The firmware has been tested in digiemu and on a model:cycles.
 > - Machine order is subject to change between versions which may broke your project. 
 > - Machine availability is subject to change between versions which may broke your project.
 > - Use it at your own risk: installing modified firmware may void your warranty. Elektron may not provide support for issues caused by this modification. 
 > - Broken features or things not working as expected/advertised may never be fixed.
 > - Do not install it unless you understand the risks and know how to restore the official firmware.
+> - Some fine tuning / testing for machines needs to be done.
+> - [Elektron Model:Samples](https://www.elektron.se/explore/modelsamples) seems supported by other similar mods, this repository doesn't cover this usecase.
 
 > [!NOTE]
 > AI agents contributed to this project under human direction and supervision. They were used as tools to help achieve technical goals, not as creative directors.
 
 **Main features**
 
-- **43 machines available**: the six stock Model:Cycles machines, five Syntakt machines (SD VINTAGE, CP VINTAGE, SY TOY, SY BITS, and SY SWARM), and 32 additional machines. These include classic drum voices, acid and growl basses, Braids, virtual-analog and cross-mod engines, 6-operator FM, a supersaw, wave-terrain and VOSIM synthesizers, the Vlvt string ensemble, Monom mono synth, Shadow pulsar/granular synth and ELDER wavetable synth, struck physical-model sounds, chiptune synthesis, a formant speech synthesizer with 128 words, a sampler, granular and wavetable engines for your own samples, and a MIDI machine for external gear.
-- **Choose machines for a build**: active rows in [machines.jsonc](src/builder/config/machines.jsonc) set the machine list and order. Comment out a row to exclude that machine; keep MACRO and ACID active. The manual describes the full machine catalog. n.b not all machines may be enabled at once, firmware size is limited.
+- **43-machine catalog**: the six stock Model:Cycles machines, five Syntakt machines (SD VINTAGE, CP VINTAGE, SY TOY, SY BITS, and SY SWARM), and 32 additional machines. The current config enables 35 machines (six stock and 29 added); eight catalog entries are commented out. These include classic drum voices, acid and growl basses, Braids, virtual-analog and cross-mod engines, 6-operator FM, a supersaw, wave-terrain and VOSIM synthesizers, the Vlvt string ensemble, Monom mono synth, Shadow pulsar/granular synth and ELDER wavetable synth, struck physical-model sounds, chiptune synthesis, a formant speech synthesizer with 128 words, a sampler, granular and wavetable engines for your own samples, and a MIDI machine for external gear.
+- **Choose machines for a build**: active rows in [machines.jsonc](src/builder/config/machines.jsonc) set the machine list and order. Comment out a row to exclude that machine. `displayname` sets the device label for added machines (up to 12 characters; a 13th runs into the scrollbar); stock labels stay fixed. MACRO and ACID are enabled in the current config but may also be commented out. The manual keeps the full 43-machine catalog and marks the eight entries currently commented out. Not all machines may fit in one build; firmware size is limited.
 - The latest additions include **CHIPS**, **MAXSAW**, **TERRA**, **VOSIM**, **Vlvt**, **Monom**, **Shadow**, **ELDER**, and **SOLID**: chiptune synthesis, a seven-saw supersaw, wave-terrain and VOSIM formant synthesis, a string ensemble, a monophonic analog-style synth, a pulsar/granular synthesizer, a wavetable synth, and struck physical-model sounds.
 - **Track and master processing**: a filter and insert effect on every track, sidechain, master DJ EQ, and six-channel USB audio.
 - **Performance and playability tools**: a second LFO per track, LFO polarity switch, Turing Machine LFO waves, and an arpeggiator with chords, gate, and latch.
@@ -50,12 +56,14 @@ This repository has no web flasher. Building and installing the firmware require
 
 1. Run `./scripts/build.sh` to generate JSON patches that describe the firmware modifications.
 2. Run `./scripts/patch.sh` to apply the patches to the official OS.
-3. Run `./scripts/test.sh` to check the modified firmware (this may print fail, still under investigations @see [roadmap](#roadmap))
+3. Run `./scripts/test.sh` to check the modified firmware (this may print fail, still under investigations @see [roadmap](#roadmap)) The following lines are the one to ensure to prevent any recovery failure: `Stock  bootloader passed`, `Build  bootloader passed`.
 4. Test the firmware in emulator, open digiemu from `tools/apps`, choose `Add Firmware`, select `output/syx/model-re-cycles.syx`, then choose `Play`.
 
 ### Installing
 
 Connect your Model:Cycles via USB to your computer.
+
+n.b if you are using another mod [go back first to the official firmware](#going-back-to-the-official-firmware).
 
 Using [Elektron Transfer](https://www.elektron.se/support-downloads/transfer):
 
@@ -83,9 +91,11 @@ If a Model:Cycles ever stops starting, it can always be recovered from its start
 
 1. Investigate the failure at the end of `./scripts/test.sh`. n.b original MCTE also fails in digiemu `Check Firmware`.
 
-~~2. Porting machines from other mods~~
+2. ~~Porting machines from other mods~~
 
-3. Bringing new machines, first to come Noisier (a noise engine)
+3. Add more FX from other mods
+
+4. Bringing new machines, first to come Noisier (a noise engine)
 
 ## License and attribution
 
