@@ -97,6 +97,8 @@ If a Model:Cycles ever stops starting, it can always be recovered from its start
 
 4. Bringing new machines, first to come Noisier (a noise engine)
 
+5. Adding a unique icon to each machine (aside from stock ones)
+
 ## License and attribution
 
 This repository's original files use Apache License 2.0; see [LICENSE](LICENSE).
