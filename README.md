@@ -2,7 +2,9 @@
 
 ![Boot screen with the version at the top right](./docs/manual/model-re-cycles/img/boot-screen.png)
 
-![GitHub License](https://img.shields.io/github/license/marcalx/model-re-cycles?style=flat) [![](https://img.shields.io/badge/by-marcalx-blue)](https://github.com/MarcAlx) ![https://img.shields.io/badge/v-1.0.0a-red](https://img.shields.io/badge/v-1.0.0a-red) [![](https://img.shields.io/badge/changelog-yellow)](./CHANGELOG.md)
+![GitHub License](https://img.shields.io/github/license/marcalx/model-re-cycles?style=flat) [![](https://img.shields.io/badge/by-marcalx-blue)](https://github.com/MarcAlx) ![https://img.shields.io/badge/v-1.0.0a-red](https://img.shields.io/badge/v-1.0.0a-red) 
+
+[![](https://img.shields.io/badge/changelog-yellow)](./CHANGELOG.md) [![](https://img.shields.io/badge/roadmap-orange)](https://github.com/users/MarcAlx/projects/3/views/1) [![](https://img.shields.io/badge/discord_channel_on_modded:cycles-purple)](https://discord.com/channels/1556268411947057252/1587099390361997442)
 
 A firmware mod for the [Elektron Model:Cycles](https://www.elektron.se/explore/modelcycles), adding machines and effects and changing parts of the user interface. Check the full manual [here](./docs/manual/model-re-cycles/manual.md). The Model:Cycles is already a capable instrument. This project extends it without trying to port every feature that could be ported.
 
@@ -56,7 +58,7 @@ This repository has no web flasher. Building and installing the firmware require
 
 1. Run `./scripts/build.sh` to generate JSON patches that describe the firmware modifications.
 2. Run `./scripts/patch.sh` to apply the patches to the official OS.
-3. Run `./scripts/test.sh` to check the modified firmware (this may print fail, still under investigations @see [roadmap](#roadmap)) The following lines are the one to ensure to prevent any recovery failure: `Stock  bootloader passed`, `Build  bootloader passed`.
+3. Run `./scripts/test.sh` to check the modified firmware (this may print fail, still under investigations @see [issue #1](https://github.com/MarcAlx/model-re-cycles/issues/1)) The following lines are the one to ensure to prevent any recovery failure: `Stock  bootloader passed`, `Build  bootloader passed`.
 4. Test the firmware in emulator, open digiemu from `tools/apps`, choose `Add Firmware`, select `output/syx/model-re-cycles.syx`, then choose `Play`.
 
 ### Installing
@@ -86,20 +88,6 @@ If a Model:Cycles ever stops starting, it can always be recovered from its start
 3. Press TRIG 4 (OS UPGRADE). The screen shows READY TO RECEIVE.
 
 4. In [Elektron Transfer](https://www.elektron.se/support-downloads/transfer), choose `Recovery Mode` on the `SYSEX TRANSFER` page and follow the on-screen instructions.
-
-## Roadmap
-
-1. Investigate the failure at the end of `./scripts/test.sh`. n.b original MCTE also fails in digiemu `Check Firmware`.
-
-2. ~~Porting machines from other mods~~
-
-3. Add more FX from other mods
-
-4. Bringing new machines, first to come Noisier (a noise engine)
-
-5. Adding a unique icon to each machine (aside from stock ones)
-
-6. Ensure human readable code: structured / commented / with conventions
 
 ## License and attribution
 
