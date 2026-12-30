@@ -169,12 +169,17 @@ Braids license text alongside their source.
 ## PPPCCC machines
 
 Vlvt and Monom are registered immediately after VOSIM in
-`src/builder/config/machines.jsonc`. Their DSP sources are in
-`src/builder/tools/machines/vlvt/vlvt.c` and
-`src/builder/tools/machines/monom/monom.c`; `src/builder/tools/gen_machines.py`
-compiles them into the aggregate machine patch. Keep their `NW` metadata and
-config `charge` estimates aligned with the machine order, README, and manual. Their
-MIT license copies stay with both machines: `src/builder/tools/machines/vlvt/LICENSE` and `src/builder/tools/machines/monom/LICENSE`.
+`src/builder/config/machines.jsonc`. Their local Python adapters are
+`src/builder/tools/machines/vlvt/generate.py` and
+`src/builder/tools/machines/monom/generate.py`; they generate ColdFire payloads
+from the vendored PPPCCC source subset in `src/builder/tools/machines/pppccc/`.
+`pppccc/UPSTREAM.md` records provenance and local adaptations.
+`src/builder/tools/gen_machines.py` places those payloads in the existing
+payload slots and points the aggregate machine table at their update/render
+entry points. Keep their `NW` metadata and config `charge` estimates aligned
+with the machine order, README, and manual. Their MIT license copies stay with
+both machines: `src/builder/tools/machines/vlvt/LICENSE` and
+`src/builder/tools/machines/monom/LICENSE`.
 
 ## SuperModel machines
 

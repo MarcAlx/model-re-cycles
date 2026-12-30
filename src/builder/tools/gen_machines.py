@@ -1,5 +1,6 @@
 from stock import OS
 import argparse
+import importlib.util
 import json
 import pathlib
 import re
@@ -114,7 +115,7 @@ def compile_hi(pay, macro_shape, shape_b, new=(), lists=None, hi_at=HI_AT, xb=Tr
             objs.append(o)
         ld, elf, out = (tmp / 'link.ld', tmp / 'hi.elf', tmp / 'hi.bin')
         ld.write_text('SECTIONS\n{{\n  .text {code:#x} : {{ *(.text*) . = ALIGN(4); *(.rodata*) *(.data*) . = ALIGN(4); *(.far*) }}\n  .bss ALIGN(16) (NOLOAD) : {{ *(.bss*) *(COMMON) }}\n  /DISCARD/ : {{ *(.comment) *(.note*) *(.eh_frame*) }}\n}}\n'.format(code=at))
-        keep = [x for f in () + ('macro_state_at', 'macro_state_connect') + tuple((f for m in new for f in (m['update'], m['render']) + tuple(m.get('keep', ())))) + (('ln_state_at', 'ln_state_connect', 'ln_text', 'ln_text_c') if lists else ()) + (tuple((h[2] for h in SMP_HOOKS)) if new else ()) + (('mi_icons',) if new else ()) for x in ('-u', f)]
+        keep = [x for f in () + ('macro_state_at', 'macro_state_connect') + tuple((f for m in new if not m.get('direct') for f in (m['update'], m['render']) + tuple(m.get('keep', ())))) + (('ln_state_at', 'ln_state_connect', 'ln_text', 'ln_text_c') if lists else ()) + (tuple((h[2] for h in SMP_HOOKS)) if new else ()) + (('mi_icons',) if new else ()) for x in ('-u', f)]
         gx.run([gx.CROSS + 'ld', '-T', str(ld), '--gc-sections', '--no-warn-rwx-segments', '-e', 'macro_state_at', *keep, '-o', str(elf), *map(str, objs)])
         secs = {}
         for line in gx.run([gx.CROSS + 'objdump', '-h', str(elf)]).splitlines():
@@ -136,12 +137,24 @@ NW_SRC = HERE / 'machines'
 
 def own_xb():
     return ()
+
+
+def load_local_generator(machine, alias):
+    path = HERE / 'machines' / machine / 'generate.py'
+    spec = importlib.util.spec_from_file_location(alias, path)
+    if spec is None or spec.loader is None:
+        raise SystemExit(f'!! générateur PPPCCC introuvable : {path}')
+    module = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(module)
+    return module
+
+
 NW = ({'name': 'UBSAW', 'id': 'ubsaw', 'dir': 'ubersaw', 'src': ('ubersaw.c',), 'image': 4, 'decay': 64, 'update': 'ubersaw_update', 'render': 'ubersaw_render', 'knobs': (('Detune', 'DET', 64), ('Mix', 'MIX', 80), ('Chord', 'CHRD', 0, 0, 12), ('Chord Level', 'CHLV', 0))}, {'name': '606', 'id': '606', 'dir': 't606', 'src': ('t606.c',), 'image': 0, 'decay': 64, 'update': 't606_update', 'render': 't606_render', 'knobs': (('Tone', 'TONE', 64), ('Voice', 'VOIC', 0, 0, 6), ('Sweep', 'SWP', 64), ('Noise', 'NOIS', 64)), 'defs': ('MC_RELEASE',)}, {'name': '909', 'id': '909', 'dir': 't606', 'src': (), 'image': 3, 'decay': 64, 'update': 't909_update', 'render': 't909_render', 'knobs': (('Tone/ Noise', 'TONE', 64), ('Voice', 'VOIC', 0, 0, 9), ('Sweep/ Spread', 'SWP', 64), ('Time/ Burst', 'TIME', 64))}, {'name': 'SMP', 'id': 'smp', 'dir': 'smp', 'src': ('smp.c', 'smp_browser.S', 'smp_view.c'), 'image': 1, 'decay': 64, 'update': 'smp_update', 'render': 'smp_render', 'keep': ('smp_tick', 'smp_nrpn', 'sv_epi', 'sv_win', 'nv_ent', 'sf_state_at', 'sf_state_connect', 'smp_getentry', 'smp_parse', 'smp_bmark', 'smp_pick', 'smp_msg', 'smp_sel_hash', 'smp_slot'), 'knobs': (('Start', 'STRT', 0), ('End', 'END', 127), ('Mode', 'MODE', 0, 0, 5), ('Lofi', 'LOFI', 0))}, {'name': 'GRAN', 'id': 'gran', 'dir': 'smp', 'src': ('gran.c',), 'image': 1, 'decay': 64, 'update': 'gran_update', 'render': 'gran_render', 'knobs': (('Position', 'POS', 0), ('Size', 'SIZE', 64), ('Density', 'DENS', 64), ('Spray', 'SPRY', 0))}, {'name': 'WAVE', 'id': 'wave', 'dir': 'smp', 'src': ('wave.c',), 'image': 1, 'decay': 64, 'update': 'wave_update', 'render': 'wave_render', 'knobs': (('Position', 'POS', 0), ('Warp', 'WARP', 0), ('Env', 'ENV', 0), ('Env Speed', 'ESPD', 64))}, {'name': 'RUMBL', 'id': 'rumbl', 'dir': 'mutable', 'src': ('rumbl.c',), 'image': 0, 'decay': 64, 'update': 'rumbl_update', 'render': 'rumbl_render', 'knobs': (('Tail', 'TAIL', 64), ('Damp', 'DAMP', 40), ('Drive', 'DRV', 40), ('Hold', 'HOLD', 0))}, {'name': 'VACF', 'id': 'vacf', 'dir': 'mutable', 'src': ('vacf.c',), 'image': 4, 'decay': 50, 'update': 'vacf_update', 'render': 'vacf_render', 'knobs': (('Cutoff', 'CUT', 50), ('Reso', 'RES', 40), ('Env Mod', 'ENV', 60), ('Wave', 'WAVE', 0))}, {'name': 'METL2', 'id': 'metl2', 'dir': 'mutable', 'src': ('metal2.c',), 'image': 2, 'decay': 70, 'update': 'metal2_update', 'render': 'metal2_render', 'knobs': (('Struct', 'STRC', 70), ('Bright', 'BRGT', 80), ('Position', 'POS', 20), ('Exciter', 'EXCT', 10))}, {'name': 'SPEAK', 'id': 'speak', 'dir': 'speak', 'src': ('speak.c',), 'image': 4, 'decay': 64, 'update': 'speak_update', 'render': 'speak_render', 'knobs': (('Voice', 'VOIC', 64), ('Word', 'WORD', 0, 0, 127), ('Speed', 'SPD', 64), ('Artic', 'ART', 64)), 'defs': ('SP_TALK=1', 'SP_SMOOTH=1', 'SP_LEVEL=1', 'SP_HOT155=1', 'SP_SPEED_FIX=1')}, {'name': 'XMOD', 'id': 'xmod', 'dir': 'mutable', 'src': ('xmod.c',), 'image': 4, 'decay': 50, 'update': 'xmod_update', 'render': 'xmod_render', 'knobs': (('Timbre', 'TIMB', 40), ('Mod Ratio', 'RATI', 40), ('Mod Wave', 'MWAV', 0), ('Algo', 'ALGO', 50))}, {'name': 'DX', 'id': 'dx', 'dir': 'dx', 'src': ('dx.c',), 'image': 4, 'decay': 100, 'update': 'dx_update', 'render': 'dx_render', 'knobs': (('Patch', 'PTCH', 0, 0, 31), ('Bright', 'BRGT', 64), ('Env Time', 'ETIM', 64), ('Algo', 'ALGO', 0, 0, 32))}, {'name': 'GROWL', 'id': 'growl', 'dir': 'growl', 'src': ('growl.c',), 'image': 4, 'decay': 80, 'update': 'growl_update', 'render': 'growl_render', 'knobs': (('Detune', 'DET', 40), ('Growl Rate', 'RATE', 72), ('Growl Depth', 'DPTH', 64), ('Tone', 'TONE', 60))}, {'name': 'ATMOS', 'id': 'atmos', 'dir': 'atmos', 'src': ('atmos.c',), 'image': 4, 'decay': 90, 'update': 'atmos_update', 'render': 'atmos_render', 'drone': True, 'knobs': (('Color', 'COLR', 72), ('Chord', 'CHRD', 3, 0, 11), ('Drift', 'DRFT', 64), ('Space', 'SPCE', 70))}, {'name': 'EMPTY', 'id': 'empty', 'dir': 'empty', 'src': ('empty.c', 'cpu_grey.c', 'cg_hooks.S', 'master_eq.c', 'eq_hooks.S', 'fx_early.S', 'sram_cache.c', 'fx_idle.c', 'fx_hooks.S', 'turing.c', 'tm_hooks.S', '../arp/arpx.c', '../arp/arpx_hooks.S', 'scl_hooks.S'), 'image': 4, 'decay': 64, 'update': 'empty_update', 'render': 'empty_render', 'keep': ('cg_default', 'cg_tab', 'eq_out', 'eq_psave', 'eq_pload', 'eq_enc', 'eq_draw', 'eq_nrpn', 'eq_tick', 'eq_load', 'eq_enc_th', 'fx_early', 'sc_tick', 'fx_dly', 'fx_rev', 'fx_wb', 'vd_a', 'vd_b', 'fx_load', 'fx_off', 'fx_skip', 'fx_setup', 'fx_cnt', 'vd_skip', 'tm_rnd', 'tm_quant', 'tm_fmt', 'tm_draw', 'tm_init', 'tm_step', 'tm_seed', 'tm_ready', 'arpx_filter_hook', 'arpx_rate_d3', 'arpx_rate_d2', 'arpx_menu_tail', 'arpx_post_on', 'arpx_hdr_hook', 'arp_tick', 'arp_nrpn', 'arp_copy', 'scl_mode'), 'knobs': (('Unused', '----', 0), ('Unused', '----', 0), ('Unused', '----', 0), ('Unused', '----', 0)), 'defs': ('MC_RELEASE',)}, {'name': 'BIAS', 'id': 'bias', 'dir': 'bias', 'src': ('bias.c',), 'image': 3, 'decay': 60, 'update': 'bias_update', 'render': 'bias_render', 'knobs': (('Harm', 'HARM', 40), ('Morph', 'MRPH', 43), ('Spread', 'SPRD', 16), ('Fold', 'FOLD', 24))}, {'name': '707', 'id': '707', 'dir': 't707', 'src': ('t707.c',), 'image': 3, 'decay': 64, 'update': 't707_update', 'render': 't707_render', 'knobs': (('Tone', 'TONE', 64), ('Voice', 'VOIC', 0, 0, 5), ('Snap', 'SNAP', 64), ('Spread', 'SPRD', 64)), 'defs': ('MC_RELEASE',)}, {'name': 'MIDI', 'id': 'midi', 'dir': 'midi', 'src': ('midi.c', 'mo_hooks.S'), 'image': 4, 'decay': 0, 'update': 'midi_update', 'render': 'midi_render', 'keep': ('mo_note', 'mo_tick', 'mo_hook'), 'knobs': (('CC A', 'CC A', 64), ('CC B', 'CC B', 64), ('CC C', 'CC C', 64), ('CC D', 'CC D', 64))},
     {'name': 'SOLID', 'id': 'solid', 'dir': 'solid', 'src': ('solid.c', 'ring_cf.S'), 'image': 3, 'decay': 80, 'update': 'solid_update', 'render': 'solid_render', 'knobs': (('Bright', 'BRGT', 64), ('Body', 'BODY', 64), ('Pickup', 'PICK', 64), ('Exciter', 'EXCT', 32))},
     {'name': 'CHIPS', 'id': 'chips', 'dir': 'chips', 'src': ('chips.c',), 'image': 4, 'decay': 64, 'update': 'chips_update', 'render': 'chips_render', 'knobs': (('Wave', 'WAVE', 64), ('Chord', 'CHRD', 0, 0, 10), ('Sweep', 'SWP', 64), ('Arp', 'ARP', 64))},
     {'name': 'MAXSAW', 'id': 'maxsaw', 'dir': 'maxsaw', 'src': ('maxsaw.c', 'maxsaw_cf.S'), 'image': 4, 'decay': 80, 'update': 'maxsaw_update', 'render': 'maxsaw_render', 'knobs': (('Detune', 'DET', 64), ('Mix', 'MIX', 95), ('Tone', 'TONE', 32), ('Phase', 'PHAS', 127))},
     {'name': 'TERRA', 'id': 'terra', 'dir': 'terra', 'src': ('terra.c',), 'image': 4, 'decay': 64, 'update': 'terra_update', 'render': 'terra_render', 'knobs': (('Surface', 'SURF', 0), ('Radius', 'RAD', 64), ('Shift', 'SHFT', 64), ('Aux', 'AUX', 0))},
-    {'name': 'VOSIM', 'id': 'vosim', 'dir': 'vosim', 'src': ('vosim.c', 'vosim_cf.S'), 'image': 4, 'decay': 64, 'update': 'vosim_update', 'render': 'vosim_render', 'knobs': (('F1', 'FRM1', 77), ('F2', 'FRM2', 86), ('Follow', 'TRCK', 0), ('Window', 'WIND', 0))}, {'name': 'Vlvt', 'id': 'vlvt', 'dir': 'vlvt', 'src': ('vlvt.c',), 'image': 4, 'decay': 64, 'update': 'vlvt_update', 'render': 'vlvt_render', 'knobs': (('Octave Mix', 'OCTV', 40), ('Chord', 'CHRD', 0, 0, 37), ('Tone', 'TONE', 60), ('Ensemble', 'ENSM', 64))}, {'name': 'Monom', 'id': 'monom', 'dir': 'monom', 'src': ('monom.c',), 'image': 4, 'decay': 64, 'update': 'monom_update', 'render': 'monom_render', 'knobs': (('Wave', 'WAVE', 0, 0, 7), ('Timbre', 'TIMB', 64), ('Sub Osc', 'SUB', 0), ('Drive', 'DRIV', 24))}, {'name': 'Shadow', 'id': 'shadow', 'dir': 'shadow', 'src': ('shadow.c',), 'image': 4, 'decay': 64, 'update': 'shadow_update', 'render': 'shadow_render', 'knobs': (('Grain', 'GRN', 64), ('Density', 'DENS', 64), ('Spread', 'SPRD', 0), ('Chaos', 'CHAO', 0))}, {'name': 'ELDER', 'id': 'elder', 'dir': 'elder', 'src': ('junior.c',), 'image': 4, 'decay': 50, 'update': 'junior_update', 'render': 'junior_render', 'knobs': (('Wave', 'WAVE', 0), ('Warp', 'WARP', 0), ('Noise', 'NOIS', 0), ('Motion', 'MOTN', 0))})
+    {'name': 'VOSIM', 'id': 'vosim', 'dir': 'vosim', 'src': ('vosim.c', 'vosim_cf.S'), 'image': 4, 'decay': 64, 'update': 'vosim_update', 'render': 'vosim_render', 'knobs': (('F1', 'FRM1', 77), ('F2', 'FRM2', 86), ('Follow', 'TRCK', 0), ('Window', 'WIND', 0))}, {'name': 'Vlvt', 'id': 'vlvt', 'dir': 'vlvt', 'src': (), 'image': 4, 'decay': 64, 'update': 'vlvt_update', 'render': 'vlvt_render', 'direct': True, 'knobs': (('Octave Mix', 'OCTV', 40), ('Chord', 'CHRD', 3, 0, 37), ('Tone', 'TONE', 60), ('Ensemble', 'ENSM', 64))}, {'name': 'Monom', 'id': 'monom', 'dir': 'monom', 'src': (), 'image': 4, 'decay': 64, 'update': 'monom_update', 'render': 'monom_render', 'direct': True, 'knobs': (('Wave', 'WAVE', 0, 0, 7), ('Timbre', 'TIMB', 64), ('Sub Osc', 'SUB', 0), ('Drive', 'DRIV', 24))}, {'name': 'Shadow', 'id': 'shadow', 'dir': 'shadow', 'src': ('shadow.c',), 'image': 4, 'decay': 64, 'update': 'shadow_update', 'render': 'shadow_render', 'knobs': (('Grain', 'GRN', 64), ('Density', 'DENS', 64), ('Spread', 'SPRD', 0), ('Chaos', 'CHAO', 0))}, {'name': 'ELDER', 'id': 'elder', 'dir': 'elder', 'src': ('junior.c',), 'image': 4, 'decay': 50, 'update': 'junior_update', 'render': 'junior_render', 'knobs': (('Wave', 'WAVE', 0), ('Warp', 'WARP', 0), ('Noise', 'NOIS', 0), ('Motion', 'MOTN', 0))})
 OWN_T9 = ({'name': '909BD', 'image': 0, 'decay': 64, 'update': 't9_bd_update', 'render': 't9_bd_render', 'knobs': (('BD Attack', 'ATCK', 64), ('BD Shape', 'SHPE', 64), ('BD Sweep', 'SWP', 64), ('Sweep Time', 'STIM', 64))},)
 OWN_T8 = ({'name': '808BD', 'image': 0, 'decay': 64, 'update': 'tr808_bd_update', 'render': 'tr808_render32', 'knobs': (('BD Tone', 'TONE', 64), ('BD Drop', 'DROP', 64), ('Drop Time', 'DTIM', 64), ('Accent', 'ACC', 0))}, {'name': '808', 'image': 2, 'decay': 32, 'update': 'tr808_mt_update', 'render': 'tr808_mt_render', 'knobs': (('Color/ Tone', 'TONE', 64), ('Voice HPF', 'HPF', 32), ('Res/Hi Decay', 'RES', 64), ('Noise/ Spread', 'NOIS', 0))})
 PERC_KEEP = ('t9_perc_update', 't9_perc_render')
@@ -157,7 +170,7 @@ SCL_HOOKS = ((1073936434, OS('2f432:6:ba395f74417fb664'), '4ef9{scl_mode}'),)
 
 def own_md():
     return () + OWN_T9 + OWN_T8
-OWN_ICONS = {'ACID': 'bass', 'GROWL': 'bass', 'ATMOS': 'drone', 'SMP': 'bars', 'GRAN': 'bars', 'WAVE': 'bars', 'EMPTY': 'empty', 'MIDI': 'midi'}
+OWN_ICONS = {'ACID': 'bass', 'GROWL': 'bass', 'ATMOS': 'drone', 'SMP': 'bars', 'GRAN': 'bars', 'WAVE': 'bars', 'EMPTY': 'empty', 'MIDI': 'midi', 'Vlvt': 'vlvt', 'Monom': 'monom'}
 OWN_STOCK_IMAGE = {'606': 3}
 
 def _strip_jsonc_comments(source):
@@ -306,6 +319,18 @@ def _build_own(img, repo, md_syx, md_data, new, elfs, hot, st_img=None, syntakt_
         label = display_names.get(m['name'], m['name'])
         return dict(m, disp=label, label=label)
     selected = {row['name'] for row in configured if row['type'] == 'own'}
+    direct_callbacks = {}
+    direct_parts = []
+    if 'Vlvt' in selected:
+        org, payload, sampler_parts, extra_parts, update, render = load_local_generator('vlvt', 'pppccc_vlvt').build(img)
+        direct_parts.extend({'dest': f'{dest:#x}', 'hex': data.hex()} for dest, data in sampler_parts)
+        direct_parts.append({'dest': f'{org:#x}', 'hex': payload.hex()})
+        direct_parts.extend({'dest': f'{dest:#x}', 'hex': data.hex()} for dest, data in extra_parts)
+        direct_callbacks['Vlvt'] = (update, render)
+    if 'Monom' in selected:
+        org, payload, _, update, render = load_local_generator('monom', 'pppccc_monom').build(img)
+        direct_parts.append({'dest': f'{org:#x}', 'hex': payload.hex()})
+        direct_callbacks['Monom'] = (update, render)
     has_macro, has_acid = ('MACRO' in selected, 'ACID' in selected)
     md_defs = tuple(m for m in OWN_T9 + OWN_T8 if m['name'] in selected)
     compile_t9 = bool(selected & {'909BD', '606', '909', '707'})
@@ -343,7 +368,9 @@ def _build_own(img, repo, md_syx, md_data, new, elfs, hot, st_img=None, syntakt_
     else:
         mblob, msyms, mend = b'', {}, pay + gms.MACRO_AT
     acid_ = gac.acid_part(pay) if has_acid else None
-    machines = ([dict(display(gm.MACHINE), label=display_names.get('MACRO', 'MACRO'), update=msyms['macro_update'], render=msyms['macro_render'])] if has_macro else []) + ([dict(display(acid_['machine']), label=display_names.get('ACID', 'ACID'))] if has_acid else []) + [dict(m, label=m.get('disp', m['name']), update=hsyms[m['update']], render=hsyms[m['render']]) for m in kx] + md + [dict(m, label=m.get('disp', m['name']), update=hsyms[m['update']], render=hsyms[m['render']]) for m in xbm + tuple(new)]
+    def callbacks(m):
+        return direct_callbacks[m['name']] if m['name'] in direct_callbacks else (hsyms[m['update']], hsyms[m['render']])
+    machines = ([dict(display(gm.MACHINE), label=display_names.get('MACRO', 'MACRO'), update=msyms['macro_update'], render=msyms['macro_render'])] if has_macro else []) + ([dict(display(acid_['machine']), label=display_names.get('ACID', 'ACID'))] if has_acid else []) + [dict(m, label=m.get('disp', m['name']), update=callbacks(m)[0], render=callbacks(m)[1]) for m in kx] + md + [dict(m, label=m.get('disp', m['name']), update=callbacks(m)[0], render=callbacks(m)[1]) for m in xbm + tuple(new)]
     machines = [dict(m, image=OWN_STOCK_IMAGE.get(m['name'], m['image'])) for m in machines]
     machines = [dict(m, image=(m['image'], hsyms['mi_icons'] + machine_icons.DESC * machine_icons.index(OWN_ICONS[m['name']]))) if m['name'] in OWN_ICONS else m for m in machines]
     machines.sort(key=lambda m: rank[m['name']])
@@ -354,7 +381,7 @@ def _build_own(img, repo, md_syx, md_data, new, elfs, hot, st_img=None, syntakt_
     gblob, gsyms = compile_gov(pay, lay, syntakt_machines)
     gov = {k: f'{v:#x}' for k, v in gsyms.items() if k.startswith('gov_') or k in ('audio_end', 'voice_gate', 'voice_after')}
     bridge = dict(bridge=gblob, hot=[], syms=gsyms, gov=gov, extra=[])
-    parts = ([{'dest': f'{pay + gms.MACRO_AT:#x}', 'hex': mblob.hex()}] if has_macro else []) + ([{'dest': f"{acid_['at']:#x}", 'hex': acid_['blob'].hex()}] if has_acid else []) + [{'dest': f'{pay + MD_AT:#x}', 'hex': blob.hex()}, {'dest': f'{pay + OWN_HI_AT:#x}', 'hex': hblob.hex()}] + ([{'dest': f'{sc.SC_TAB:#x}', 'hex': sc_blob.hex()}] if elfs else [])
+    parts = ([{'dest': f'{pay + gms.MACRO_AT:#x}', 'hex': mblob.hex()}] if has_macro else []) + ([{'dest': f"{acid_['at']:#x}", 'hex': acid_['blob'].hex()}] if has_acid else []) + [{'dest': f'{pay + MD_AT:#x}', 'hex': blob.hex()}, {'dest': f'{pay + OWN_HI_AT:#x}', 'hex': hblob.hex()}] + direct_parts + ([{'dest': f'{sc.SC_TAB:#x}', 'hex': sc_blob.hex()}] if elfs else [])
     ui = {'MACRO': {1: (hsyms['macro_state_at'], hsyms['macro_state_connect'])}} if has_macro else {}
     for m in new:
         for slot, (a_, c_) in m.get('ui', {}).items():
