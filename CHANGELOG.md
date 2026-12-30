@@ -1,5 +1,8 @@
 # Changelog
 
+> [!TIP]
+> on going changes can be found on the branch `next/features`
+
 ## v1.0.0a
 
 - First version based on MCTE
