@@ -13,3 +13,7 @@
 - Add SPEAK, Shadow and ELDER from [SuperModel](https://github.com/AveyCole/Supermodel)
 - Allow configurability of machines (including: availability, display names, order and charge)
 - Introduce clean repo structure and build workflow
+
+## [WIP ]next version
+
+- Move `SETTINGS › CONFIG › Device` and `SETTINGS › CONFIG › Transfer` as an entry of the `SETTINGS › CONFIG › Mods` menu.

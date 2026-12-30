@@ -193,6 +193,14 @@ registered in `src/builder/config/machines.jsonc` immediately after
 METL2; its four main controls are Voice, Word, Speed, and Articulation. Keep
 the MIT attribution in `README.md` when changing or moving the port.
 
+## Mod Setup menu (`SETTINGS › CONFIG › Mods`)
+
+`Transfer` (`CYC` / `SMP`) and `CPU` are no longer added to `SETTINGS › CONFIG › Device` (`DeviceSettingsMenuView`); they live in **`SETTINGS › CONFIG › Mods`** (`ModSettingsMenu`, `page = h - 56`), appended by `mc_menu_add` in `src/builder/tools/machines/machine_click/machine_click.c` after `Mach Clk`, `Knob Lyr`, and `CPU Lim`:
+
+- **`Transfer`**: `src/builder/tools/machines/smp_transfer/smp_transfer.S` keeps the `jmp st_cfg` hook at `0x40032ae6` so `SMPN` (`-16`/`-12`, read by `pol_smp` in `lfo_polarity/pol_hooks.S`) and `SMPT` (`-8`/`-4`, read by `cm_ext` in `cpu_monitor/cpu_monitor.S`) stay at their exact offsets. `st_cfg` no longer calls `st_add_row`; it runs the three original instructions and returns to `0x40032aec`. A **`SMPR`** header (`0x534d5052`) followed by `st_add_row` and `id_row` sits at `-28`/`-24`/`-20` before `st_cfg` for `mc_menu_add` to discover at runtime.
+- **`CPU`**: the `cm_cfg` hook at `0x40032aee` is removed from `HOOKS` in `src/builder/tools/gen_cpu_monitor.py`; `cm_add_row` and `cm_row` remain exported in `61-cpu-monitor.json`. `src/builder/tools/gen_machine_click.py` loads `61-cpu-monitor.json` (so `src/builder/build.py` runs `gen_cpu_monitor` before `gen_machine_click`), passes `-DCM_ADD_ROW` and `-DCM_ROW`, and declares `'cpu-monitor'` in `requires`.
+- **Sprite mask allocation**: `gen_machine_click.py`'s `CANDIDATES` replaces `1075356944` (`0x4018a510`, which collided with `gen_midi_dump.py`) with the free 47×47 mask `1075370920` (`0x4018db98`, 376 B).
+
 Typical workflow:
 
 1. Put the official Model:Cycles OS 1.13 (`model-cycles_OS1.13.syx`) and

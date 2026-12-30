@@ -480,13 +480,15 @@ __attribute__((noinline)) static void mc_row(u32 h, void *const *inv)
 		FN_DTOR(&f[i]);
 }
 
-/* Fin du constructeur du Config Menu (mc_cfg_tail), après la ligne Trk Trig : Mach Clk puis Knob Lyr, une fois. */
+/* Fin du constructeur du Config Menu (mc_cfg_tail), après la ligne Trk Trig : Mach Clk, Knob Lyr, CPU Lim, Transfer
+ * (si le firmware expose « SMPR » avant st_cfg en 0x40032ae6) et CPU (cm_add_row/cm_row de cpu-monitor), une fois. */
 void mc_menu_add(void)
 {
 	static void *const MC[4] = { mc_label, mc_press, mc_draw, mc_change };
 	static void *const KL[4] = { kl_label, kl_press, kl_draw, mc_change };
 	static u8 added;
 	u32 h = *(volatile u32 *)PAGE_H;
+	void *page;
 
 	if (added || !h)
 		return;
@@ -494,5 +496,12 @@ void mc_menu_add(void)
 	mc_row(h, KL);
 	if (cg())
 		cg()->menu(h);
+	page = (void *)(h - 56);
+	if (*(volatile unsigned short *)0x40032ae6 == 0x4ef9) {
+		const u32 *p = *(const u32 *volatile *)0x40032ae8;
+		if (p[-7] == 0x534d5052 && p[-6] && p[-5])
+			((void (*)(void *, void *))p[-6])(page, (void *)p[-5]);
+	}
+	((void (*)(void *, void *))CM_ADD_ROW)(page, (void *)CM_ROW);
 	added = 1;
 }
