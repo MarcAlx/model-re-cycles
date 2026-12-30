@@ -1,0 +1,12 @@
+# Changelog
+
+## v1.0.0a
+
+- First version based on MCTE
+- New startup screen
+- Enable the five last digital Syntakt machines compatible with Model:Cycles (SD VINTAGE, CP VINTAGE, SY TOY, SY BITS, and SY SWARM)
+- Add Monom, Vlvt, monom from [PPPCCC-M-S-Mods](https://github.com/gialloinfuso/PPPCCC-M-S-Mods)
+- Add CHIPS, MAXSAW, TERRA, VOSIM and SOLID from [model27](https://github.com/durchgemacht/model27)
+- Add SPEAK, Shadow and ELDER from [SuperModel](https://github.com/AveyCole/Supermodel)
+- Allow configurability of machines (including: availability, display names, order and charge)
+- Introduce clean repo structure and build workflow
