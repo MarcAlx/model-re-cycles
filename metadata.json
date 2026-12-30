@@ -1,4 +1,9 @@
 {
   "name": "model:re:cycles",
-  "versionNumber": "1.0.0a"
+  "versionNumber": "1.0.0a",
+  "cyclesOSVersion":"1.13",
+  "syntaktOSVersion":"1.42",
+  "creator":"Marc_Alx",
+  "url":"https://github.com/MarcAlx/model-re-cycles",
+  "manualUrl":"https://github.com/MarcAlx/model-re-cycles/blob/main/docs/manual/model-re-cycles/manual.md"
 }
