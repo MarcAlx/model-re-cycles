@@ -172,13 +172,23 @@ Vlvt and Monom are registered immediately after VOSIM in
 `src/builder/config/machines.jsonc`. Their local Python adapters are
 `src/builder/tools/machines/vlvt/generate.py` and
 `src/builder/tools/machines/monom/generate.py`; they generate ColdFire payloads
-from the vendored PPPCCC source subset in `src/builder/tools/machines/pppccc/`.
-`pppccc/UPSTREAM.md` records provenance and local adaptations.
-`src/builder/tools/gen_machines.py` places those payloads in the existing
-payload slots and points the aggregate machine table at their update/render
-entry points. Keep their `NW` metadata and config `charge` estimates aligned
-with the machine order, README, and manual. Their MIT license copies stay with
-both machines: `src/builder/tools/machines/vlvt/LICENSE` and
+from the vendored PPPCCC dependency subset in
+`src/builder/tools/machines/pppccc/`. `pppccc/UPSTREAM.md` records the source
+commits, copied files, and local adaptations. The adapters pass the official
+Model:Cycles image to PPPCCC's assembler and do not need PPPCCC's generated
+`out/` files or runtime imports from `references/`. They use a local 1-bit BMP
+decoder and skip the optional Capstone instruction-length check because the
+project build image does not include Capstone.
+
+Vlvt includes PPPCCC's `strings` payload and only the Sampler `PX` payload
+fragment at `sampler.PX_ORG`; the Sampler's other generated parts target ROM
+addresses and must not be added to the aggregate RAM payload. Monom includes
+the PPPCCC `mono` payload. `src/builder/tools/gen_machines.py` places both in
+their existing payload slots and points the aggregate machine table directly
+at their update/render entry points. Keep their `NW` metadata and config
+`charge` estimates aligned with the machine order, README, and manual. Their
+MIT license copies stay with both machines:
+`src/builder/tools/machines/vlvt/LICENSE` and
 `src/builder/tools/machines/monom/LICENSE`.
 
 ## SuperModel machines
