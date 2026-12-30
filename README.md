@@ -99,6 +99,8 @@ If a Model:Cycles ever stops starting, it can always be recovered from its start
 
 5. Adding a unique icon to each machine (aside from stock ones)
 
+6. Ensure human readable code: structured / commented / with conventions
+
 ## License and attribution
 
 This repository's original files use Apache License 2.0; see [LICENSE](LICENSE).
