@@ -157,7 +157,7 @@ SCL_HOOKS = ((1073936434, OS('2f432:6:ba395f74417fb664'), '4ef9{scl_mode}'),)
 
 def own_md():
     return () + OWN_T9 + OWN_T8
-OWN_ICONS = {'ACID': 'bass', 'GROWL': 'bass', 'ATMOS': 'drone', 'SMP': 'bars', 'GRAN': 'bars', 'WAVE': 'bars', 'EMPTY': 'empty', 'MIDI': 'midi'}
+OWN_ICONS = {'ACID': 'bass', 'GROWL': 'bass', 'ATMOS': 'drone', 'SMP': 'bars', 'GRAN': 'bars', 'WAVE': 'bars', 'EMPTY': 'empty', 'MIDI': 'midi', 'Vlvt': 'vlvt', 'Monom': 'monom'}
 OWN_STOCK_IMAGE = {'606': 3}
 
 def _strip_jsonc_comments(source):
