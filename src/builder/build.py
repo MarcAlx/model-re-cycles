@@ -103,6 +103,23 @@ def main():
             env["M68K_ELF_CROSS"] = "m68k-linux-gnu-"
         elif has_m68k_elf:
             env["M68K_ELF_CROSS"] = "m68k-elf-"
+        multiout = WORK / "10-6ch-multiout.json"
+        subprocess.run(
+            [sys.executable, str(TOOLS / "gen_6ch_multiout.py"), "--cycles", str(args.cycles), "--out", str(multiout)],
+            check=True,
+            cwd=HERE,
+            env=env,
+        )
+        made_names.append(multiout.name)
+        usbup = WORK / "11-6ch-usbup.json"
+        subprocess.run(
+            [sys.executable, str(TOOLS / "relocate_6ch.py"), "--cycles", str(args.cycles),
+             "--src", str(multiout), "--out", str(usbup)],
+            check=True,
+            cwd=HERE,
+            env=env,
+        )
+        made_names.append(usbup.name)
         for gen, extra, name in RUNS:
             cmd = [sys.executable, str(TOOLS / f"{gen}.py"), "--cycles", str(args.cycles), *extra]
             if gen == "gen_machines":
@@ -145,6 +162,13 @@ def main():
             same = all(mine.get(k) == theirs.get(k) for k in ("id", "writes", "symbols", "append"))
             print(f"  {p.name} : {'same' if same else 'DIFFERENT'}")
             bad += not same
+        elif p.name in ("10-6ch-multiout.json", "11-6ch-usbup.json"):
+            ok = bool(raw.get("writes")) and all(
+                img[w["off"]:w["off"] + len(bytes.fromhex(w["old"]))] == bytes.fromhex(w["old"])
+                for w in raw["writes"] if "old" in w
+            )
+            print(f"  {p.name} : {'built (local six-channel sources)' if ok else 'INVALID'}")
+            bad += not ok
         elif p.name.startswith("24-rel-syntakt-"):
             ok = bool(raw.get("writes")) and bool(raw.get("append", {}).get("syntakt")) and all(
                 img[w["off"]:w["off"] + len(bytes.fromhex(w["old"]))] == bytes.fromhex(w["old"])

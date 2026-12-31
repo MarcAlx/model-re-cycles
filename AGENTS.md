@@ -52,8 +52,12 @@ the config. The current config enables 35 machines (six stock and 29 added); eig
 
 - `src/builder/build.py` orchestrates patch generation and writes JSON files to
   `output/patches/`.
-- `src/builder/inputs/` contains hand-maintained JSON patches. The builder's
-  Python generators and machine payload sources live under `src/builder/tools/`.
+- `src/builder/inputs/` contains hand-maintained JSON patches. The six-channel
+  patches `10-6ch-multiout.json` and `11-6ch-usbup.json` are generated during
+  the build by `src/builder/tools/gen_6ch_multiout.py` and
+  `src/builder/tools/relocate_6ch.py`. Their local patch data, relocation logic,
+  and assembly sources live under `src/builder/tools/`. The builder's other
+  Python generators and machine payload sources live there too.
 - `src/patcher/patch.py` applies selected JSON patches to the official
   Model:Cycles OS and writes the rebuilt firmware under `output/syx/`. Its
   `mtlib/` package handles SysEx containers and compression.
@@ -220,8 +224,9 @@ Typical workflow:
 
 1. Put the official Model:Cycles OS 1.13 (`model-cycles_OS1.13.syx`) and
    Syntakt OS 1.42 (`Syntakt_OS1.42.syx`) in `tools/official-firmwares/`.
-2. Run `./scripts/build.sh` to generate JSON patches, including the five
-   MODEL27 machines and Vlvt / Monom through `src/builder/tools/gen_machines.py`.
+2. Run `./scripts/build.sh` to generate JSON patches, including the six-channel
+   patches and the five MODEL27 machines and Vlvt / Monom through
+   `src/builder/tools/gen_machines.py`.
 3. Run `./scripts/patch.sh` to create `output/syx/model-re-cycles.syx`.
 4. Run `./scripts/test.sh` to boot the resulting firmware in digiemu.
 
