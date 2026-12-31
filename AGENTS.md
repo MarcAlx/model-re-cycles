@@ -46,9 +46,66 @@ be reordered or disabled here; their names identify the fixed stock entries,
 and only `charge` is configurable. Active `own` and `syntakt` rows select and
 order added machines; comment one out to disable it. A disabled row can keep
 its charge and icon as commented references, and uncommenting it makes those
-values part of the config. The current config enables 36 machines (six stock
-and 30 added); eight catalog entries are commented out. MACRO and ACID are
+values part of the config. The current config enables 32 machines (six stock
+and 26 added); 12 catalog entries are commented out. MACRO and ACID are
 optional entries and may be commented out.
+
+## Approximate machine payload sizes
+
+The byte estimates below describe uncompressed firmware payload code and
+initialized data, not source-file sizes or CPU `charge`. They are approximate
+unless noted otherwise. Stock machines already exist in the official OS, so
+their added payload is zero; this does not mean their original firmware code
+has no size.
+
+| Machine | Estimated added payload (bytes) |
+|---|---:|
+| KICK | 0 |
+| SNARE | 0 |
+| METAL | 0 |
+| PERC | 0 |
+| TONE | 0 |
+| CHORD | 0 |
+| SDVtg | ≈ 1,300 engine-specific; see shared Syntakt payload below |
+| CPVtg | ≈ 1,400 engine-specific; see shared Syntakt payload below |
+| SYToy | ≈ 9,000 engine-specific; see shared Syntakt payload below |
+| SYBit | ≈ 5,300 engine-specific; see shared Syntakt payload below |
+| SYSwm | ≈ 5,900 engine-specific; see shared Syntakt payload below |
+| RUMBL | ≈ 6,000 |
+| BIAS | ≈ 17,600 |
+| LXR / Elixir | ≈ 42,600 |
+| ACID | ≈ 6,200 |
+| GROWL | ≈ 5,600 |
+| MACRO | ≈ 100,300 |
+| VACF | ≈ 6,200 |
+| XMOD | ≈ 3,700 |
+| MAXSAW | ≈ 8,500 |
+| CHIPS | ≈ 7,800 |
+| VOSIM | ≈ 11,600 |
+| Vlvt | ≈ 10,200 |
+| Monom | ≈ 7,900 |
+| Shadow | ≈ 2,700 |
+| ELDER | ≈ 4,200 |
+| ATMOS | ≈ 5,800 |
+| METL2 | ≈ 5,100 |
+| SPEAK | ≈ 18,600 |
+| SOLID | ≈ 14,800 |
+| EMPTY | ≈ 14,500 |
+| MIDI | ≈ 3,600 |
+
+The five Syntakt engine estimates count only their identifiable engine-specific
+code and tables. The current extraction also carries about 179,540 bytes of
+shared Syntakt code and data, plus about 3,912 bytes for the bridge. Do not
+assign that shared amount independently to each engine. The regular aggregate
+machine payload also has about 8,054 bytes of shared names, icons, descriptors,
+and glue that are not assigned to individual machines.
+
+These estimates use linked code ranges, compiled reference objects where
+available, and the sizes of constant tables in the source. The MACRO, ACID,
+Vlvt, and Monom figures correspond to their current raw generated payload
+blocks. The LXR estimate includes roughly 6,000 bytes of code and 36,600 bytes
+of oscillator tables, pitch data, and settings. The values do not predict each
+machine's separate aPLib size: compression happens across the combined payload.
 
 ## Repo structure
 
