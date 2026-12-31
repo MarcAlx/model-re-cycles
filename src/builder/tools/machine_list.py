@@ -3,7 +3,6 @@ import pathlib
 import struct
 import subprocess
 import tempfile
-import machine_icons
 import sprites
 BASE = 1073742848
 HOOK = 1074407074
@@ -52,13 +51,13 @@ def machines_of(tweak):
     w = next((w for w in tweak['writes'] if w['off'] == ROWS_PEA - BASE), None)
     return struct.unpack('>H', bytes.fromhex(w['new'])[2:4])[0] // 32
 
-def add_to(tweak, stock):
+def add_to(tweak, stock, icon_count=0):
     nm = machines_of(tweak)
     hook = next((w for w in tweak['writes'] if w['off'] == HOOK - BASE), None)
     if not hook or hook['old'] != HOOK_OLD or (not hook['new'].startswith('4ef9')):
         return tweak
     mi = tweak.get('symbols', {}).get('mi_icons')
-    main, aux, syms = assemble(nm, own=(int(mi, 16), len(machine_icons.ORDER)) if mi else None)
+    main, aux, syms = assemble(nm, own=(int(mi, 16), icon_count) if mi and icon_count else None)
     hook['new'] = '4ef9' + f"{syms['machine_list']:08x}"
     ours = {MAIN - BASE, AUX - BASE} | {sprites.redirect_write(m)['off'] for m in (MAIN, AUX)}
     tweak['writes'] = [w for w in tweak['writes'] if w['off'] not in ours]

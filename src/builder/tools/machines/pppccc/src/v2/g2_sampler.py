@@ -255,7 +255,7 @@ def b_reg(S):
     return [(M_REG, adone(a, S))], a.lab
 
 
-# ---------------- smp17: Nutzlast-Platz 'sampler' (Core): eigenes MACHINES-Icon (Pip, 34 x 34, v2/art/grit_klein.bmp)
+# ---------------- smp17: sampler payload slot; its optional icon comes from machines.jsonc
 PAY_OFF, PAY_ROOM = C.PAY_SLOT['sampler']
 PAY_ORG = C.PAY + PAY_OFF
 # smp28 (Pip: mehr als 3 Sample-Locks -> Trigs stumm / Locks ohne Wirkung): Lade-Verwaltung in der Nutzlast (RAM, beim Start 0)
@@ -268,7 +268,7 @@ assert LFAIL_A + 4 * NFAIL <= TAB_A and TAB_A + 16 * NTAB <= PAY_ORG + PAY_ROOM
 # Firmware 1.13: Sound-Locks. Spur t im Pattern = Pattern + 0x2d2 t, Lock-Index je Step (Byte, -1 = keiner) bei +0x284;
 # Lock-Sounds im Kit ab +0x2b6 (64 x 100 B, gueltig wenn Byte +4 != 0) - Ereignisbau 0x400548ce (Pattern, Kit, Step)
 T_STRIDE, T_LOCK, K_POOL, NPOOL = 0x2D2, 0x284, 0x2B6, 64
-ICON_FILE = C.ROOT / 'v2' / 'art' / 'grit_klein.bmp'
+ICON_FILE = None
 ICON_MASK = 0x4017C20C               # Maske der kleinen Bilder der Firmware (34 x 34, voll), nur die Adresse
 
 
@@ -579,10 +579,11 @@ def xfer_data(org):
 
 
 def b_pay():
-    """-> (Bytes ab PAY_ORG, Labels): MIMG (Grit: grosses Bild von SNARE, eigenes kleines Icon; sonst die Bilder der
-    Maschine wie die Firmware), Bitmap-Objekt GBM, Bild GICON."""
-    w, h, pic = C.icon(ICON_FILE); assert (w, h) == (34, 34), (w, h)
-    text = mimg_text('MIMG', MACH, 1, 'GBM', 'MIMGF') + f'''
+    """Return the sampler payload and labels, using the configured icon when present."""
+    icon = C.icon(ICON_FILE) if ICON_FILE is not None else None
+    if icon is not None and icon[:2] != (34, 34):
+        raise SystemExit(f'expected a 34 x 34 sampler icon, got {icon[:2]}')
+    text = mimg_text('MIMG', MACH, 1, 'GBM' if icon else None, 'MIMGF') + f'''
     MIMGF:  move.l  d3,d4                    ; andere Maschinen: wie die Firmware
             move.l  d4,d0
             lsl.l   #2,d0
@@ -600,9 +601,14 @@ def b_pay():
     for _ in range(2):
         a = A(PAY_ORG); asm(a, text, lab)
         n = (len(a.b) + 3) & ~3
-        lab = dict(a.lab, GBM=PAY_ORG + n, GICON=PAY_ORG + n + 28)
+        lab = dict(a.lab)
+        if icon:
+            lab.update(GBM=PAY_ORG + n, GICON=PAY_ORG + n + 28)
     code = adone(a, lab)
-    blob = code + bytes(-len(code) % 4) + C.bitmap(w, h, lab['GICON'], ICON_MASK) + pic
+    blob = code + bytes(-len(code) % 4)
+    if icon:
+        w, h, pic = icon
+        blob += C.bitmap(w, h, lab['GICON'], ICON_MASK) + pic
     blob += bytes(-len(blob) % 4)
     xorg = PAY_ORG + len(blob)                                      # smp20: Transfer-Kennung
     xl = collections.defaultdict(int)
@@ -614,6 +620,8 @@ def b_pay():
     xcode = adone(a, xl)
     blob += xcode + bytes(-len(xcode) % 4) + xd
     lab.update(xl)
+    lab.setdefault('GBM', 0)
+    lab.setdefault('GICON', 0)
     assert len(blob) <= PAY_ROOM, (len(blob), PAY_ROOM)
     return blob, lab
 

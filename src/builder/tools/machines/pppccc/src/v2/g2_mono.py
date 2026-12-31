@@ -32,7 +32,7 @@ from cfasm import asm, done as adone
 
 MACH = 8
 NAME = 'Monom'                       # Name im MACHINES-Menue (Pip 04.11.: 'Monom', vorher 'Mono')
-ICON_FILE = C.ROOT / 'v2' / 'art' / 'monom_klein.bmp'   # eigenes kleines Icon (Pip, 34 x 34); grosses Bild von TONE
+ICON_FILE = None
 OFF, ROOM = C.PAY_SLOT['mono']
 ORG = C.PAY + OFF
 DBASE, DN = C.DESC_SLOT['mono']
@@ -69,7 +69,7 @@ KW = dict(VOICE0=ST.VOICE0, VSTRIDE=ST.VSTRIDE, RAM=RAM, TSTR=TSTR, MAGIC=MAGIC,
 
 
 def code_text(k):
-    mimg3 = SM.mimg_text('MIMG3', MACH, 4, 'MBM', k['ST_MIMG'])
+    mimg3 = SM.mimg_text('MIMG3', MACH, 4, 'MBM' if ICON_FILE is not None else None, k['ST_MIMG'])
     drift = lambda nm, dst: f'''            move.l  {k[f"T_{nm}A"]}(a4),d0
             jsr     SINQ
             move.l  d0,d3
@@ -869,9 +869,13 @@ def build(SS=None):
     lab['MAP9'] = at(); blob += bytes(range(9)) + bytes(3)
     lab['R10'] = at(); blob += bytes(80)
     lab['WNAMES'] = at(); blob += bytes(4 * len(MT.WAVES))
-    w, h, pic = C.icon(ICON_FILE); assert (w, h) == (34, 34), (w, h)
-    lab['MBM'] = at(); blob += C.bitmap(w, h, at() + 28, SM.ICON_MASK)
-    lab['MICON'] = at(); blob += pic
+    icon = C.icon(ICON_FILE) if ICON_FILE is not None else None
+    if icon is not None:
+        w, h, pic = icon
+        if (w, h) != (34, 34):
+            raise SystemExit(f'expected a 34 x 34 Monom icon, got {(w, h)}')
+        lab['MBM'] = at(); blob += C.bitmap(w, h, at() + 28, SM.ICON_MASK)
+        lab['MICON'] = at(); blob += pic
     strs = {}
     for s in (NAME,) + MT.WAVES + tuple(x[0] for x in KNOBS) + tuple(x[1] for x in KNOBS):
         if s not in strs:
@@ -882,6 +886,8 @@ def build(SS=None):
     a = A(ORG); asm(a, text, dict(lab)); code = adone(a, lab)
     assert len(code) == n_code
     lab.update(a.lab)
+    lab.setdefault('MBM', 0)
+    lab.setdefault('MICON', 0)
     return code, bytes(blob), lab, strs
 
 

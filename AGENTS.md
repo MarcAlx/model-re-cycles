@@ -16,16 +16,35 @@ JSONC reader accepts trailing commas so the last row can be disabled too.
 Every machine row has a `charge` field in tenths of a percent of one audio
 block; this is the fixed worst-case CPU estimate used by the MACHINES screen's
 CPU budget. Every `own` and `syntakt` row must set `displayname` to the label
-shown on the device; it is limited to 12 characters; a 13th character runs into the scrollbar. Stock rows also carry `displayname`, which must match `name` because stock labels cannot be renamed. `src/builder/tools/gen_machines.py` reads these values from the
-config and emits them in firmware machine order. Keep the estimates aligned
-with the CPU appendix in the manual.
+shown on the device; it is limited to 12 characters; a 13th character runs into
+the scrollbar. Stock rows reference the six fixed stock machines. Their
+`displayname` and `icon` values may remain in the config as references, but the
+generator ignores them; only `charge` affects the build. Stock firmware labels
+and icons stay fixed. `src/builder/tools/gen_machines.py` reads these values
+from the config and emits them in firmware machine order. Keep the estimates
+aligned with the CPU appendix in the manual.
+
+`own` and `syntakt` rows may set `icon`. Omit it or set it to `null` to keep
+that machine's current firmware icon. An integer from `0` to `5` selects one
+of the six stock icons listed below (`0` is KICK, `1` SNARE, `2` METAL,
+`3` PERC, `4` TONE, `5` CHORD). A string is a BMP basename without the
+extension; for example, `"icon": "bass"` loads
+`src/builder/icons/bass.bmp`. Custom BMP icons must be uncompressed 34 x 34
+images with 1, 24, or 32 bits per pixel. `src/builder/tools/machine_icons.py`
+embeds selected BMPs in the generated machine payload. Integer stock-icon
+selections need no extra image payload. These options work for added `own` and
+`syntakt` rows; Syntakt icon settings are included when the Syntakt OS is used
+for the build. Stock machine icons cannot be changed through this config.
 
 The six `type: "stock"` rows must remain active in the config. They declare
 charges for the stock machines, which are always first in firmware and cannot
-be reordered or disabled here. Active `own` and `syntakt` rows select and order
-added machines; comment one out to disable it. A disabled row can keep its
-charge as a commented reference, and uncommenting it makes that charge part of
-the config. The current config enables 35 machines (six stock and 29 added); eight catalog entries are commented out. MACRO and ACID are optional entries and may be commented out.
+be reordered or disabled here; their names identify the fixed stock entries,
+and only `charge` is configurable. Active `own` and `syntakt` rows select and
+order added machines; comment one out to disable it. A disabled row can keep
+its charge and icon as commented references, and uncommenting it makes those
+values part of the config. The current config enables 35 machines (six stock
+and 29 added); eight catalog entries are commented out. MACRO and ACID are
+optional entries and may be commented out.
 
 ## Repo structure
 
@@ -58,6 +77,8 @@ the config. The current config enables 35 machines (six stock and 29 added); eig
   `src/builder/tools/relocate_6ch.py`. Their local patch data, relocation logic,
   and assembly sources live under `src/builder/tools/`. The builder's other
   Python generators and machine payload sources live there too.
+- `src/builder/icons/` contains the BMP files selected by the optional `icon`
+  field in `src/builder/config/machines.jsonc`.
 - `src/patcher/patch.py` applies selected JSON patches to the official
   Model:Cycles OS and writes the rebuilt firmware under `output/syx/`. Its
   `mtlib/` package handles SysEx containers and compression.
@@ -181,8 +202,11 @@ from the vendored PPPCCC dependency subset in
 commits, copied files, and local adaptations. The adapters pass the official
 Model:Cycles image to PPPCCC's assembler and do not need PPPCCC's generated
 `out/` files or runtime imports from `references/`. They use a local 1-bit BMP
-decoder and skip the optional Capstone instruction-length check because the
-project build image does not include Capstone.
+decoder from `src/builder/tools/machine_icons.py` for configured 34 x 34 BMPs
+and skip the optional Capstone instruction-length check because the project
+build image does not include Capstone. They pass configured icon names into
+the PPPCCC Sampler, Vlvt, and Monom payload generators; keep icon BMPs in
+`src/builder/icons/` instead of adding duplicates under `pppccc/src/v2/`.
 
 Vlvt includes PPPCCC's `strings` payload and only the Sampler `PX` payload
 fragment at `sampler.PX_ORG`; the Sampler's other generated parts target ROM

@@ -76,7 +76,7 @@ D0, A1, A2 = 0.0065, 0.0016, 0.00022                   # Ensemble: Grundverzoege
 F1, F2 = 0.62, 5.9                                     # LFO-Frequenzen (Hz)
 WCOMP = 1.6                                            # Nass-Ausgleich: 3 schwebende Abgriffe gemittelt sind leiser als trocken
 UNI = {0: (0.0,), 1: (-7.0, 7.0), 2: (-10.0, -3.5, 3.5, 10.0)}   # Unisono: Verstimmung in Cent
-ICON_FILE = C.ROOT / 'v2' / 'art' / 'vlvt_klein.bmp'
+ICON_FILE = None
 NAMES_L = tuple(x[0] for x in KNOBS)
 NAME = 'Vlvt'                        # Name im MACHINES-Menue (Pip 03.11.: 'Vlvt', vorher 'Strng')
 SIZE_PAY = ROOM
@@ -139,7 +139,7 @@ KW = dict(VOICE0=VOICE0, VSTRIDE=VSTRIDE, RAM=RAM, TSTR=TSTR, RING=RING, NRING=N
 
 def code_text(S):
     k = dict(KW, **{x: S[x] for x in ('SM_RAT', 'SM_ROF', 'ICON_A', 'ICON_B', 'SPRITE', 'IMG_RET', 'SM_MIMG', 'RBUILD', 'SM_DCK')})
-    mimg2 = SM.mimg_text('MIMG2', MACH, 5, 'VBM', k['SM_MIMG'])
+    mimg2 = SM.mimg_text('MIMG2', MACH, 5, 'VBM' if ICON_FILE is not None else None, k['SM_MIMG'])
     return f'''
     ; ================= Maschine: Saetze, Knopf-Vektor, MACHINES-Bild (smp18: eigene Deskriptoren 76..79 in der Tabelle des Cores)
     ; 0x4004df5c (Satz n = Maschine + 1): 8 -> eigener Satz (aus dem von CHORD, 71..74 -> 76..79), sonst der Sampler
@@ -988,9 +988,13 @@ def build(S=None):
     lab['UPD8'] = at(); blob += bytes(32)
     lab['RND8'] = at(); blob += bytes(32)
     lab['R9'] = at(); blob += bytes(80)                                  # eigener Maschinen-Satz (RAM, beim ersten Gebrauch)
-    w, h, pic = C.icon(ICON_FILE); assert (w, h) == (34, 34), (w, h)     # eigenes kleines Icon (Pip)
-    lab['VBM'] = at(); blob += C.bitmap(w, h, at() + 28, SM.ICON_MASK)
-    lab['VICON'] = at(); blob += pic
+    icon = C.icon(ICON_FILE) if ICON_FILE is not None else None
+    if icon is not None:
+        w, h, pic = icon
+        if (w, h) != (34, 34):
+            raise SystemExit(f'expected a 34 x 34 Vlvt icon, got {(w, h)}')
+        lab['VBM'] = at(); blob += C.bitmap(w, h, at() + 28, SM.ICON_MASK)
+        lab['VICON'] = at(); blob += pic
     strs = {}
     for s in (NAME,) + NAMES_L + tuple(x[1] for x in KNOBS):
         strs[s] = at(); blob += s.encode() + b'\0'
@@ -1001,6 +1005,8 @@ def build(S=None):
     a = A(ORG); asm(a, text, dict(lab)); code = adone(a, lab)
     assert len(code) == n_code, (len(code), n_code)
     lab.update(a.lab)
+    lab.setdefault('VBM', 0)
+    lab.setdefault('VICON', 0)
     return code, bytes(blob), lab, strs
 
 

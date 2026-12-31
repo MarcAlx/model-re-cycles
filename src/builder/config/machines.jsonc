@@ -4,63 +4,65 @@
   // - "charge" is in tenths of a percent of one audio block: 75 means 7.5%
   // - "displayname" is the device label (up to 12 characters); 
   // - stock machines are only there to reference their charge.
+  // - "icon": null keeps the current icon; 0..5 selects a stock icon in the order below;
+  //   a string selects a BMP in src/builder/icons. BMPs must be uncompressed 34 x 34 images at 1, 24, or 32 bpp.
 
   // Stock machines are always first in the firmware; aside from CPU charges their rows can't be edited/removed.
-  { "type": "stock", "name": "KICK",  "displayname": "KICK",  "charge": 75 },
-  { "type": "stock", "name": "SNARE", "displayname": "SNARE", "charge": 75 },
-  { "type": "stock", "name": "METAL", "displayname": "METAL", "charge": 70 },
-  { "type": "stock", "name": "PERC",  "displayname": "PERC",  "charge": 65 },
-  { "type": "stock", "name": "TONE",  "displayname": "TONE",  "charge": 60 },
-  { "type": "stock", "name": "CHORD", "displayname": "CHORD", "charge": 85 },
+  { "type": "stock", "name": "KICK",  "displayname": "KICK",  "icon": 0, "charge": 75 },
+  { "type": "stock", "name": "SNARE", "displayname": "SNARE", "icon": 1, "charge": 75 },
+  { "type": "stock", "name": "METAL", "displayname": "METAL", "icon": 2, "charge": 70 },
+  { "type": "stock", "name": "PERC",  "displayname": "PERC",  "icon": 3, "charge": 65 },
+  { "type": "stock", "name": "TONE",  "displayname": "TONE",  "icon": 4, "charge": 60 },
+  { "type": "stock", "name": "CHORD", "displayname": "CHORD", "icon": 5, "charge": 85 },
 
   //Comment out a row to disable the associated machine.
 
   // Syntakt machines
-  { "type": "syntakt", "name": "SDVtg", "displayname": "SD VINTAGE", "charge": 90 },
-  { "type": "syntakt", "name": "CPVtg", "displayname": "CP VINTAGE", "charge": 95 },
-  { "type": "syntakt", "name": "SYToy", "displayname": "SY TOY",     "charge": 75 },
-  { "type": "syntakt", "name": "SYBit", "displayname": "SY BITS",    "charge": 80 },
-  { "type": "syntakt", "name": "SYSwm", "displayname": "SY SWARM",   "charge": 115 },
+  { "type": "syntakt", "name": "SDVtg", "displayname": "SD VINTAGE", "icon": 1, "charge": 90 },
+  { "type": "syntakt", "name": "CPVtg", "displayname": "CP VINTAGE", "icon": 1, "charge": 95 },
+  { "type": "syntakt", "name": "SYToy", "displayname": "SY TOY",     "icon": 1, "charge": 75 },
+  { "type": "syntakt", "name": "SYBit", "displayname": "SY BITS",    "icon": 1, "charge": 80 },
+  { "type": "syntakt", "name": "SYSwm", "displayname": "SY SWARM",   "icon": 1, "charge": 115 },
 
   // model:re:cyles machines
 
   /// drums
-  { "type": "own", "name": "RUMBL", "displayname": "RUMBL", "charge": 90 },
-  { "type": "own", "name": "BIAS",  "displayname": "BIAS",  "charge": 60 },
+  { "type": "own", "name": "RUMBL", "displayname": "RUMBL", "icon": null, "charge": 90 },
+  { "type": "own", "name": "BIAS",  "displayname": "BIAS",  "icon": null, "charge": 60 },
 
   /// bass
-  { "type": "own", "name": "ACID",  "displayname": "ACID",  "charge": 90 },
-  { "type": "own", "name": "GROWL", "displayname": "GROWL", "charge": 70 },
+  { "type": "own", "name": "ACID",  "displayname": "ACID",  "icon": "acid", "charge": 90 },
+  { "type": "own", "name": "GROWL", "displayname": "GROWL", "icon": "bass", "charge": 70 },
   
   /// synth
-  { "type": "own", "name": "MACRO",  "displayname": "MACRO",  "charge": 150 },
-  { "type": "own", "name": "VACF",   "displayname": "VACF",   "charge": 140 },
-  { "type": "own", "name": "XMOD",   "displayname": "XMOD",   "charge": 70 },
-  { "type": "own", "name": "UBSAW",  "displayname": "UBSAW",  "charge": 75 },
-  { "type": "own", "name": "MAXSAW", "displayname": "MAXSAW", "charge": 45 },
-  { "type": "own", "name": "CHIPS",  "displayname": "CHIPS",  "charge": 45 },
-  { "type": "own", "name": "VOSIM",  "displayname": "VOSIM",  "charge": 30 },
-  { "type": "own", "name": "Vlvt",   "displayname": "Vlvt",   "charge": 80 },
-  { "type": "own", "name": "Monom",  "displayname": "Monom",  "charge": 95 },
-  { "type": "own", "name": "Shadow", "displayname": "Shadow", "charge": 150 },
-  { "type": "own", "name": "ELDER",  "displayname": "ELDER",  "charge": 130 },
+  { "type": "own", "name": "MACRO",  "displayname": "MACRO",  "icon": "macro-dna", "charge": 150 },
+  { "type": "own", "name": "VACF",   "displayname": "VACF",   "icon": null,        "charge": 140 },
+  { "type": "own", "name": "XMOD",   "displayname": "XMOD",   "icon": null,        "charge": 70 },
+  { "type": "own", "name": "UBSAW",  "displayname": "UBSAW",  "icon": null,        "charge": 75 },
+  { "type": "own", "name": "MAXSAW", "displayname": "MAXSAW", "icon": null,        "charge": 45 },
+  { "type": "own", "name": "CHIPS",  "displayname": "CHIPS",  "icon": null,        "charge": 45 },
+  { "type": "own", "name": "VOSIM",  "displayname": "VOSIM",  "icon": null,        "charge": 30 },
+  { "type": "own", "name": "Vlvt",   "displayname": "VLVT",   "icon": "vlvt",      "charge": 80 },
+  { "type": "own", "name": "Monom",  "displayname": "MONOM",  "icon": "monom",     "charge": 95 },
+  { "type": "own", "name": "Shadow", "displayname": "Shadow", "icon": "shadow",    "charge": 150 },
+  { "type": "own", "name": "ELDER",  "displayname": "ELDER",  "icon": "elder",     "charge": 130 },
 
   /// pad
-  { "type": "own", "name": "ATMOS", "displayname": "ATMOS", "charge": 165 },
+  { "type": "own", "name": "ATMOS", "displayname": "ATMOS", "icon": "drone", "charge": 165 },
 
   /// organic
-  { "type": "own", "name": "METL2", "displayname": "METL2", "charge": 90 },
-  { "type": "own", "name": "SPEAK", "displayname": "SPEAK", "charge": 150 },
-  { "type": "own", "name": "SOLID", "displayname": "SOLID", "charge": 90 },
+  { "type": "own", "name": "METL2", "displayname": "METL2", "icon": null,    "charge": 90 },
+  { "type": "own", "name": "SPEAK", "displayname": "SPEAK", "icon": null,    "charge": 150 },
+  { "type": "own", "name": "SOLID", "displayname": "SOLID", "icon": "solid", "charge": 90 },
 
   /// sample based
-  { "type": "own", "name": "SMP",  "displayname": "SAMPLER",   "charge": 45 },
-  { "type": "own", "name": "GRAN", "displayname": "GRANULAR",  "charge": 80 },
-  { "type": "own", "name": "WAVE", "displayname": "WAVETABLE", "charge": 60 },
+  { "type": "own", "name": "SMP",  "displayname": "SAMPLER",   "icon": "bars", "charge": 45 },
+  { "type": "own", "name": "GRAN", "displayname": "GRANULAR",  "icon": "bars", "charge": 80 },
+  { "type": "own", "name": "WAVE", "displayname": "WAVETABLE", "icon": "bars", "charge": 60 },
 
   /// utils
-  { "type": "own", "name": "EMPTY", "displayname": "EMPTY", "charge": 0 },
-  { "type": "own", "name": "MIDI",  "displayname": "MIDI",  "charge": 0 }
+  { "type": "own", "name": "EMPTY", "displayname": "EMPTY", "icon": "empty", "charge": 0 },
+  { "type": "own", "name": "MIDI",  "displayname": "MIDI",  "icon": "midi",  "charge": 0 }
 
   // unused working machines:
   // - can't be enabled all at once, this would produce this overflow error message: "!! image finale dépasse 0x40200000 (0x4020511c)"
@@ -68,16 +70,16 @@
   // - if you want them put each machine in its own section to keep consistency
   //
   // drums
-  //{ "type": "own", "name": "808BD", "displayname": "808BD", "charge": 45 },
-  //{ "type": "own", "name": "909BD", "displayname": "909BD", "charge": 90 },
+  //{ "type": "own", "name": "808BD", "displayname": "808BD", "icon": null, "charge": 45 },
+  //{ "type": "own", "name": "909BD", "displayname": "909BD", "icon": null, "charge": 90 },
   //
   //// percs
-  //{ "type": "own", "name": "606", "displayname": "606", "charge": 95 },
-  //{ "type": "own", "name": "707", "displayname": "707", "charge": 140 },
-  //{ "type": "own", "name": "808", "displayname": "808", "charge": 160 },
-  //{ "type": "own", "name": "909", "displayname": "909", "charge": 205 },
+  //{ "type": "own", "name": "606", "displayname": "606", "icon": null, "charge": 95 },
+  //{ "type": "own", "name": "707", "displayname": "707", "icon": null, "charge": 140 },
+  //{ "type": "own", "name": "808", "displayname": "808", "icon": null, "charge": 160 },
+  //{ "type": "own", "name": "909", "displayname": "909", "icon": null, "charge": 205 },
   //
   //synth 
-  //{ "type": "own", "name": "DX", "displayname": "DX", "charge": 105 },
-  //{ "type": "own", "name": "TERRA", "displayname": "TERRA", "charge": 90 },//heavy one
+  //{ "type": "own", "name": "DX", "displayname": "DX", "icon": null, "charge": 105 },
+  //{ "type": "own", "name": "TERRA", "displayname": "TERRA", "icon": null, "charge": 90 },//heavy one
 ]

@@ -100,22 +100,22 @@ def compile_md(md_syx, pay, t9=False, t8=False, md_names=()):
     return _MD[key]
 _HI = {}
 
-def compile_hi(pay, macro_shape, shape_b, new=(), lists=None, hi_at=HI_AT, xb=True):
-    key = (pay, macro_shape, shape_b, tuple((m['name'] for m in new)), tuple(sorted((lists or {}).items())), hi_at, False)
+def compile_hi(pay, macro_shape, shape_b, new=(), lists=None, hi_at=HI_AT, xb=True, icon_names=()):
+    key = (pay, macro_shape, shape_b, tuple((m['name'] for m in new)), tuple(sorted((lists or {}).items())), hi_at, tuple(icon_names), False)
     at = pay + hi_at
     with tempfile.TemporaryDirectory() as d:
         tmp = pathlib.Path(d)
         objs = []
         xbs = ()
-        for src, defs in (*xbs, (HERE / 'machines' / 'names' / 'macro_names.c', (f'MACRO_SHAPE_DESC={macro_shape}',)), *((NW_SRC / m['dir'] / f, m.get('defs', ())) for m in new for f in m['src']), *(((HERE / 'machines' / 'names' / 'list_names.c', tuple((f'{k}={v}' for k, v in lists.items()))),) if lists else ()), *(((SMP_SRC, ()),) if new else ()), *(((tmp / 'machine_icons.c', ()),) if new else ())):
+        for src, defs in (*xbs, (HERE / 'machines' / 'names' / 'macro_names.c', (f'MACRO_SHAPE_DESC={macro_shape}',)), *((NW_SRC / m['dir'] / f, m.get('defs', ())) for m in new for f in m['src']), *(((HERE / 'machines' / 'names' / 'list_names.c', tuple((f'{k}={v}' for k, v in lists.items()))),) if lists else ()), *(((SMP_SRC, ()),) if new else ()), *(((tmp / 'machine_icons.c', ()),) if icon_names else ())):
             if src.name == 'machine_icons.c':
-                src.write_text(machine_icons.c_source(), encoding='utf-8')
+                src.write_text(machine_icons.c_source(icon_names), encoding='utf-8')
             o = tmp / (src.stem + '.o')
             gx.run([gx.CROSS + 'gcc', *X_CFLAGS, *(('-fwrapv',) if src.stem == 'speak' else ()), *(f'-D{x}' for x in defs), f'-I{src.parent}', '-c', str(src), '-o', str(o)])
             objs.append(o)
         ld, elf, out = (tmp / 'link.ld', tmp / 'hi.elf', tmp / 'hi.bin')
         ld.write_text('SECTIONS\n{{\n  .text {code:#x} : {{ *(.text*) . = ALIGN(4); *(.rodata*) *(.data*) . = ALIGN(4); *(.far*) }}\n  .bss ALIGN(16) (NOLOAD) : {{ *(.bss*) *(COMMON) }}\n  /DISCARD/ : {{ *(.comment) *(.note*) *(.eh_frame*) }}\n}}\n'.format(code=at))
-        keep = [x for f in () + ('macro_state_at', 'macro_state_connect') + tuple((f for m in new if not m.get('direct') for f in (m['update'], m['render']) + tuple(m.get('keep', ())))) + (('ln_state_at', 'ln_state_connect', 'ln_text', 'ln_text_c') if lists else ()) + (tuple((h[2] for h in SMP_HOOKS)) if new else ()) + (('mi_icons',) if new else ()) for x in ('-u', f)]
+        keep = [x for f in () + ('macro_state_at', 'macro_state_connect') + tuple((f for m in new if not m.get('direct') for f in (m['update'], m['render']) + tuple(m.get('keep', ())))) + (('ln_state_at', 'ln_state_connect', 'ln_text', 'ln_text_c') if lists else ()) + (tuple((h[2] for h in SMP_HOOKS)) if new else ()) + (('mi_icons',) if icon_names else ()) for x in ('-u', f)]
         gx.run([gx.CROSS + 'ld', '-T', str(ld), '--gc-sections', '--no-warn-rwx-segments', '-e', 'macro_state_at', *keep, '-o', str(elf), *map(str, objs)])
         secs = {}
         for line in gx.run([gx.CROSS + 'objdump', '-h', str(elf)]).splitlines():
@@ -170,7 +170,6 @@ SCL_HOOKS = ((1073936434, OS('2f432:6:ba395f74417fb664'), '4ef9{scl_mode}'),)
 
 def own_md():
     return () + OWN_T9 + OWN_T8
-OWN_ICONS = {'ACID': 'bass', 'GROWL': 'bass', 'ATMOS': 'drone', 'SMP': 'bars', 'GRAN': 'bars', 'WAVE': 'bars', 'EMPTY': 'empty', 'MIDI': 'midi', 'Vlvt': 'vlvt', 'Monom': 'monom'}
 OWN_STOCK_IMAGE = {'606': 3}
 
 def _strip_jsonc_comments(source):
@@ -218,16 +217,26 @@ def load_machine_config():
     seen = set()
     charges = {}
     for row in data:
-        if not isinstance(row, dict) or not {'type', 'name', 'charge'} <= set(row) or set(row) - {'type', 'name', 'charge', 'displayname'}:
-            raise SystemExit(f'!! entrée attendue dans {CONFIG} : {{"type": "stock|syntakt|own", "name": "...", "charge": 0..255, "displayname": "..."}}')
+        if not isinstance(row, dict) or not {'type', 'name', 'charge'} <= set(row) or set(row) - {'type', 'name', 'charge', 'displayname', 'icon'}:
+            raise SystemExit(f'!! entrée attendue dans {CONFIG} : {{"type": "stock|syntakt|own", "name": "...", "charge": 0..255, "displayname": "...", "icon": null|0..5|"BMP basename"}}')
         kind, name, charge = row['type'], row['name'], row['charge']
-        if 'displayname' in row and (not isinstance(row['displayname'], str) or not row['displayname']):
-            raise SystemExit(f'!! displayname invalide dans {CONFIG} pour {name}: {row["displayname"]!r}')
-        if kind == 'stock' and row.get('displayname', name) != name:
-            raise SystemExit(f'!! displayname des machines stock doit rester identique à name : {name}')
-        if kind in ('stock', 'own', 'syntakt') and 'displayname' not in row:
+        # Stock icon and displayname fields are informational; only their charge affects the build.
+        if kind != 'stock':
+            icon = row.get('icon')
+            if isinstance(icon, int) and not isinstance(icon, bool):
+                if not 0 <= icon < len(STOCK_NAMES):
+                    raise SystemExit(f'!! icône stock invalide dans {CONFIG} pour {name}: {icon!r} (attendu : 0..{len(STOCK_NAMES) - 1})')
+            elif isinstance(icon, str):
+                icon_path = machine_icons.icon_path(icon)
+                if not icon_path.is_file():
+                    raise SystemExit(f'!! icône BMP introuvable dans {CONFIG} pour {name}: {icon_path}')
+            elif icon is not None:
+                raise SystemExit(f'!! icône invalide dans {CONFIG} pour {name}: {icon!r} (attendu : null, entier 0..{len(STOCK_NAMES) - 1}, ou nom de BMP)')
+            if 'displayname' in row and (not isinstance(row['displayname'], str) or not row['displayname']):
+                raise SystemExit(f'!! displayname invalide dans {CONFIG} pour {name}: {row["displayname"]!r}')
+        if kind in ('own', 'syntakt') and 'displayname' not in row:
             raise SystemExit(f'!! displayname requis dans {CONFIG} pour {name}')
-        if 'displayname' in row and len(row['displayname']) > DISPLAY_NAME_SIZE:
+        if kind != 'stock' and 'displayname' in row and len(row['displayname']) > DISPLAY_NAME_SIZE:
             raise SystemExit(f'!! displayname trop long dans {CONFIG} pour {name}: maximum {DISPLAY_NAME_SIZE} caractères')
         if kind not in ('stock', 'syntakt', 'own') or not isinstance(name, str):
             raise SystemExit(f'!! type ou nom invalide dans {CONFIG} : {row!r}')
@@ -242,6 +251,16 @@ def load_machine_config():
     if {name for kind, name in seen if kind == 'stock'} != set(STOCK_NAMES):
         raise SystemExit(f'!! les six entrées stock doivent rester présentes dans {CONFIG}')
     return data
+
+def configured_icons(configured, syntakt_codes):
+    return {row['name']: row['icon'] for row in configured
+            if row['type'] in ('own', 'syntakt') and row.get('icon') is not None
+            and (row['type'] != 'syntakt' or syntakt_codes)}
+
+def configured_bmp_icons(configured, syntakt_codes):
+    return {name: icon for name, icon in configured_icons(configured, syntakt_codes).items()
+            if isinstance(icon, str)}
+
 OWN_BOOT2 = 4096
 EXTRAS = {'MACRO': (('Attack', 'ATK', 0), ('Env Color', 'ENVC', 0), ('Lofi Bits', 'BITS', 0), ('Lofi Rate', 'RATE', 0)), 'ACID': (('Slide Time', 'SLID', 0), ('Filter FM', 'FFM', 0), ('Muffler', 'MUFF', 0), ('Accent', 'ACC', 0)), '909BD': (('Accent', 'ACC', 0), ('Tune Decay', 'TDEC', 0), ('Click', 'CLIK', 0), ('Tone', 'TONE', 0)), '909TM': (('Drive', 'DRV', 0), ('Tune Range', 'TRNG', 0), ('Crush', 'CRSH', 0), ('Drive Tone', 'TONE', 0)), '909RC': (('Drive', 'DRV', 0), ('Clap Tail', 'TAIL', 0), ('Crush', 'CRSH', 0), ('Drive Tone', 'TONE', 0)), '909': (('Accent', 'ACC', 0), ('Range/ Tail', 'TAIL', 0), ('Drift', 'DRFT', 0), ('Tone', 'TONE', 0)), '808BD': (('Drift', 'DRFT', 0), ('Tail', 'TAIL', 0), ('Click', 'CLIK', 0), None), '808HH': (('Metal Tune', 'TUNE', 0), ('Drive', 'DRV', 0), ('Open Closed Filter', 'FILT', 0), ('Accent Level', 'ACC', 0)), '808CY': (('Metal Tune', 'TUNE', 0), ('Drive', 'DRV', 0), ('Decay Curve', 'CURV', 0), ('Accent Level', 'ACC', 0)), '808': (('Metal Tune', 'TUNE', 0), ('Drift', 'DRFT', 0), ('Filter/ Curve', 'FCRV', 0), ('Accent Level', 'ACC', 0)), 'UBSAW': (('Low Cut', 'LCUT', 0), ('Drift', 'DRFT', 0), None, None), '606': (('Drift', 'DRFT', 0), ('Long Decay', 'LONG', 0), ('Sweep', 'SWP', 0), ('Accent Level', 'ACC', 0)), 'SMP': (('Fine', 'FINE', 0), ('Attack', 'ATK', 0), ('Loop Start', 'LPST', 0), ('Drive', 'DRV', 0)), 'GRAN': (('Spread', 'SPRD', 0), ('Window', 'WIN', 0), ('Scan', 'SCAN', 0), ('Reverse', 'REV', 0)), 'WAVE': (('Sub', 'SUB', 0), ('Detune', 'DET', 0), ('Crush', 'CRSH', 0), ('Drive', 'DRV', 0)), 'RUMBL': (('Sweep', 'SWP', 0), ('Sweep Time', 'STIM', 0), ('Rumble Level', 'RLVL', 0), ('Tail Pitch', 'TPIT', 0)), 'VACF': (('Sync', 'SYNC', 0), ('Detune', 'DET', 0), ('Sub', 'SUB', 0), ('Drive', 'DRV', 0)), 'METL2': (('Dent', 'DENT', 0), ('Scrape', 'SCRP', 0), ('Hi Damp', 'HDMP', 0), ('Drive', 'DRV', 0)), 'XMOD': (('Car Wave', 'CWAV', 0), ('Mod Env', 'MENV', 0), ('Detune', 'DET', 0), ('Crush', 'CRSH', 0)), 'GROWL': (('Sub Level', 'SUB', 0), ('Attack', 'ATK', 0), ('Noise', 'NOIS', 0), ('Drive', 'DRV', 0)), 'ATMOS': (('Swell', 'SWEL', 0), ('Air', 'AIR', 0), ('Wobble', 'WOBL', 0), ('Width', 'WIDE', 0)), 'DX': (('Feedback', 'FB', 0), ('Op6 Ratio', 'OP6R', 0), ('Vel Sens', 'VELS', 0), ('Detune', 'DET', 0)), 'BIAS': (('Liquid', 'LIQ', 0), ('Liq Time', 'LQTM', 0), ('Strike', 'STRK', 0), ('Drive', 'DRV', 0)), '707': (('Drift', 'DRFT', 0), ('Long Decay', 'LONG', 0), None, ('Accent Level', 'ACC', 0)), 'MIDI': (('CC A Number', 'CCA#', 0), ('CC B Number', 'CCB#', 0), ('CC C Number', 'CCC#', 0), ('CC D Number', 'CCD#', 0)), 'Monom': (('Glide', 'GLID', 0), ('Noise', 'NOIS', 0), None, None), 'Vlvt': (('Strum Time', 'STIM', 0), ('Strum Pattern', 'SPAT', 0), None, None), 'Shadow': (None, None, None, None), 'ELDER': (None, None, None, None)}
 MIDI_CC = (74, 71, 1, 10)
@@ -314,7 +333,12 @@ def _build_own(img, repo, md_syx, md_data, new, elfs, hot, st_img=None, syntakt_
     lay = se.analyse(st_img, se.generation(syntakt_codes), pay, gs.TABLES_AT)['lay'] if syntakt_codes else None
     recipes = []
     configured = load_machine_config()
-    display_names = {row['name']: row.get('displayname', row['name']) for row in configured}
+    icon_settings = configured_icons(configured, syntakt_codes)
+    icon_config = {name: icon for name, icon in icon_settings.items() if isinstance(icon, str)}
+    icon_indices = {name: icon for name, icon in icon_settings.items() if isinstance(icon, int)}
+    icon_names = machine_icons.icon_order(icon_config.values())
+    display_names = {row['name']: row.get('displayname', row['name']) for row in configured
+                     if row['type'] != 'stock'}
     def display(m):
         label = display_names.get(m['name'], m['name'])
         return dict(m, disp=label, label=label)
@@ -322,13 +346,13 @@ def _build_own(img, repo, md_syx, md_data, new, elfs, hot, st_img=None, syntakt_
     direct_callbacks = {}
     direct_parts = []
     if 'Vlvt' in selected:
-        org, payload, sampler_parts, extra_parts, update, render = load_local_generator('vlvt', 'pppccc_vlvt').build(img)
+        org, payload, sampler_parts, extra_parts, update, render = load_local_generator('vlvt', 'pppccc_vlvt').build(img, icon_config)
         direct_parts.extend({'dest': f'{dest:#x}', 'hex': data.hex()} for dest, data in sampler_parts)
         direct_parts.append({'dest': f'{org:#x}', 'hex': payload.hex()})
         direct_parts.extend({'dest': f'{dest:#x}', 'hex': data.hex()} for dest, data in extra_parts)
         direct_callbacks['Vlvt'] = (update, render)
     if 'Monom' in selected:
-        org, payload, _, update, render = load_local_generator('monom', 'pppccc_monom').build(img)
+        org, payload, _, update, render = load_local_generator('monom', 'pppccc_monom').build(img, icon_config)
         direct_parts.append({'dest': f'{org:#x}', 'hex': payload.hex()})
         direct_callbacks['Monom'] = (update, render)
     has_macro, has_acid = ('MACRO' in selected, 'ACID' in selected)
@@ -361,7 +385,7 @@ def _build_own(img, repo, md_syx, md_data, new, elfs, hot, st_img=None, syntakt_
     new = tuple(display(m) for m in new)
     kx = tuple(display(m) for m in kx)
     xbm = tuple(display(m) for m in xbm)
-    hblob, hsyms, hend = compile_hi(pay, macro_shape, shape_b, kx + new, lists, OWN_HI_AT, bool(xbm))
+    hblob, hsyms, hend = compile_hi(pay, macro_shape, shape_b, kx + new, lists, OWN_HI_AT, bool(xbm), icon_names)
     sc.SC_TAB, sc.SC_END = (sc.SC_TAB0, sc.SC_END0)
     if has_macro:
         mblob, msyms, mend = gms.compile_macro(repo, pay)
@@ -371,8 +395,9 @@ def _build_own(img, repo, md_syx, md_data, new, elfs, hot, st_img=None, syntakt_
     def callbacks(m):
         return direct_callbacks[m['name']] if m['name'] in direct_callbacks else (hsyms[m['update']], hsyms[m['render']])
     machines = ([dict(display(gm.MACHINE), label=display_names.get('MACRO', 'MACRO'), update=msyms['macro_update'], render=msyms['macro_render'])] if has_macro else []) + ([dict(display(acid_['machine']), label=display_names.get('ACID', 'ACID'))] if has_acid else []) + [dict(m, label=m.get('disp', m['name']), update=callbacks(m)[0], render=callbacks(m)[1]) for m in kx] + md + [dict(m, label=m.get('disp', m['name']), update=callbacks(m)[0], render=callbacks(m)[1]) for m in xbm + tuple(new)]
-    machines = [dict(m, image=OWN_STOCK_IMAGE.get(m['name'], m['image'])) for m in machines]
-    machines = [dict(m, image=(m['image'], hsyms['mi_icons'] + machine_icons.DESC * machine_icons.index(OWN_ICONS[m['name']]))) if m['name'] in OWN_ICONS else m for m in machines]
+    machines = [dict(m, image=icon_indices.get(m['name'], OWN_STOCK_IMAGE.get(m['name'], m['image']))) for m in machines]
+    icon_ptrs = {name: hsyms['mi_icons'] + machine_icons.DESC * machine_icons.index(icon, icon_names)
+                 for name, icon in icon_config.items()}
     machines.sort(key=lambda m: rank[m['name']])
     sc_rep = None
     if elfs:
@@ -396,7 +421,13 @@ def _build_own(img, repo, md_syx, md_data, new, elfs, hot, st_img=None, syntakt_
     xd = [(m['name'], EXTRAS[m['name']]) for m in machines if m.get('name') in EXTRAS]
     (c1, e1), (c2, e2) = sc.CHORD_BANKS
     boot2 = (((lay['end'] + 15) & ~15, pay + gms.MACRO_AT) if lay else (pay + OWN_BOOT2, pay + gs.OWN_STUBS))
-    own = dict(machines=machines, displaynames=display_names, bridge=bridge, end=end, xdesc=xd, boot2=boot2, parts=parts, boot2_defs=() + ((f'-DCHORD_KEEP_AT={sc.CHORD_AT:#x}', f'-DCHORD_SRC1={c1:#x}', f'-DCHORD_LONGS1={(e1 - c1) // 4}', f'-DCHORD_SRC2={c2:#x}', f'-DCHORD_LONGS2={(e2 - c2) // 4}') if elfs else ()), ui=ui, high_end=sc.SC_TAB + len(sc_blob) if elfs else hend, chord_at=lay['chord_at'] if lay else (sc.CHORD_AT if elfs else None))
+    syntakt_icon_indices = {name: icon for name, icon in icon_indices.items() if name in syn_by_name}
+    own = dict(machines=machines, displaynames=display_names, icons=icon_ptrs,
+               syntakt_icon_indices=syntakt_icon_indices,
+               bridge=bridge, end=end, xdesc=xd, boot2=boot2, parts=parts,
+               boot2_defs=() + ((f'-DCHORD_KEEP_AT={sc.CHORD_AT:#x}', f'-DCHORD_SRC1={c1:#x}', f'-DCHORD_LONGS1={(e1 - c1) // 4}', f'-DCHORD_SRC2={c2:#x}', f'-DCHORD_LONGS2={(e2 - c2) // 4}') if elfs else ()),
+               ui=ui, high_end=sc.SC_TAB + len(sc_blob) if elfs else hend,
+               chord_at=lay['chord_at'] if lay else (sc.CHORD_AT if elfs else None))
     out, ndesc = gs.build_tweak(img, st_img, list(syntakt_codes), own=own, machine_order=order)
     if gs.BIG_END and gs.BIG_END > pay + OWN_HI_AT:
         raise SystemExit(f'!! descripteurs/rangées {gs.BIG_END:#x} dépassent OWN_HI_AT {pay + OWN_HI_AT:#x}')
@@ -501,7 +532,8 @@ def main():
     syntakt_codes = tuple(syn_by_name[row['name']] for row in configured if row['type'] == 'syntakt') if args.syntakt else ()
     bad = 0
     tweak, info = build_own(img, repo, md_data=None, new=NW, st_img=st_img, syntakt_codes=syntakt_codes)
-    tweak = machine_list.add_to(tweak, img)
+    icon_count = len(machine_icons.icon_order(configured_bmp_icons(configured, syntakt_codes).values()))
+    tweak = machine_list.add_to(tweak, img, icon_count)
     text = json.dumps(tweak, indent=1, ensure_ascii=False) + '\n'
     print(f"  {tweak['id']} : {info['n']} machines ajoutées, {len(tweak['writes'])} écritures, charge utile {info['size']} o, compressée en {info['packed']} o, image jusqu'à {info['end']:#x}, {gs.END_LIMIT - info['end']} o libres (bloc haut {info['hi']} o)")
     if info['end'] > gs.END_LIMIT:
