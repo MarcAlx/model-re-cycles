@@ -14,7 +14,7 @@
 - Allow configurability of machines (including: availability, display names, order and charge)
 - Introduce clean repo structure and build workflow
 
-## [WIP] next version
+## v1.1.0b
 
 - Move `SETTINGS › CONFIG › Device` and `SETTINGS › CONFIG › Transfer` as entries of the `SETTINGS › CONFIG › Mods` menu.
 - Fix Monom, Vlvt, monom from [PPPCCC-M-S-Mods](https://github.com/gialloinfuso/PPPCCC-M-S-Mods) intégration
