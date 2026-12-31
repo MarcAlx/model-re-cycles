@@ -10,7 +10,7 @@ BASE = 1073742848
 CROSS = next((c for c in ('m68k-linux-gnu-', 'm68k-elf-') if shutil.which(c + 'as')), 'm68k-linux-gnu-')
 MASK = 1075167300
 FEED_AT = 1075167804
-HOOKS = ((1074105504, OS('50f82:6:2d5c036095404da5'), 'feed_isr'), (1074107282, OS('58f92:6:a1e225dd424e1770'), 'feed_note'), (1074107342, OS('58f92:6:a1e225dd424e1770'), 'feed_note'))
+HOOKS = ((1074105504, OS('588a0:6:2d5c036095404da5'), 'feed_isr'), (1074107282, OS('58f92:6:a1e225dd424e1770'), 'feed_note'), (1074107342, OS('58f92:6:a1e225dd424e1770'), 'feed_note'))
 
 def assemble(src, at, defsyms=()):
     with tempfile.TemporaryDirectory() as d:
