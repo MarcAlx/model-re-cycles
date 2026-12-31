@@ -88,8 +88,9 @@ optional entries and may be commented out.
   `mtlib/` package handles SysEx containers and compression.
 - `scripts/` provides the build, patch, test, and toolchain setup entry points.
   The Docker image supplies the cross-compilers and Python build environment.
-- `docs/manual/official/` and `tools/apps/` hold files downloaded by
-  `scripts/init.sh`.
+- `docs/manual/official/` and the downloaded applications in `tools/apps/` hold
+  files downloaded by `scripts/init.sh`. `tools/apps/icon-designer.html` is the
+  standalone browser tool for designing machine icons.
 - `deps/eurorack/` supplies the Eurorack/Braids sources used to compile MCTE's
   MACRO machine; the build also needs its `stmlib` submodule.
 - `references/MCTE/` holds upstream reference patches used for comparison.
@@ -97,6 +98,29 @@ optional entries and may be commented out.
   Model:Cycles OS and Syntakt OS files.
 - `output/` contains generated patch JSON, modified firmware, and emulator
   artifacts. It is local build output.
+
+## Icon Designer
+
+`tools/apps/icon-designer.html` is a self-contained icon editor for
+`src/builder/icons/`. Keep it implemented with standard HTML, CSS, and
+JavaScript, without external libraries or assets; all interface text is in
+English. Its grid is 34 x 34 cells, with each cell rendered at 20 x 20 pixels.
+
+- Imports JPEG, PNG, BMP, and SVG images, fits them inside the square canvas
+  without changing their aspect ratio, and converts them to black and white.
+- Exports an uncompressed 34 x 34, 1-bit BMP with a black and white palette,
+  compatible with `src/builder/tools/machine_icons.py`.
+- Point toggles on click and paints while dragging. Line, Circle, Square, and
+  Round Rect are one-drag outline tools. Square allows rectangular proportions;
+  Round Rect uses slightly rounded corners. Circle starts at its center and the
+  drag sets its radius.
+- Fill replaces the connected region under the pointer with the opposite
+  color. Rotate turns the canvas by 10 degrees around its center. The four
+  shift controls move the image by one cell and leave white cells at the
+  exposed edge. Invert swaps black and white across the whole canvas.
+- Undo and Redo keep up to 100 canvas states. Treat each click or drag as one
+  history action, and include other canvas changes such as fill, rotation,
+  shifts, import, invert, and clear.
 
 ## Preview/update boot-screen image
 

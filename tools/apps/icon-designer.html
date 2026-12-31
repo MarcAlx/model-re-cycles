@@ -1,0 +1,970 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Icon Designer — Model:Cycles</title>
+  <style>
+    :root {
+      color-scheme: light;
+      font-family: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      color: #17212b;
+      background: #f2f5f7;
+      font-synthesis: none;
+      text-rendering: optimizeLegibility;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      min-width: 320px;
+      min-height: 100vh;
+      background: #f2f5f7;
+    }
+
+    .page {
+      width: min(100% - 32px, 1040px);
+      margin: 0 auto;
+      padding: 38px 0 48px;
+    }
+
+    header { margin-bottom: 26px; }
+
+    .eyebrow {
+      margin: 0 0 8px;
+      color: #526373;
+      font-size: 12px;
+      font-weight: 750;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+    }
+
+    h1 {
+      margin: 0;
+      color: #12202b;
+      font-size: clamp(28px, 5vw, 40px);
+      line-height: 1.1;
+      letter-spacing: -.035em;
+    }
+
+    .intro {
+      max-width: 660px;
+      margin: 12px 0 0;
+      color: #526373;
+      font-size: 15px;
+      line-height: 1.55;
+    }
+
+    .workspace {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 260px;
+      gap: 24px;
+      align-items: start;
+    }
+
+    .card {
+      border: 1px solid #d6dfe5;
+      border-radius: 14px;
+      background: #fff;
+      box-shadow: 0 8px 26px rgb(23 39 52 / 5%);
+    }
+
+    .editor { min-width: 0; padding: 22px; }
+
+    .editor-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+
+    .editor-head h2, .tools h2 {
+      margin: 0;
+      font-size: 16px;
+      line-height: 1.35;
+    }
+
+    .dimensions {
+      border: 1px solid #d7e0e6;
+      border-radius: 999px;
+      padding: 5px 10px;
+      color: #425363;
+      background: #f6f8f9;
+      font-size: 12px;
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+
+    .grid-scroll {
+      overflow: auto;
+      padding: 4px;
+      border-radius: 8px;
+      background: #e5eaee;
+    }
+
+    #pixel-grid {
+      display: grid;
+      grid-template-columns: repeat(34, 20px);
+      grid-template-rows: repeat(34, 20px);
+      width: 682px;
+      height: 682px;
+      margin: 0 auto;
+      border: 1px solid #7d8992;
+      background: #fff;
+      touch-action: none;
+    }
+
+    .pixel {
+      display: block;
+      width: 20px;
+      height: 20px;
+      min-width: 20px;
+      padding: 0;
+      border: 0;
+      border-right: 1px solid #d8dfe4;
+      border-bottom: 1px solid #d8dfe4;
+      border-radius: 0;
+      background: #fff;
+      cursor: crosshair;
+    }
+
+    .pixel.is-black { background: #000; }
+    .pixel.is-hovered { background: #a4adb3; }
+    .pixel.is-preview { background: #7f8a91 !important; }
+
+    .pixel:focus-visible {
+      position: relative;
+      z-index: 1;
+      outline: 2px solid #2684ff;
+      outline-offset: -2px;
+    }
+
+    .editor-foot {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      margin-top: 13px;
+      color: #62717d;
+      font-size: 12px;
+      line-height: 1.45;
+    }
+
+    .swatch-key { display: flex; flex-wrap: wrap; gap: 12px; }
+    .key-item { display: inline-flex; align-items: center; gap: 6px; }
+
+    .swatch {
+      width: 13px;
+      height: 13px;
+      border: 1px solid #86939d;
+      border-radius: 2px;
+      background: #fff;
+    }
+
+    .swatch.black { border-color: #000; background: #000; }
+
+    .toolbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin: 0 0 12px;
+    }
+
+    .tool-modes { display: flex; flex-wrap: wrap; gap: 6px; }
+    .rotation-tools { display: flex; flex: none; gap: 6px; }
+    .shift-tools { display: flex; flex: none; gap: 6px; }
+    .history-tools { display: flex; flex: none; gap: 6px; }
+
+    .tool-button {
+      display: inline-flex;
+      justify-content: center;
+      align-items: center;
+      gap: 6px;
+      min-height: 34px;
+      padding: 6px 9px;
+      border: 1px solid #cbd5dc;
+      border-radius: 7px;
+      color: #354957;
+      background: #fff;
+      font: inherit;
+      font-size: 12px;
+      font-weight: 650;
+      cursor: pointer;
+    }
+
+    .tool-button:hover { background: #f0f3f5; }
+    .tool-button:disabled { color: #9aa6ae; background: #f3f5f6; cursor: not-allowed; }
+    .tool-button[aria-pressed="true"] { border-color: #274c63; color: #fff; background: #274c63; }
+    .tool-button:focus-visible { outline: 3px solid #7bb7f4; outline-offset: 2px; }
+    .tool-icon { min-width: 15px; font-size: 16px; font-weight: 700; line-height: 1; text-align: center; }
+    .clear-button { flex: none; }
+
+    .tools { padding: 22px; }
+
+    .tools h2 { margin-bottom: 6px; }
+
+    .tools-copy {
+      margin: 0 0 18px;
+      color: #62717d;
+      font-size: 13px;
+      line-height: 1.5;
+    }
+
+    .actions { display: grid; gap: 10px; }
+
+    .action {
+      display: inline-flex;
+      justify-content: center;
+      align-items: center;
+      gap: 9px;
+      min-height: 44px;
+      padding: 10px 14px;
+      border: 1px solid #1d3445;
+      border-radius: 8px;
+      color: #fff;
+      background: #1d3445;
+      font: inherit;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background-color 120ms ease, transform 120ms ease;
+    }
+
+    .action:hover { background: #2b4a60; }
+    .action:active { transform: translateY(1px); }
+
+    .action.secondary {
+      border-color: #b7c4cc;
+      color: #203443;
+      background: #fff;
+    }
+
+    .action.secondary:hover { background: #f3f6f8; }
+
+    .action:focus-visible {
+      outline: 3px solid #7bb7f4;
+      outline-offset: 2px;
+    }
+
+    .action svg { width: 17px; height: 17px; flex: none; }
+    #image-file { display: none; }
+
+    .status {
+      min-height: 40px;
+      margin: 16px 0 0;
+      padding: 10px 11px;
+      border-radius: 7px;
+      color: #536371;
+      background: #f2f5f7;
+      font-size: 12px;
+      line-height: 1.45;
+    }
+
+    .status[data-kind="success"] { color: #14583b; background: #eaf6ef; }
+    .status[data-kind="error"] { color: #872e2b; background: #fff0ef; }
+
+    .format {
+      margin-top: 19px;
+      padding-top: 16px;
+      border-top: 1px solid #e1e7eb;
+    }
+
+    .format h3 {
+      margin: 0 0 7px;
+      color: #334655;
+      font-size: 12px;
+      letter-spacing: .04em;
+      text-transform: uppercase;
+    }
+
+    .format p {
+      margin: 0;
+      color: #687783;
+      font-size: 12px;
+      line-height: 1.55;
+    }
+
+    .pixel-count {
+      margin-top: 17px;
+      color: #526373;
+      font-size: 12px;
+      font-variant-numeric: tabular-nums;
+    }
+
+    @media (max-width: 760px) {
+      .page { width: min(100% - 24px, 680px); padding-top: 26px; }
+      .workspace { grid-template-columns: 1fr; gap: 16px; }
+      .editor { padding: 14px; }
+      .tools { padding: 18px; }
+      .grid-scroll { margin: 0 -2px; }
+      .editor-foot { flex-direction: column; }
+      .actions { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .toolbar { align-items: stretch; }
+      .clear-button { flex: 1; }
+      .format { margin-top: 15px; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; }
+    }
+  </style>
+</head>
+<body>
+  <main class="page">
+    <header>
+      <p class="eyebrow">Model:Cycles · tools</p>
+      <h1>Icon Designer</h1>
+      <p class="intro">Design a 34 × 34 pixel monochrome icon for <code>src/builder/icons</code>. Click or drag across cells to paint, or import a JPEG, PNG, BMP, or SVG image as a starting point.</p>
+    </header>
+
+    <section class="workspace" aria-label="Icon editor">
+      <section class="card editor" aria-labelledby="grid-title">
+        <div class="editor-head">
+          <h2 id="grid-title">Canvas</h2>
+          <span class="dimensions">34 × 34 px</span>
+        </div>
+        <div class="toolbar" role="toolbar" aria-label="Drawing tools">
+          <div class="tool-modes" aria-label="Shape mode">
+            <button class="tool-button" type="button" data-mode="point" aria-pressed="true" title="Paint cells by dragging"><span class="tool-icon" aria-hidden="true">•</span>Point</button>
+            <button class="tool-button" type="button" data-mode="line" aria-pressed="false" title="Drag to draw one line"><span class="tool-icon" aria-hidden="true">╱</span>Line</button>
+            <button class="tool-button" type="button" data-mode="circle" aria-pressed="false" title="Drag from the center to set the radius"><span class="tool-icon" aria-hidden="true">◯</span>Circle</button>
+            <button class="tool-button" type="button" data-mode="square" aria-pressed="false" title="Drag between opposite corners to draw a square or rectangle"><span class="tool-icon" aria-hidden="true">□</span>Square</button>
+            <button class="tool-button" type="button" data-mode="roundRect" aria-pressed="false" title="Drag opposite corners to draw a rounded rectangle"><span class="tool-icon" aria-hidden="true">▢</span>Round Rect</button>
+            <button class="tool-button" type="button" data-mode="fill" aria-pressed="false" title="Fill the connected enclosed area"><span class="tool-icon" aria-hidden="true">🪣</span>Fill</button>
+          </div>
+          <div class="rotation-tools" aria-label="Rotate around canvas center">
+            <button class="tool-button" id="rotate-negative" type="button" title="Rotate 10 degrees counterclockwise around the canvas center"><span class="tool-icon" aria-hidden="true">↶</span>−10°</button>
+            <button class="tool-button" id="rotate-positive" type="button" title="Rotate 10 degrees clockwise around the canvas center"><span class="tool-icon" aria-hidden="true">↷</span>+10°</button>
+          </div>
+          <div class="shift-tools" role="group" aria-label="Shift canvas">
+            <button class="tool-button" id="shift-up" type="button" title="Shift contents up one cell"><span class="tool-icon" aria-hidden="true">↑</span>Up</button>
+            <button class="tool-button" id="shift-down" type="button" title="Shift contents down one cell"><span class="tool-icon" aria-hidden="true">↓</span>Down</button>
+            <button class="tool-button" id="shift-left" type="button" title="Shift contents left one cell"><span class="tool-icon" aria-hidden="true">←</span>Left</button>
+            <button class="tool-button" id="shift-right" type="button" title="Shift contents right one cell"><span class="tool-icon" aria-hidden="true">→</span>Right</button>
+          </div>
+          <button class="tool-button" id="invert-button" type="button" title="Invert every pixel from black to white or white to black"><span class="tool-icon" aria-hidden="true">◐</span>Invert</button>
+          <div class="history-tools" role="group" aria-label="Undo and redo">
+            <button class="tool-button" id="undo-button" type="button" title="Undo last edit" disabled><span class="tool-icon" aria-hidden="true">↩</span>Undo</button>
+            <button class="tool-button" id="redo-button" type="button" title="Redo last undone edit" disabled><span class="tool-icon" aria-hidden="true">↪</span>Redo</button>
+          </div>
+          <button class="tool-button clear-button" id="clear-button" type="button" title="Clear all cells"><span class="tool-icon" aria-hidden="true">🧹</span>Clear canvas</button>
+        </div>
+        <div class="grid-scroll">
+          <div id="pixel-grid" role="grid" aria-label="34 column by 34 row pixel grid"></div>
+        </div>
+        <div class="editor-foot">
+          <span class="swatch-key" aria-label="Color legend">
+            <span class="key-item"><span class="swatch" aria-hidden="true"></span> White</span>
+            <span class="key-item"><span class="swatch black" aria-hidden="true"></span> Black</span>
+          </span>
+          <span>Point paints while dragging. Each click or drag is one undo step. Shape tools draw once on release; Fill replaces a connected area. Rotate uses the canvas center. Shift moves one cell; new edge cells turn white.</span>
+        </div>
+      </section>
+
+      <aside class="card tools" aria-labelledby="tools-title">
+        <h2 id="tools-title">Import or export</h2>
+        <p class="tools-copy">Imports are resized to fit while preserving proportions, then converted to black and white.</p>
+        <div class="actions">
+          <button class="action secondary" id="import-button" type="button">
+            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 16V4m0 0L7.5 8.5M12 4l4.5 4.5M5 14.5v4A1.5 1.5 0 0 0 6.5 20h11a1.5 1.5 0 0 0 1.5-1.5v-4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            Import JPEG, PNG, BMP or SVG
+          </button>
+          <button class="action" id="export-button" type="button">
+            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 4v12m0 0 4.5-4.5M12 16l-4.5-4.5M5 15.5v3A1.5 1.5 0 0 0 6.5 20h11a1.5 1.5 0 0 0 1.5-1.5v-3" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            Export BMP
+          </button>
+        </div>
+        <input id="image-file" type="file" accept="image/jpeg,image/png,image/bmp,image/x-ms-bmp,image/svg+xml,.jpg,.jpeg,.png,.bmp,.svg">
+        <p class="status" id="status" role="status" aria-live="polite">The canvas is blank. Click or drag across a cell to paint it black.</p>
+        <div class="pixel-count" id="pixel-count">0 black pixels out of 1,156</div>
+        <div class="format">
+          <h3>Output format</h3>
+          <p>Uncompressed Windows BMP, 34 × 34 pixels, 1 bit per pixel, black and white palette. Compatible with the project icons.</p>
+        </div>
+      </aside>
+    </section>
+  </main>
+
+  <script>
+    (() => {
+      "use strict";
+
+      const SIZE = 34;
+      const TOTAL = SIZE * SIZE;
+      const grid = document.getElementById("pixel-grid");
+      const fileInput = document.getElementById("image-file");
+      const status = document.getElementById("status");
+      const pixelCount = document.getElementById("pixel-count");
+      const undoButton = document.getElementById("undo-button");
+      const redoButton = document.getElementById("redo-button");
+      const cells = [];
+      const modeButtons = [...document.querySelectorAll("[data-mode]")];
+      const undoStack = [];
+      const redoStack = [];
+      let focusIndex = 0;
+      let activePointer = null;
+      let activeMode = "point";
+      let paintBlack = false;
+      let hoveredPixel = null;
+      let drawingMode = null;
+      let drawingBefore = null;
+      let shapeStart = null;
+      let shapeEnd = null;
+      let previewIndices = [];
+
+      function announce(message, kind = "info") {
+        status.textContent = message;
+        status.dataset.kind = kind;
+      }
+
+      function updateCount() {
+        const black = cells.reduce((sum, cell) => sum + (cell.classList.contains("is-black") ? 1 : 0), 0);
+        pixelCount.textContent = `${black.toLocaleString("en-US")} black pixels out of ${TOTAL.toLocaleString("en-US")}`;
+      }
+
+      function snapshotCanvas() {
+        return Uint8Array.from(cells, (cell) => cell.classList.contains("is-black") ? 1 : 0);
+      }
+
+      function updateHistoryButtons() {
+        undoButton.disabled = undoStack.length === 0;
+        redoButton.disabled = redoStack.length === 0;
+      }
+
+      function recordEdit(before) {
+        const after = snapshotCanvas();
+        if (before.every((value, index) => value === after[index])) return;
+        undoStack.push(before);
+        if (undoStack.length > 100) undoStack.shift();
+        redoStack.length = 0;
+        updateHistoryButtons();
+      }
+
+      function editCanvas(action) {
+        const before = snapshotCanvas();
+        action();
+        recordEdit(before);
+      }
+
+      function restoreCanvas(snapshot) {
+        snapshot.forEach((value, index) => setPixel(index, value === 1));
+        updateCount();
+      }
+
+      function undo() {
+        if (undoStack.length === 0) return;
+        redoStack.push(snapshotCanvas());
+        restoreCanvas(undoStack.pop());
+        updateHistoryButtons();
+      }
+
+      function redo() {
+        if (redoStack.length === 0) return;
+        undoStack.push(snapshotCanvas());
+        restoreCanvas(redoStack.pop());
+        updateHistoryButtons();
+      }
+
+      function setPixel(index, black) {
+        const cell = cells[index];
+        cell.classList.toggle("is-black", black);
+        cell.setAttribute("aria-pressed", String(black));
+        const row = Math.floor(index / SIZE) + 1;
+        const column = (index % SIZE) + 1;
+        cell.setAttribute("aria-label", `Row ${row}, column ${column}: ${black ? "black" : "white"}`);
+      }
+
+      function togglePixel(index) {
+        setPixel(index, !cells[index].classList.contains("is-black"));
+        updateCount();
+      }
+
+      function paintPixel(index) {
+        if (cells[index].classList.contains("is-black") === paintBlack) return;
+        setPixel(index, paintBlack);
+        updateCount();
+      }
+
+      function fillRegion(startIndex) {
+        const targetBlack = cells[startIndex].classList.contains("is-black");
+        const fillBlack = !targetBlack;
+        const visited = new Uint8Array(TOTAL);
+        const pending = [startIndex];
+        visited[startIndex] = 1;
+
+        while (pending.length > 0) {
+          const index = pending.pop();
+          if (cells[index].classList.contains("is-black") !== targetBlack) continue;
+          setPixel(index, fillBlack);
+          const x = index % SIZE;
+          const add = (neighbor) => {
+            if (!visited[neighbor]) {
+              visited[neighbor] = 1;
+              pending.push(neighbor);
+            }
+          };
+          if (x > 0) add(index - 1);
+          if (x < SIZE - 1) add(index + 1);
+          if (index >= SIZE) add(index - SIZE);
+          if (index < TOTAL - SIZE) add(index + SIZE);
+        }
+
+        updateCount();
+      }
+
+      function rotatePixels(degrees) {
+        const source = cells.map((cell) => cell.classList.contains("is-black"));
+        const radians = degrees * Math.PI / 180;
+        const cosine = Math.cos(radians);
+        const sine = Math.sin(radians);
+        const center = SIZE / 2;
+
+        for (let y = 0; y < SIZE; y += 1) {
+          for (let x = 0; x < SIZE; x += 1) {
+            const dx = x + 0.5 - center;
+            const dy = y + 0.5 - center;
+            const sourceX = Math.floor(cosine * dx + sine * dy + center);
+            const sourceY = Math.floor(-sine * dx + cosine * dy + center);
+            const black = sourceX >= 0 && sourceX < SIZE && sourceY >= 0 && sourceY < SIZE
+              ? source[sourceY * SIZE + sourceX]
+              : false;
+            setPixel(y * SIZE + x, black);
+          }
+        }
+
+        updateCount();
+      }
+
+      function shiftPixels(dx, dy) {
+        const source = snapshotCanvas();
+        for (let y = 0; y < SIZE; y += 1) {
+          for (let x = 0; x < SIZE; x += 1) {
+            const sourceX = x - dx;
+            const sourceY = y - dy;
+            const black = sourceX >= 0 && sourceX < SIZE && sourceY >= 0 && sourceY < SIZE
+              ? source[sourceY * SIZE + sourceX] === 1
+              : false;
+            setPixel(y * SIZE + x, black);
+          }
+        }
+        updateCount();
+      }
+
+      function invertPixels() {
+        cells.forEach((cell, index) => setPixel(index, !cell.classList.contains("is-black")));
+        updateCount();
+      }
+
+      function setMode(mode) {
+        activeMode = mode;
+        modeButtons.forEach((button) => {
+          button.setAttribute("aria-pressed", String(button.dataset.mode === mode));
+        });
+      }
+
+      function addLine(indices, x0, y0, x1, y1) {
+        let dx = Math.abs(x1 - x0);
+        const sx = x0 < x1 ? 1 : -1;
+        let dy = -Math.abs(y1 - y0);
+        const sy = y0 < y1 ? 1 : -1;
+        let error = dx + dy;
+
+        while (true) {
+          if (x0 >= 0 && x0 < SIZE && y0 >= 0 && y0 < SIZE) indices.add(y0 * SIZE + x0);
+          if (x0 === x1 && y0 === y1) break;
+          const twiceError = 2 * error;
+          if (twiceError >= dy) { error += dy; x0 += sx; }
+          if (twiceError <= dx) { error += dx; y0 += sy; }
+        }
+      }
+
+      function shapePixels(mode, startIndex, endIndex) {
+        const indices = new Set();
+        const x0 = startIndex % SIZE;
+        const y0 = Math.floor(startIndex / SIZE);
+        const x1 = endIndex % SIZE;
+        const y1 = Math.floor(endIndex / SIZE);
+
+        if (mode === "line") {
+          addLine(indices, x0, y0, x1, y1);
+        } else if (mode === "circle") {
+          const radius = Math.round(Math.hypot(x1 - x0, y1 - y0));
+          let x = radius;
+          let y = 0;
+          let error = 1 - radius;
+          const add = (px, py) => {
+            const points = [
+              [x0 + px, y0 + py], [x0 + py, y0 + px],
+              [x0 - py, y0 + px], [x0 - px, y0 + py],
+              [x0 - px, y0 - py], [x0 - py, y0 - px],
+              [x0 + py, y0 - px], [x0 + px, y0 - py]
+            ];
+            points.forEach(([pxi, pyi]) => {
+              if (pxi >= 0 && pxi < SIZE && pyi >= 0 && pyi < SIZE) indices.add(pyi * SIZE + pxi);
+            });
+          };
+
+          while (x >= y) {
+            add(x, y);
+            y += 1;
+            if (error < 0) error += 2 * y + 1;
+            else { x -= 1; error += 2 * (y - x) + 1; }
+          }
+        } else if (mode === "square") {
+          const endX = x1;
+          const endY = y1;
+          for (let x = Math.min(x0, endX); x <= Math.max(x0, endX); x += 1) {
+            indices.add(y0 * SIZE + x);
+            indices.add(endY * SIZE + x);
+          }
+          for (let y = Math.min(y0, endY); y <= Math.max(y0, endY); y += 1) {
+            indices.add(y * SIZE + x0);
+            indices.add(y * SIZE + endX);
+          }
+        } else if (mode === "roundRect") {
+          const minX = Math.min(x0, x1);
+          const maxX = Math.max(x0, x1);
+          const minY = Math.min(y0, y1);
+          const maxY = Math.max(y0, y1);
+          const radius = Math.min(2, Math.floor((maxX - minX) / 2), Math.floor((maxY - minY) / 2));
+
+          if (radius === 0) {
+            for (let x = minX; x <= maxX; x += 1) {
+              indices.add(minY * SIZE + x);
+              indices.add(maxY * SIZE + x);
+            }
+            for (let y = minY; y <= maxY; y += 1) {
+              indices.add(y * SIZE + minX);
+              indices.add(y * SIZE + maxX);
+            }
+          } else {
+            for (let x = minX + radius; x <= maxX - radius; x += 1) {
+              indices.add(minY * SIZE + x);
+              indices.add(maxY * SIZE + x);
+            }
+            for (let y = minY + radius; y <= maxY - radius; y += 1) {
+              indices.add(y * SIZE + minX);
+              indices.add(y * SIZE + maxX);
+            }
+
+            const addArc = (centerX, centerY, directionX, directionY) => {
+              let x = radius;
+              let y = 0;
+              let error = 1 - radius;
+              while (x >= y) {
+                const offsets = [[x, y], [y, x], [-y, x], [-x, y], [-x, -y], [-y, -x], [y, -x], [x, -y]];
+                offsets.forEach(([offsetX, offsetY]) => {
+                  if (offsetX * directionX >= 0 && offsetY * directionY >= 0) {
+                    indices.add((centerY + offsetY) * SIZE + centerX + offsetX);
+                  }
+                });
+                y += 1;
+                if (error < 0) error += 2 * y + 1;
+                else { x -= 1; error += 2 * (y - x) + 1; }
+              }
+            };
+
+            addArc(minX + radius, minY + radius, -1, -1);
+            addArc(maxX - radius, minY + radius, 1, -1);
+            addArc(maxX - radius, maxY - radius, 1, 1);
+            addArc(minX + radius, maxY - radius, -1, 1);
+          }
+        }
+
+        return [...indices];
+      }
+
+      function clearPreview() {
+        previewIndices.forEach((index) => cells[index].classList.remove("is-preview"));
+        previewIndices = [];
+      }
+
+      function updateShapePreview() {
+        clearPreview();
+        previewIndices = shapePixels(activeMode, shapeStart, shapeEnd);
+        previewIndices.forEach((index) => cells[index].classList.add("is-preview"));
+      }
+
+      for (let index = 0; index < TOTAL; index += 1) {
+        const cell = document.createElement("button");
+        cell.type = "button";
+        cell.className = "pixel";
+        cell.setAttribute("role", "gridcell");
+        cell.setAttribute("aria-pressed", "false");
+        cell.tabIndex = index === 0 ? 0 : -1;
+        cell.addEventListener("click", (event) => {
+          focusIndex = index;
+          cells.forEach((item, itemIndex) => { item.tabIndex = itemIndex === focusIndex ? 0 : -1; });
+          if (event.detail === 0) {
+            editCanvas(() => {
+              if (activeMode === "fill") fillRegion(index);
+              else togglePixel(index);
+            });
+          }
+        });
+        cell.addEventListener("pointerdown", (event) => {
+          if (event.button !== 0 && event.pointerType !== "touch") return;
+          if (activePointer !== null) return;
+          if (activeMode === "fill") {
+            editCanvas(() => fillRegion(index));
+            return;
+          }
+          activePointer = event.pointerId;
+          drawingMode = activeMode;
+          drawingBefore = snapshotCanvas();
+          paintBlack = !cell.classList.contains("is-black");
+          focusIndex = index;
+          cells.forEach((item, itemIndex) => { item.tabIndex = itemIndex === focusIndex ? 0 : -1; });
+          if (drawingMode === "point") paintPixel(index);
+          else {
+            shapeStart = index;
+            shapeEnd = index;
+            updateShapePreview();
+          }
+        });
+        cell.addEventListener("pointerenter", (event) => {
+          if (event.pointerType === "mouse") {
+            if (hoveredPixel !== null && hoveredPixel !== index) cells[hoveredPixel].classList.remove("is-hovered");
+            hoveredPixel = index;
+            cell.classList.add("is-hovered");
+          }
+          if (activePointer !== event.pointerId) return;
+          if (drawingMode === "point") paintPixel(index);
+          else {
+            shapeEnd = index;
+            updateShapePreview();
+          }
+        });
+        cell.addEventListener("pointerleave", (event) => {
+          if (event.pointerType !== "mouse") return;
+          cell.classList.remove("is-hovered");
+          if (hoveredPixel === index) hoveredPixel = null;
+        });
+        cell.addEventListener("keydown", (event) => {
+          let next = index;
+          if (event.key === "ArrowLeft") next = index % SIZE === 0 ? index : index - 1;
+          else if (event.key === "ArrowRight") next = index % SIZE === SIZE - 1 ? index : index + 1;
+          else if (event.key === "ArrowUp") next = index < SIZE ? index : index - SIZE;
+          else if (event.key === "ArrowDown") next = index >= TOTAL - SIZE ? index : index + SIZE;
+          else if (event.key === " " || event.key === "Enter") {
+            event.preventDefault();
+            editCanvas(() => {
+              if (activeMode === "fill") fillRegion(index);
+              else togglePixel(index);
+            });
+            return;
+          } else return;
+
+          event.preventDefault();
+          cells[focusIndex].tabIndex = -1;
+          focusIndex = next;
+          cells[focusIndex].tabIndex = 0;
+          cells[focusIndex].focus();
+        });
+        cells.push(cell);
+        setPixel(index, false);
+        grid.append(cell);
+      }
+
+      for (let row = 0; row < SIZE; row += 1) {
+        const start = row * SIZE;
+        const rowElement = document.createElement("div");
+        rowElement.setAttribute("role", "row");
+        rowElement.style.display = "contents";
+        grid.insertBefore(rowElement, cells[start]);
+        for (let column = 0; column < SIZE; column += 1) rowElement.append(cells[start + column]);
+      }
+
+      function stopDrawing(event, canceled = false) {
+        if (activePointer === null || (event && event.pointerId !== activePointer)) return;
+        if (!canceled && drawingMode !== "point" && shapeStart !== null) {
+          shapePixels(drawingMode, shapeStart, shapeEnd).forEach((index) => setPixel(index, paintBlack));
+          updateCount();
+        }
+        if (drawingBefore && (drawingMode === "point" || !canceled)) recordEdit(drawingBefore);
+        clearPreview();
+        activePointer = null;
+        drawingMode = null;
+        drawingBefore = null;
+        shapeStart = null;
+        shapeEnd = null;
+      }
+
+      window.addEventListener("pointerup", (event) => stopDrawing(event));
+      window.addEventListener("pointercancel", (event) => stopDrawing(event, true));
+      window.addEventListener("blur", () => {
+        stopDrawing(null, true);
+        if (hoveredPixel !== null) cells[hoveredPixel].classList.remove("is-hovered");
+        hoveredPixel = null;
+      });
+      modeButtons.forEach((button) => {
+        button.addEventListener("click", () => setMode(button.dataset.mode));
+      });
+      undoButton.addEventListener("click", undo);
+      redoButton.addEventListener("click", redo);
+      document.getElementById("rotate-negative").addEventListener("click", () => editCanvas(() => rotatePixels(-10)));
+      document.getElementById("rotate-positive").addEventListener("click", () => editCanvas(() => rotatePixels(10)));
+      document.getElementById("shift-up").addEventListener("click", () => editCanvas(() => shiftPixels(0, -1)));
+      document.getElementById("shift-down").addEventListener("click", () => editCanvas(() => shiftPixels(0, 1)));
+      document.getElementById("shift-left").addEventListener("click", () => editCanvas(() => shiftPixels(-1, 0)));
+      document.getElementById("shift-right").addEventListener("click", () => editCanvas(() => shiftPixels(1, 0)));
+      document.getElementById("invert-button").addEventListener("click", () => editCanvas(invertPixels));
+
+      document.getElementById("import-button").addEventListener("click", () => fileInput.click());
+
+      async function decodeImage(file) {
+        try {
+          return await createImageBitmap(file);
+        } catch (error) {
+          if (!file.name.toLowerCase().endsWith(".svg")) throw error;
+          const url = URL.createObjectURL(file);
+          try {
+            const image = new Image();
+            await new Promise((resolve, reject) => {
+              image.onload = resolve;
+              image.onerror = () => reject(new Error("SVG image could not be decoded."));
+              image.src = url;
+            });
+            return image;
+          } finally {
+            URL.revokeObjectURL(url);
+          }
+        }
+      }
+
+      fileInput.addEventListener("change", async () => {
+        const file = fileInput.files && fileInput.files[0];
+        if (!file) return;
+        const extension = file.name.toLowerCase().split(".").pop();
+        const allowedTypes = ["image/jpeg", "image/png", "image/x-png", "image/bmp", "image/x-ms-bmp", "image/svg+xml"];
+        if ((file.type && !allowedTypes.includes(file.type)) || !["jpg", "jpeg", "png", "bmp", "svg"].includes(extension)) {
+          announce("Choose a JPEG, PNG, BMP, or SVG file (.jpg, .jpeg, .png, .bmp, or .svg).", "error");
+          fileInput.value = "";
+          return;
+        }
+
+        try {
+          const bitmap = await decodeImage(file);
+          const canvas = document.createElement("canvas");
+          canvas.width = SIZE;
+          canvas.height = SIZE;
+          const context = canvas.getContext("2d", { willReadFrequently: true });
+          context.fillStyle = "#fff";
+          context.fillRect(0, 0, SIZE, SIZE);
+
+          const sourceWidth = bitmap.naturalWidth || bitmap.width;
+          const sourceHeight = bitmap.naturalHeight || bitmap.height;
+          const scale = Math.min(SIZE / sourceWidth, SIZE / sourceHeight);
+          const width = sourceWidth * scale;
+          const height = sourceHeight * scale;
+          context.imageSmoothingEnabled = true;
+          context.imageSmoothingQuality = "high";
+          context.drawImage(bitmap, (SIZE - width) / 2, (SIZE - height) / 2, width, height);
+          if (typeof bitmap.close === "function") bitmap.close();
+
+          const image = context.getImageData(0, 0, SIZE, SIZE).data;
+          const before = snapshotCanvas();
+          for (let index = 0; index < TOTAL; index += 1) {
+            const offset = index * 4;
+            const luminance = 0.299 * image[offset] + 0.587 * image[offset + 1] + 0.114 * image[offset + 2];
+            setPixel(index, luminance < 128);
+          }
+          updateCount();
+          recordEdit(before);
+          announce(`“${file.name}” imported and converted to a 34 × 34 black and white image.`, "success");
+        } catch (error) {
+          announce("Could not read this image file. Choose a valid JPEG, PNG, BMP, or SVG.", "error");
+        } finally {
+          fileInput.value = "";
+        }
+      });
+
+      function makeBmp() {
+        const stride = Math.ceil(SIZE / 32) * 4;
+        const pixelBytes = stride * SIZE;
+        const pixelOffset = 14 + 40 + 8;
+        const fileSize = pixelOffset + pixelBytes;
+        const buffer = new ArrayBuffer(fileSize);
+        const view = new DataView(buffer);
+        const bytes = new Uint8Array(buffer);
+
+        view.setUint8(0, 0x42);
+        view.setUint8(1, 0x4d);
+        view.setUint32(2, fileSize, true);
+        view.setUint32(10, pixelOffset, true);
+        view.setUint32(14, 40, true);
+        view.setInt32(18, SIZE, true);
+        view.setInt32(22, SIZE, true);
+        view.setUint16(26, 1, true);
+        view.setUint16(28, 1, true);
+        view.setUint32(30, 0, true);
+        view.setUint32(34, pixelBytes, true);
+        view.setInt32(38, 2835, true);
+        view.setInt32(42, 2835, true);
+        view.setUint32(46, 2, true);
+        view.setUint32(50, 2, true);
+        bytes.set([0, 0, 0, 0, 255, 255, 255, 0], 54);
+
+        for (let y = 0; y < SIZE; y += 1) {
+          const bmpY = SIZE - 1 - y;
+          const rowOffset = pixelOffset + bmpY * stride;
+          for (let x = 0; x < SIZE; x += 1) {
+            const cell = cells[y * SIZE + x];
+            if (!cell.classList.contains("is-black")) {
+              bytes[rowOffset + Math.floor(x / 8)] |= 1 << (7 - (x % 8));
+            }
+          }
+        }
+
+        return new Blob([buffer], { type: "image/bmp" });
+      }
+
+      document.getElementById("export-button").addEventListener("click", async () => {
+        const blob = makeBmp();
+        const suggestedName = "icon.bmp";
+
+        if ("showSaveFilePicker" in window) {
+          try {
+            const handle = await window.showSaveFilePicker({
+              suggestedName,
+              types: [{ description: "Image Bitmap (BMP)", accept: { "image/bmp": [".bmp"] } }]
+            });
+            const writable = await handle.createWritable();
+            await writable.write(blob);
+            await writable.close();
+            announce(`Icon exported as “${handle.name}”.`, "success");
+          } catch (error) {
+            if (error && error.name === "AbortError") announce("Export canceled.");
+            else announce("Could not save the BMP file.", "error");
+          }
+          return;
+        }
+
+        const url = URL.createObjectURL(blob);
+        const link = document.createElement("a");
+        link.href = url;
+        link.download = suggestedName;
+        document.body.append(link);
+        link.click();
+        link.remove();
+        window.setTimeout(() => URL.revokeObjectURL(url), 1000);
+        announce("The BMP was downloaded as “icon.bmp”. Choose its location in your browser’s download settings.", "success");
+      });
+
+      document.getElementById("clear-button").addEventListener("click", () => {
+        editCanvas(() => {
+          cells.forEach((_, index) => setPixel(index, false));
+          updateCount();
+        });
+        announce("Canvas cleared.");
+      });
+
+      updateCount();
+      updateHistoryButtons();
+    })();
+  </script>
+</body>
+</html>
