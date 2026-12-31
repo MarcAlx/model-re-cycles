@@ -34,7 +34,11 @@ images with 1, 24, or 32 bits per pixel. `src/builder/tools/machine_icons.py`
 embeds selected BMPs in the generated machine payload. Integer stock-icon
 selections need no extra image payload. These options work for added `own` and
 `syntakt` rows; Syntakt icon settings are included when the Syntakt OS is used
-for the build. Stock machine icons cannot be changed through this config.
+for the build. `gen_machines.py` carries integer Syntakt selections separately
+as `syntakt_icon_indices`, because `payload.py` creates the Syntakt descriptors
+when it merges the machine lists. Apply those indices during that merge, before
+the optional BMP pointer override. Stock machine icons cannot be changed
+through this config.
 
 The six `type: "stock"` rows must remain active in the config. They declare
 charges for the stock machines, which are always first in firmware and cannot
