@@ -41,11 +41,11 @@
   { "type": "own", "name": "XMOD",   "displayname": "XMod",   "icon": "xmod",   "charge": 70 },
   { "type": "own", "name": "UBSAW",  "displayname": "UbSaw",  "icon": "c-saw",  "charge": 75 },
   { "type": "own", "name": "MAXSAW", "displayname": "MaxSaw", "icon": "saw",    "charge": 45 },
-  { "type": "own", "name": "CHIPS",  "displayname": "Chips",  "icon": "chips",  "charge": 45 },
   { "type": "own", "name": "VOSIM",  "displayname": "Vosim",  "icon": "vosim",  "charge": 30 },
   { "type": "own", "name": "Vlvt",   "displayname": "Vlvt",   "icon": "vlvt",   "charge": 80 },
   { "type": "own", "name": "Monom",  "displayname": "Monom",  "icon": "monom",  "charge": 95 },
   { "type": "own", "name": "Shadow", "displayname": "Shadow", "icon": "shadow", "charge": 150 },
+  { "type": "own", "name": "CHIPS",  "displayname": "Chips",  "icon": "chips",  "charge": 45 },
   { "type": "own", "name": "ELDER",  "displayname": "Elder",  "icon": "elder",  "charge": 130 },
 
   /// pad
@@ -55,11 +55,6 @@
   { "type": "own", "name": "METL2", "displayname": "Metl2", "icon": 2,       "charge": 90 },
   { "type": "own", "name": "SPEAK", "displayname": "Speak", "icon": "speak", "charge": 150 },
   { "type": "own", "name": "SOLID", "displayname": "Solid", "icon": "solid", "charge": 90 },
-
-  /// sample based
-  { "type": "own", "name": "SMP",  "displayname": "Sampler",   "icon": "bars", "charge": 45 },
-  { "type": "own", "name": "GRAN", "displayname": "Granular",  "icon": "bars", "charge": 80 },
-  { "type": "own", "name": "WAVE", "displayname": "Wavetable", "icon": "bars", "charge": 60 },
 
   /// utils
   { "type": "own", "name": "EMPTY", "displayname": "Empty", "icon": "empty", "charge": 0 },
@@ -83,4 +78,9 @@
   //synth 
   //{ "type": "own", "name": "DX", "displayname": "DX", "icon": null, "charge": 105 },
   //{ "type": "own", "name": "TERRA", "displayname": "TERRA", "icon": null, "charge": 90 },//heavy one
+  //
+  /// sample based
+  //{ "type": "own", "name": "SMP",  "displayname": "Sampler",   "icon": "bars", "charge": 45 },
+  //{ "type": "own", "name": "GRAN", "displayname": "Granular",  "icon": "bars", "charge": 80 },
+  //{ "type": "own", "name": "WAVE", "displayname": "Wavetable", "icon": "bars", "charge": 60 },
 ]
