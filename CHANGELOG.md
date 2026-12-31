@@ -13,3 +13,13 @@
 - Add SPEAK, Shadow and ELDER from [SuperModel](https://github.com/AveyCole/Supermodel)
 - Allow configurability of machines (including: availability, display names, order and charge)
 - Introduce clean repo structure and build workflow
+
+## v1.1.0b
+
+- Move `SETTINGS › CONFIG › Device` and `SETTINGS › CONFIG › Transfer` as entries of the `SETTINGS › CONFIG › Mods` menu.
+- Fix Monom, Vlvt, monom from [PPPCCC-M-S-Mods](https://github.com/gialloinfuso/PPPCCC-M-S-Mods) intégration
+- Avoid hardcoded /src/builder/inputs/11-6ch-usbup.json and include code needed for its generation
+- Allow icon configuration for machines via `src/builder/config/machines.jsonc`
+- For Speak machine Display word when using Shape knob 
+- Add an icon designer app `tools/apps/icon-designer.html`
+- Add unique icon to each machines

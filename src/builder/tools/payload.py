@@ -221,26 +221,26 @@ def detours_asm(n, images, firsts, tg=None, lofi=None, ui=None, xdesc=None):
     ins('jmp 0x4005a928')
     lab('2')
     ins('jmp 0x4005a91c')
-    own_icons = {i: img[1] for i, img in enumerate(images) if isinstance(img, tuple)}
+    own_icons = {first + i: img[1] for i, img in enumerate(images) if isinstance(img, tuple)}
     images = [img[0] if isinstance(img, tuple) else img for img in images]
     lab('shown')
     for i in range(n):
         ins(f'moveq #{first + i}, %d1')
         ins('cmp.l %d1, %d0')
-        ins(f'bne.s 8{i}f')
+        ins(f'bne.s shown_{i}')
         ins(f'moveq #{images[i]}, %d0')
         ins('rts')
-        lab(f'8{i}')
+        lab(f'shown_{i}')
     ins('rts')
     if own_icons:
         lab('own_icon')
-        for i, at in own_icons.items():
-            ins(f'moveq #{first + i}, %d1')
+        for machine, at in own_icons.items():
+            ins(f'moveq #{machine}, %d1')
             ins('cmp.l %d1, %d0')
-            ins(f'bne.s 8{i}f')
+            ins(f'bne.s own_icon_{machine}')
             ins(f'move.l #{at:#x}, %d0')
             ins('rts')
-            lab(f'8{i}')
+            lab(f'own_icon_{machine}')
         ins('moveq #0, %d0')
         ins('rts')
     a.append('\t.globl\tdrum_icons')
@@ -687,11 +687,17 @@ def build_tweak(img, st_img, codes, generic=False, meter=False, tg=None, own=Non
     else:
         machines = [dict(m, index=first + i) for i, m in enumerate(machines)]
     if own:
+        icon_ptrs = own.get('icons', {})
+        syntakt_icon_indices = own.get('syntakt_icon_indices', {})
         for m in machines:
             label = own.get('displaynames', {}).get(m.get('name'))
             if label is not None:
                 m['label'] = label
                 m['disp'] = label
+            if m.get('name') in syntakt_icon_indices:
+                m['image'] = syntakt_icon_indices[m['name']]
+            if m.get('name') in icon_ptrs:
+                m['image'] = (m['image'], icon_ptrs[m['name']])
     for m in machines:
         if own and m.get('name') in own.get('ui', {}):
             m['ui'] = own['ui'][m['name']]

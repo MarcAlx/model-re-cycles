@@ -25,3 +25,9 @@
 [submodule "tools/digiemu"]
 	path = tools/digiemu
 	url = git@github.com:elekloader/digiemu.git
+[submodule "references/Model-TG"]
+	path = references/Model-TG
+	url = git@github.com:TinyGregAudio/Model-TG.git
+[submodule "references/motorcycles"]
+	path = references/motorcycles
+	url = git@github.com:nzimas/motorcycles.git

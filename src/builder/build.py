@@ -26,9 +26,9 @@ RUNS = [
     ('gen_sidechain', (), '63-sidechain.json'),
     ('gen_track_select', (), '64-track-select.json'),
     ('gen_sc_project', (), '65-sidechain-project.json'),
+    ('gen_cpu_monitor', (), '61-cpu-monitor.json'),
     ('gen_machine_click', (), '66-machine-click.json'),
     ('gen_lfo_polarity', (), '67-lfo-polarity.json'),
-    ('gen_cpu_monitor', (), '61-cpu-monitor.json'),
     ('gen_midi_dump', (), '68-midi-dump.json'),
     ('gen_track_filter', ('--soft', '--release'), '48-track-filter-te.json'),
     ('gen_lfo2', ('--release',), '69-lfo2-te.json'),
@@ -103,6 +103,23 @@ def main():
             env["M68K_ELF_CROSS"] = "m68k-linux-gnu-"
         elif has_m68k_elf:
             env["M68K_ELF_CROSS"] = "m68k-elf-"
+        multiout = WORK / "10-6ch-multiout.json"
+        subprocess.run(
+            [sys.executable, str(TOOLS / "gen_6ch_multiout.py"), "--cycles", str(args.cycles), "--out", str(multiout)],
+            check=True,
+            cwd=HERE,
+            env=env,
+        )
+        made_names.append(multiout.name)
+        usbup = WORK / "11-6ch-usbup.json"
+        subprocess.run(
+            [sys.executable, str(TOOLS / "relocate_6ch.py"), "--cycles", str(args.cycles),
+             "--src", str(multiout), "--out", str(usbup)],
+            check=True,
+            cwd=HERE,
+            env=env,
+        )
+        made_names.append(usbup.name)
         for gen, extra, name in RUNS:
             cmd = [sys.executable, str(TOOLS / f"{gen}.py"), "--cycles", str(args.cycles), *extra]
             if gen == "gen_machines":
@@ -145,6 +162,13 @@ def main():
             same = all(mine.get(k) == theirs.get(k) for k in ("id", "writes", "symbols", "append"))
             print(f"  {p.name} : {'same' if same else 'DIFFERENT'}")
             bad += not same
+        elif p.name in ("10-6ch-multiout.json", "11-6ch-usbup.json"):
+            ok = bool(raw.get("writes")) and all(
+                img[w["off"]:w["off"] + len(bytes.fromhex(w["old"]))] == bytes.fromhex(w["old"])
+                for w in raw["writes"] if "old" in w
+            )
+            print(f"  {p.name} : {'built (local six-channel sources)' if ok else 'INVALID'}")
+            bad += not ok
         elif p.name.startswith("24-rel-syntakt-"):
             ok = bool(raw.get("writes")) and bool(raw.get("append", {}).get("syntakt")) and all(
                 img[w["off"]:w["off"] + len(bytes.fromhex(w["old"]))] == bytes.fromhex(w["old"])

@@ -131,51 +131,51 @@ added machine.
 
 The table keeps the full catalog order. “Commented out” means the machine is not included by the current config; enabled machines are renumbered on the device after those entries are omitted.
 
-| Catalog # | Device # | Device name | Type | Current config |
-| --- | --- | --- | --- | --- |
-| 1 | 1 | KICK | Stock | Enabled |
-| 2 | 2 | SNARE | Stock | Enabled |
-| 3 | 3 | METAL | Stock | Enabled |
-| 4 | 4 | PERC | Stock | Enabled |
-| 5 | 5 | TONE | Stock | Enabled |
-| 6 | 6 | CHORD | Stock | Enabled |
-| 7 | 7 | SD VINTAGE | Syntakt | Enabled |
-| 8 | 8 | CP VINTAGE | Syntakt | Enabled |
-| 9 | 9 | SY TOY | Syntakt | Enabled |
-| 10 | 10 | SY BITS | Syntakt | Enabled |
-| 11 | 11 | SY SWARM | Syntakt | Enabled |
-| 12 | 12 | RUMBL | Kick | Enabled |
-| 13 | — | 808BD | Kick | Commented out |
-| 14 | — | 909BD | Kick | Commented out |
-| 15 | — | 606 | Drums | Commented out |
-| 16 | — | 707 | Percussion | Commented out |
-| 17 | — | 808 | Hats & cymbal | Commented out |
-| 18 | — | 909 | Drums | Commented out |
-| 19 | 13 | BIAS | Percussion | Enabled |
-| 20 | 14 | ACID | Bass | Enabled |
-| 21 | 15 | GROWL | Bass | Enabled |
-| 22 | 16 | MACRO | Synth | Enabled |
-| 23 | 17 | VACF | Synth | Enabled |
-| 24 | 18 | XMOD | Synth | Enabled |
-| 25 | 19 | UBSAW | Synth | Enabled |
-| 26 | — | DX | Synth | Commented out |
-| 27 | 21 | CHIPS | Chiptune | Enabled |
-| 28 | 20 | MAXSAW | Synth | Enabled |
-| 29 | — | TERRA | Synth | Commented out |
-| 30 | 22 | VOSIM | Synth | Enabled |
-| 31 | 23 | Vlvt | String ensemble | Enabled |
-| 32 | 24 | Monom | Monophonic synth | Enabled |
-| 33 | 25 | Shadow | Pulsar / granular synth | Enabled |
-| 34 | 26 | ELDER | Wavetable synth | Enabled |
-| 35 | 27 | ATMOS | Pad | Enabled |
-| 36 | 28 | METL2 | Organic | Enabled |
-| 37 | 29 | SPEAK | Voice | Enabled |
-| 38 | 30 | SOLID | Physical model | Enabled |
-| 39 | 31 | SAMPLER | Sample | Enabled |
-| 40 | 32 | GRANULAR | Sample | Enabled |
-| 41 | 33 | WAVETABLE | Sample | Enabled |
-| 42 | 34 | EMPTY | Utility | Enabled |
-| 43 | 35 | MIDI | Utility | Enabled |
+| Catalog # | Device # | Device name | Type | Description | Icon | Current config |
+| --- | --- | --- | --- | --- | --- | --- |
+| 1 | 1 | KICK | Stock | Elektron's unchanged kick drum engine. | — | Enabled |
+| 2 | 2 | SNARE | Stock | Elektron's unchanged snare drum engine. | — | Enabled |
+| 3 | 3 | METAL | Stock | Elektron's unchanged metallic percussion engine. | — | Enabled |
+| 4 | 4 | PERC | Stock | Elektron's unchanged percussion engine. | — | Enabled |
+| 5 | 5 | TONE | Stock | Elektron's unchanged tonal synth engine. | — | Enabled |
+| 6 | 6 | CHORD | Stock | Elektron's unchanged chord synth engine. | — | Enabled |
+| 7 | 7 | SD VINTAGE | Syntakt | A vintage snare voice with tuned shells, pitch sweep and snappy noise. | ![`elektron.bmp`](../../../src/builder/icons/elektron.bmp) | Enabled |
+| 8 | 8 | CP VINTAGE | Syntakt | A vintage clap voice with body character and layered spacing. | ![`elektron.bmp`](../../../src/builder/icons/elektron.bmp) | Enabled |
+| 9 | 9 | SY TOY | Syntakt | Tuned, toy-like percussion with controllable partial decay. | ![`elektron.bmp`](../../../src/builder/icons/elektron.bmp) | Enabled |
+| 10 | 10 | SY BITS | Syntakt | Two digital oscillators with detune, rate reduction and bit reduction. | ![`elektron.bmp`](../../../src/builder/icons/elektron.bmp) | Enabled |
+| 11 | 11 | SY SWARM | Syntakt | A swarm of detuned saw oscillators with noise modulation. | ![`elektron.bmp`](../../../src/builder/icons/elektron.bmp) | Enabled |
+| 12 | 12 | RUMBL | Kick | A sine kick feeds a dark feedback delay network for a long rumble tail. | ![`rumble.bmp`](../../../src/builder/icons/rumble.bmp) | Enabled |
+| 13 | — | 808BD | Kick | A circuit-modelled TR-808 kick with pitch drop and accent. | — (firmware icon) | Commented out |
+| 14 | — | 909BD | Kick | A circuit-modelled TR-909 kick with adjustable attack and pitch sweep. | — (firmware icon) | Commented out |
+| 15 | — | 606 | Drums | A TR-606 kit in one machine, with the voice selected per trig. | — (firmware icon) | Commented out |
+| 16 | — | 707 | Percussion | A TR-707 percussion voice with selectable tone, snap and spread. | — (firmware icon) | Commented out |
+| 17 | — | 808 | Hats & cymbal | TR-808 hi-hat and cymbal voices built from six filtered square oscillators. | — (firmware icon) | Commented out |
+| 18 | — | 909 | Drums | A TR-909 kit of toms, rim, clap, hats, ride, crash and snare. | — (firmware icon) | Commented out |
+| 19 | 13 | BIAS | Percussion | Six pitched oscillators and a wavefolder make percussion, bells and drones. | ![`bias.bmp`](../../../src/builder/icons/bias.bmp) | Enabled |
+| 20 | 14 | ACID | Bass | A TB-303-style bass with slides, resonant filter and Devil Fish-inspired extras. | ![`acid.bmp`](../../../src/builder/icons/acid.bmp) | Enabled |
+| 21 | 15 | GROWL | Bass | Three detuned saws, sub and noise feed a fast growling filter modulation. | ![`roar.bmp`](../../../src/builder/icons/roar.bmp) | Enabled |
+| 22 | 16 | MACRO | Synth | A macro oscillator with 47 models including waves, FM, physical models and drums. | ![`dna.bmp`](../../../src/builder/icons/dna.bmp) | Enabled |
+| 23 | 17 | VACF | Synth | A virtual-analog oscillator and sub feed two modulated state-variable filters. | ![`vacf.bmp`](../../../src/builder/icons/vacf.bmp) | Enabled |
+| 24 | 18 | XMOD | Synth | A carrier and ratio-tuned modulator combine through six cross-modulation algorithms. | ![`xmod.bmp`](../../../src/builder/icons/xmod.bmp) | Enabled |
+| 25 | 19 | UBSAW | Synth | Seven detuned saws make a wide supersaw, with optional chord saws. | ![`c-saw.bmp`](../../../src/builder/icons/c-saw.bmp) | Enabled |
+| 26 | — | DX | Synth | A six-operator FM synth with 32 algorithms and a bank of original sounds. | — (firmware icon) | Commented out |
+| 27 | 21 | CHIPS | Chiptune | A hard-synced square wave arpeggiates through a selected chord on each trig. | ![`chips.bmp`](../../../src/builder/icons/chips.bmp) | Enabled |
+| 28 | 20 | MAXSAW | Synth | A seven-saw supersaw voice with continuously adjustable detune, mix, tone and phase. | ![`saw.bmp`](../../../src/builder/icons/saw.bmp) | Enabled |
+| 29 | — | TERRA | Synth | A wavetable terrain oscillator scans Plaits-derived surfaces from waves to spikes. | — (firmware icon) | Commented out |
+| 30 | 22 | VOSIM | Synth | Two sine formants shape each note into vowel-like tones and buzz. | ![`vosim.bmp`](../../../src/builder/icons/vosim.bmp) | Enabled |
+| 31 | 23 | Vlvt | String ensemble | Sustained Solina-style string chords combine octave saws with a three-tap ensemble. | ![`vlvt.bmp`](../../../src/builder/icons/vlvt.bmp) | Enabled |
+| 32 | 24 | Monom | Monophonic synth | A warm mono lead and bass voice offers saw, square, PWM, sync, detune and ring modes. | ![`monom.bmp`](../../../src/builder/icons/monom.bmp) | Enabled |
+| 33 | 25 | Shadow | Pulsar / granular synth | Up to three windowed grain streams create pulsar and granular noise textures. | ![`shadow.bmp`](../../../src/builder/icons/shadow.bmp) | Enabled |
+| 34 | 26 | ELDER | Wavetable synth | A wavetable synth morphs and warps waves with noise and selectable motion modes. | ![`elder.bmp`](../../../src/builder/icons/elder.bmp) | Enabled |
+| 35 | 27 | ATMOS | Pad | A dark four-note detuned saw pad has a drifting filter, plate tail and drone mode. | ![`atmos.bmp`](../../../src/builder/icons/atmos.bmp) | Enabled |
+| 36 | 28 | METL2 | Organic | A mallet or noise exciter drives eight resonators whose ratios morph across materials. | Stock METAL icon | Enabled |
+| 37 | 29 | SPEAK | Voice | A formant speech synth turns trigs into phrases from its original 128-word bank. | ![`speak.bmp`](../../../src/builder/icons/speak.bmp) | Enabled |
+| 38 | 30 | SOLID | Physical model | A struck resonant body morphs among string, drum, marimba, metal, bell and glass. | ![`solid.bmp`](../../../src/builder/icons/solid.bmp) | Enabled |
+| 39 | 31 | SAMPLER | Sample | Plays a transferred sample per track with start, end, loop, direction and lo-fi controls. | ![`bars.bmp`](../../../src/builder/icons/bars.bmp) | Enabled |
+| 40 | 32 | GRANULAR | Sample | Granular playback scatters, scans and reverses up to eight grains from a track sample. | ![`bars.bmp`](../../../src/builder/icons/bars.bmp) | Enabled |
+| 41 | 33 | WAVETABLE | Sample | Converts a track sample into frames of single-cycle waveforms for wavetable synthesis. | ![`bars.bmp`](../../../src/builder/icons/bars.bmp) | Enabled |
+| 42 | 34 | EMPTY | Utility | Produces silence while using almost no CPU. | ![`empty.bmp`](../../../src/builder/icons/empty.bmp) | Enabled |
+| 43 | 35 | MIDI | Utility | Sends track notes and mapped controls as MIDI to external instruments. | ![`midi.bmp`](../../../src/builder/icons/midi.bmp) | Enabled |
 
 ## Main knobs of the added machines
 

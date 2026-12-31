@@ -39,24 +39,24 @@
 	.globl	id_row, id_lab, id_val, id_rot, id_press, qry_pend, st_add_row
 
 	.text
-/* ---- la ligne de Device Config ------------------------------------------------------------------------------------
- * Fin du constructeur de Device Config (0x40032726) : move.l d5,-(sp) ; jsr (a4) ; move.l d4,-(sp) en 0x40032ae6
- * (rendu des fermetures de la dernière ligne d'origine) -> jmp st_cfg. Le menu est en a2 ; d0-d1/a0-a1 sont libres
- * (détruits par le jsr d'avant, pas relus). La ligne Transfer, puis les trois instructions et la suite (0x40032aec,
- * où le moniteur de charge ajoute la sienne).
- * Juste avant : « SMPN » et smp_nrpn (NRPN 1:59..1:62 du greffon, notes/93), puis « SMPT » et smp_tick (smp.c, absent : 0). Le moniteur de charge (cm_led) suit le jmp de 0x40032ae6
- * jusqu'ici et appelle smp_tick, l'horloge de l'interface du chargement des échantillons (notes/74 §7). */
+/* ---- point d'accroche SMP (Transfer déplacé dans Mod Setup, notes/74) ----------------------------------------------
+ * 0x40032ae6 (move.l d5,-(sp) ; jsr (a4) ; move.l d4,-(sp)) -> jmp st_cfg. La ligne Transfer n'est plus ajoutée dans
+ * Device Config : st_cfg exécute les trois instructions d'origine puis revient en 0x40032aec.
+ * Juste avant st_cfg :
+ *   - « SMPR », st_add_row, id_row (-28, -24, -20) : lus par mc_menu_add (machine_click.c) pour ajouter Transfer
+ *     dans SETTINGS › CONFIG › Mods ;
+ *   - « SMPN », smp_nrpn (-16, -12) : lus par pol_smp (pol_hooks.S) ;
+ *   - « SMPT », smp_tick (-8, -4) : lus par cm_ext (cpu_monitor.S). */
 	.weak	smp_tick
 	.weak	smp_nrpn
+	.long	0x534d5052
+	.long	st_add_row
+	.long	id_row
 	.long	0x534d504e
 	.long	smp_nrpn
 	.long	0x534d5054
 	.long	smp_tick
 st_cfg:
-	pea	id_row
-	move.l	%a2, -(%sp)
-	jsr	st_add_row
-	addq.l	#8, %sp
 	move.l	%d5, -(%sp)
 	jsr	(%a4)
 	move.l	%d4, -(%sp)

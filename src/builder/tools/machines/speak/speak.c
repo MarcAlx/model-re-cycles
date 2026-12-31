@@ -163,11 +163,43 @@ void speak_render(s32*out,char*v){struct Track*t=track(v);u32 a=V32(0x230)<0?0u-
 #endif
  ((void(*)(char*))0x400a9252)(v);((void(*)(s32*,char*))0x400a9430)(out,v);
 }
-extern u32 speak_previous_popup(u32,u32,u32,s32,u32,u32);
-u32 speak_popup(u32 view,u32 canvas,u32 desc,s32 value,u32 flags,u32 last){
- u32 result=speak_previous_popup(view,canvas,desc,value,flags,last);if(desc!=142)return result;u32 word=(u32)clip(value>>8,0,127);
- ((void(*)(u32,s32,s32,s32,s32,u32))0x40070efc)(canvas,64,29,127,63,0);
- ((void(*)(u32,u32,s32,s32,u32,const char*,const char*))0x40071a04)(canvas,0x40ea14cc,96,47,2,"%s",SP_NAMES[word]);
- char number[12];((u32(*)(char*,const char*,...))0x40000e6e)(number,"%u",word);
- ((void(*)(u32,u32,s32,s32,u32,const char*,const char*))0x40071a04)(canvas,0x40ea14cc,96,34,2,"%s",number);return result;
+/* Format the WORD parameter as its selected word in every value view. */
+#define UI_SHAPE (0x40a71754u + 100u * 52u)
+#define OS_SPRINTF ((s32 (*)(char *, const char *, ...))0x40000e6e)
+static u32 speak_word_ui[25];
+static u8 speak_word_ui_ready;
+
+static s32 speak_word_format(void *fn, s32 value, char *out)
+{
+ (void)fn;
+ return OS_SPRINTF(out, "%s", SP_NAMES[clip(value >> 8, 0, 127)]);
 }
+
+u32 speak_state_at(s32 desc)
+{
+ (void)desc;
+ if (!speak_word_ui_ready) {
+  const u32 *shape = (const u32 *)UI_SHAPE;
+  for (u32 i = 0; i < 25; i++) speak_word_ui[i] = shape[i];
+  speak_word_ui[8] = (u32)speak_word_format;
+  speak_word_ui_ready = 1;
+ }
+ return (u32)speak_word_ui;
+}
+
+__asm__(
+"\t.text\n"
+"\t.globl\tspeak_state_connect\n"
+"speak_state_connect:\n"
+"\tmove.l\t4(%sp), -(%sp)\n"
+"\tjsr\tspeak_state_at\n"
+"\taddq.l\t#4, %sp\n"
+"\taddi.l\t#0x14, %d0\n"
+"\tpea\t0x40a71500\n"
+"\tmove.l\t12(%sp), -(%sp)\n"
+"\tmove.l\t%d0, -(%sp)\n"
+"\tjsr\t0x400ddf60\n"
+"\tlea\t12(%sp), %sp\n"
+"\tmove.l\t#0x40a71500, %d0\n"
+"\trts\n"
+);

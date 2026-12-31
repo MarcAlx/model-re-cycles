@@ -111,10 +111,9 @@ cm_out:
 	move.l	%d0, cm_prev
 2:	rts
 
-/* ---- la ligne dans Device Config ----------------------------------------------------------------------------------
- * Le constructeur de Device Config (DeviceSettingsMenuView, 0x40032726 : USB mode, LCD, LED, Contrast) finit par
- * moveml 24(sp),d2-d6/a2-fp en 0x40032aee, le menu dans a2 : jmp cm_cfg à la place. Une ligne de plus, puis la fin
- * d'origine. */
+/* ---- la ligne CPU (ajoutée dans SETTINGS › CONFIG › Mods par machine-click) -----------------------------------------
+ * cm_cfg n'est plus accroché en 0x40032aee (Device Config) ; la ligne cm_row est ajoutée via cm_add_row dans
+ * mc_menu_add (machine_click.c). cm_cfg est conservé dans cette section uniquement par compatibilité des symboles. */
 	.section .text.cfg, "ax"
 cm_cfg:
 	lea	-16(%sp), %sp

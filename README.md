@@ -107,7 +107,7 @@ This repository's original files use Apache License 2.0; see [LICENSE](LICENSE).
 | elektron-firmware-tool | Marcel Bierling | MIT | [GitHub](https://github.com/mischa85/elektron-firmware-tool) |
 | eurorack (Braids and Plaits) | Émilie Gillet | MIT | [GitHub](https://github.com/pichenettes/eurorack) |
 | stmlib | Émilie Gillet | MIT | [GitHub](https://github.com/pichenettes/stmlib) |
-| ms-multi-output | Scott Metoyer | MIT | [GitHub](https://github.com/scottmetoyer/ms-multi-output) |
+| [ms-multi-output](src/builder/tools/machines/usb6/LICENSE-ms-multi-output) | Scott Metoyer | MIT | [GitHub](https://github.com/scottmetoyer/ms-multi-output) |
 | Model-TG | TinyGregAudio | MIT | [GitHub](https://github.com/TinyGregAudio/Model-TG) |
 | Open303 | Robin Schmidt | MIT | [GitHub](https://github.com/RobinSchmidt/Open303) |
 | [T8 / TR-808](src/builder/tools/machines/t8/LICENSE) | Modded Cycles contributors | MIT | [Modded-Cycles](https://github.com/18nelli18/Modded-Cycles) |
