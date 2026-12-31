@@ -238,7 +238,13 @@ or pass `--check` to verify they match the JSON. `gen_machines.py` checks this
 consistency before building the aggregate machine patch. The machine is
 registered in `src/builder/config/machines.jsonc` immediately after
 METL2; its four main controls are Voice, Word, Speed, and Articulation. Keep
-the MIT attribution in `README.md` when changing or moving the port.
+the MIT attribution in `README.md` when changing or moving the port. The Word
+control (descriptor slot 1, the Shape knob) displays its selected entry from
+`SP_NAMES` instead of its numeric value. `speak_state_at` copies the stock
+SNARE Shape interface object and replaces its formatter; `speak_state_connect`
+is routed to it through the machine's `ui` metadata in `NW`, and both symbols
+must stay in the machine's `keep` list. Words longer than three characters use
+the existing `ln_text` medium-font path in the value popup and knob-value view.
 
 ## Mod Setup menu (`SETTINGS › CONFIG › Mods`)
 
