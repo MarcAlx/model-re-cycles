@@ -22,3 +22,4 @@
 - Allow icon configuration for machines via `src/builder/config/machines.jsonc`
 - For Speak machine Display word when using Shape knob 
 - Add an icon designer app `tools/apps/icon-designer.html`
+- Add unique icon to each machines

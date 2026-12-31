@@ -18,41 +18,41 @@
   //Comment out a row to disable the associated machine.
 
   // Syntakt machines
-  { "type": "syntakt", "name": "SDVtg", "displayname": "SD VINTAGE", "icon": 1, "charge": 90 },
-  { "type": "syntakt", "name": "CPVtg", "displayname": "CP VINTAGE", "icon": 1, "charge": 95 },
-  { "type": "syntakt", "name": "SYToy", "displayname": "SY TOY",     "icon": 1, "charge": 75 },
-  { "type": "syntakt", "name": "SYBit", "displayname": "SY BITS",    "icon": 1, "charge": 80 },
-  { "type": "syntakt", "name": "SYSwm", "displayname": "SY SWARM",   "icon": 1, "charge": 115 },
+  { "type": "syntakt", "name": "SDVtg", "displayname": "SD VINTAGE", "icon": "elektron", "charge": 90 },
+  { "type": "syntakt", "name": "CPVtg", "displayname": "CP VINTAGE", "icon": "elektron", "charge": 95 },
+  { "type": "syntakt", "name": "SYToy", "displayname": "SY TOY",     "icon": "elektron", "charge": 75 },
+  { "type": "syntakt", "name": "SYBit", "displayname": "SY BITS",    "icon": "elektron", "charge": 80 },
+  { "type": "syntakt", "name": "SYSwm", "displayname": "SY SWARM",   "icon": "elektron", "charge": 115 },
 
   // model:re:cyles machines
 
   /// drums
-  { "type": "own", "name": "RUMBL", "displayname": "RUMBL", "icon": null, "charge": 90 },
-  { "type": "own", "name": "BIAS",  "displayname": "BIAS",  "icon": null, "charge": 60 },
+  { "type": "own", "name": "RUMBL", "displayname": "RUMBL", "icon": "rumble", "charge": 90 },
+  { "type": "own", "name": "BIAS",  "displayname": "BIAS",  "icon": "bias",   "charge": 60 },
 
   /// bass
   { "type": "own", "name": "ACID",  "displayname": "ACID",  "icon": "acid", "charge": 90 },
-  { "type": "own", "name": "GROWL", "displayname": "GROWL", "icon": "bass", "charge": 70 },
+  { "type": "own", "name": "GROWL", "displayname": "GROWL", "icon": "roar", "charge": 70 },
   
   /// synth
-  { "type": "own", "name": "MACRO",  "displayname": "MACRO",  "icon": "macro-dna", "charge": 150 },
-  { "type": "own", "name": "VACF",   "displayname": "VACF",   "icon": null,        "charge": 140 },
-  { "type": "own", "name": "XMOD",   "displayname": "XMOD",   "icon": null,        "charge": 70 },
-  { "type": "own", "name": "UBSAW",  "displayname": "UBSAW",  "icon": null,        "charge": 75 },
-  { "type": "own", "name": "MAXSAW", "displayname": "MAXSAW", "icon": null,        "charge": 45 },
-  { "type": "own", "name": "CHIPS",  "displayname": "CHIPS",  "icon": null,        "charge": 45 },
-  { "type": "own", "name": "VOSIM",  "displayname": "VOSIM",  "icon": null,        "charge": 30 },
-  { "type": "own", "name": "Vlvt",   "displayname": "VLVT",   "icon": "vlvt",      "charge": 80 },
-  { "type": "own", "name": "Monom",  "displayname": "MONOM",  "icon": "monom",     "charge": 95 },
-  { "type": "own", "name": "Shadow", "displayname": "Shadow", "icon": "shadow",    "charge": 150 },
-  { "type": "own", "name": "ELDER",  "displayname": "ELDER",  "icon": "elder",     "charge": 130 },
+  { "type": "own", "name": "MACRO",  "displayname": "MACRO",  "icon": "dna",    "charge": 150 },
+  { "type": "own", "name": "VACF",   "displayname": "VACF",   "icon": "vacf",   "charge": 140 },
+  { "type": "own", "name": "XMOD",   "displayname": "XMOD",   "icon": "xmod",   "charge": 70 },
+  { "type": "own", "name": "UBSAW",  "displayname": "UBSAW",  "icon": "c-saw",  "charge": 75 },
+  { "type": "own", "name": "MAXSAW", "displayname": "MAXSAW", "icon": "saw",    "charge": 45 },
+  { "type": "own", "name": "CHIPS",  "displayname": "CHIPS",  "icon": "chips",  "charge": 45 },
+  { "type": "own", "name": "VOSIM",  "displayname": "VOSIM",  "icon": "vosim",  "charge": 30 },
+  { "type": "own", "name": "Vlvt",   "displayname": "VLVT",   "icon": "vlvt",   "charge": 80 },
+  { "type": "own", "name": "Monom",  "displayname": "MONOM",  "icon": "monom",  "charge": 95 },
+  { "type": "own", "name": "Shadow", "displayname": "Shadow", "icon": "shadow", "charge": 150 },
+  { "type": "own", "name": "ELDER",  "displayname": "ELDER",  "icon": "elder",  "charge": 130 },
 
   /// pad
-  { "type": "own", "name": "ATMOS", "displayname": "ATMOS", "icon": "drone", "charge": 165 },
+  { "type": "own", "name": "ATMOS", "displayname": "ATMOS", "icon": "atmos", "charge": 165 },
 
   /// organic
-  { "type": "own", "name": "METL2", "displayname": "METL2", "icon": null,    "charge": 90 },
-  { "type": "own", "name": "SPEAK", "displayname": "SPEAK", "icon": null,    "charge": 150 },
+  { "type": "own", "name": "METL2", "displayname": "METL2", "icon": 2,       "charge": 90 },
+  { "type": "own", "name": "SPEAK", "displayname": "SPEAK", "icon": "speak", "charge": 150 },
   { "type": "own", "name": "SOLID", "displayname": "SOLID", "icon": "solid", "charge": 90 },
 
   /// sample based
