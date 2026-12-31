@@ -27,8 +27,9 @@
   // model:re:cyles machines
 
   /// drums
-  { "type": "own", "name": "RUMBL", "displayname": "Rumbl", "icon": "rumble", "charge": 90 },
-  { "type": "own", "name": "BIAS",  "displayname": "Bias",  "icon": "bias",   "charge": 60 },
+  { "type": "own", "name": "RUMBL", "displayname": "Rumbl", "icon": "rumble",  "charge": 90 },
+  { "type": "own", "name": "BIAS",  "displayname": "Bias",  "icon": "bias",    "charge": 60 },
+  { "type": "own", "name": "LXR",   "displayname": "Elixir", "icon": "elixir", "charge": 150 },
 
   /// bass
   { "type": "own", "name": "ACID",  "displayname": "Acid",  "icon": "acid", "charge": 90 },

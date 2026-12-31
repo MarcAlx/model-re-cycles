@@ -46,8 +46,8 @@ be reordered or disabled here; their names identify the fixed stock entries,
 and only `charge` is configurable. Active `own` and `syntakt` rows select and
 order added machines; comment one out to disable it. A disabled row can keep
 its charge and icon as commented references, and uncommenting it makes those
-values part of the config. The current config enables 35 machines (six stock
-and 29 added); eight catalog entries are commented out. MACRO and ACID are
+values part of the config. The current config enables 36 machines (six stock
+and 30 added); eight catalog entries are commented out. MACRO and ACID are
 optional entries and may be commented out.
 
 ## Repo structure
@@ -144,8 +144,8 @@ MCTE reference patches and the existing builder/patcher split.
 
 Five Syntakt DSP machines (**SD VINTAGE** / `SDVtg`, **CP VINTAGE** / `CPVtg`,
 **SY TOY** / `SYToy`, **SY BITS** / `SYBit`, **SY SWARM** / `SYSwm`) are
-integrated **in addition to** the 22 MCTE machines, SPEAK, Shadow and ELDER from SuperModel,
-five MODEL27 machines and two PPPCCC machines (43 in the full machine catalog: 6 stock + 5 Syntakt + 22 MCTE + 3 SuperModel + 5 MODEL27 + Vlvt + Monom; the current config enables 35), keeping the two-step JSON
+integrated **in addition to** the 22 MCTE machines, SPEAK, Shadow, ELDER and LXR from SuperModel,
+five MODEL27 machines and two PPPCCC machines (44 in the full machine catalog: 6 stock + 5 Syntakt + 22 MCTE + 4 SuperModel + 5 MODEL27 + Vlvt + Monom; the current config enables 36), keeping the two-step JSON
 patch workflow with no Elektron bytes stored in the JSON files.
 
 ### Syntakt digital machine coverage
@@ -215,7 +215,7 @@ compiled by the aggregate generator in `src/builder/tools/gen_machines.py`;
 `src/builder/build.py` invokes that generator to emit the machine JSON patch.
 Keep the machine metadata in `NW` and its `charge` field in
 `src/builder/config/machines.jsonc` aligned with the full default machine
-tables in the manual and the 43-machine catalog count in README.md. MODEL27's license notices stay
+tables in the manual and the 44-machine catalog count in README.md. MODEL27's license notices stay
 with the copied source. CHIPS, TERRA, and VOSIM also retain the Plaits or
 Braids license text alongside their source.
 
@@ -250,6 +250,8 @@ MIT license copies stay with both machines:
 ## SuperModel machines
 
 SPEAK, Shadow and ELDER are ported from `references/SuperModel/tools/machines/` into matching folders under `src/builder/tools/machines/`. `src/builder/tools/gen_machines.py` compiles their C sources as part of the aggregate patch. ELDER is the project display name for the original `junior` source; `junior.c` defaults its `JR_NAME` to `ELDER`. Keep their active rows after Monom in `src/builder/config/machines.jsonc`, the `NW` metadata and config `charge` values, README counts and manual tables aligned. The README license table credits these SuperModel engines to AveyCole and contributors under MIT.
+
+LXR's eight fixed-point drum engines are registered internally as `LXR` and displayed as **Elixir**. The C sources and tables are in `src/builder/tools/machines/lxr/`; `src/builder/tools/gen_machines.py` compiles them in its aggregate patch, and `src/builder/build.py` invokes that Python generator during a normal build. Keep the active config row immediately after ELDER, the `NW` control mapping, the 150-tenths provisional CPU charge, the README license condition and the manual's full catalog and usage tables aligned. The LXR-derived files are GPL-3.0-only with the additional terms in `NOTICE.md`; a covered combined work containing Elixir must follow GPLv3 when conveyed, while the official Elektron OS remains under its separate terms.
 
 ## SPEAK machine
 
