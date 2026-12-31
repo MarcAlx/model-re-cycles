@@ -20,3 +20,4 @@
 - Fix Monom, Vlvt, monom from [PPPCCC-M-S-Mods](https://github.com/gialloinfuso/PPPCCC-M-S-Mods) intégration
 - Avoid hardcoded /src/builder/inputs/11-6ch-usbup.json and include code needed for its generation
 - Allow icon configuration for machines via `src/builder/config/machines.jsonc`
+- For Speak machine Display word when using Shape knob 
