@@ -15,9 +15,9 @@
   { "type": "stock", "name": "TONE",  "displayname": "Tone",  "icon": 4, "charge": 60 },
   { "type": "stock", "name": "CHORD", "displayname": "Chord", "icon": 5, "charge": 85 },
 
-  //Comment out a row to disable the associated machine.
+  //Comment out a row to disable the associated machine, pick at least 10.
 
-  // Syntakt machines
+  // Syntakt machines (keep at least one)
   { "type": "syntakt", "name": "SDVtg", "displayname": "SD Vintage", "icon": "elektron", "charge": 90 },
   { "type": "syntakt", "name": "CPVtg", "displayname": "CP Vintage", "icon": "elektron", "charge": 95 },
   { "type": "syntakt", "name": "SYToy", "displayname": "SY Toy",     "icon": "elektron", "charge": 75 },
@@ -58,7 +58,7 @@
 
   /// utils
   { "type": "own", "name": "EMPTY", "displayname": "Empty", "icon": "empty", "charge": 0 },
-  { "type": "own", "name": "MIDI",  "displayname": "MIDI",  "icon": "midi",  "charge": 0 }
+  { "type": "own", "name": "MIDI",  "displayname": "MIDI",  "icon": "midi",  "charge": 0 } // mandatory
 
   // unused working machines:
   // - can't be enabled all at once, this would produce this overflow error message: "!! image finale dépasse 0x40200000 (0x4020511c)"
