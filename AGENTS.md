@@ -47,8 +47,9 @@ and only `charge` is configurable. Active `own` and `syntakt` rows select and
 order added machines; comment one out to disable it. A disabled row can keep
 its charge and icon as commented references, and uncommenting it makes those
 values part of the config. The current config enables 32 machines (six stock
-and 26 added); 12 catalog entries are commented out. MACRO and ACID are
-optional entries and may be commented out.
+and 26 added); 11 machine rows are commented out. UBSAW remains in the
+generator catalog but has no row in the JSONC config, for 12 disabled catalog
+entries. MACRO and ACID are optional entries and may be commented out.
 
 ## Approximate machine payload sizes
 
@@ -106,6 +107,36 @@ Vlvt, and Monom figures correspond to their current raw generated payload
 blocks. The LXR estimate includes roughly 6,000 bytes of code and 36,600 bytes
 of oscillator tables, pitch data, and settings. The values do not predict each
 machine's separate aPLib size: compression happens across the combined payload.
+
+## Commented machine size estimates
+
+These are rough uncompressed code and initialized-data estimates for disabled
+catalog machines. They exclude BSS and firmware-wide compression. `TERRA` is
+based on its compiled reference object; the other figures are inferred from
+source code and table sizes and may be off by roughly 30 percent.
+
+| Disabled machine | Estimated added payload (bytes) |
+|---|---:|
+| 808BD | ≈ 6,000 |
+| 909BD | ≈ 20,000 |
+| 606 | ≈ 12,000 |
+| 707 | ≈ 14,000 |
+| 808 | ≈ 10,000 |
+| 909 | ≈ 10,000 |
+| DX | ≈ 11,000 |
+| TERRA | ≈ 69,900 |
+| SMP | ≈ 35,000 |
+| GRAN | ≈ 6,000 |
+| WAVE | ≈ 4,500 |
+| UBSAW* | ≈ 8,000 |
+
+`808BD` and `808` share the T8 source and tables; `606` and `909` share the
+T606 source and tables. Their individual estimates are not additive when
+enabled together. `SMP`, `GRAN`, and `WAVE` share the sample subsystem and its
+tables; count that common support once in a combined build. `TERRA`'s reference
+object contains 69,896 bytes of text and initialized data, including its
+wavetable; its BSS is excluded. *UBSAW has a generator catalog entry but no
+commented row in `machines.jsonc` at present.
 
 ## Repo structure
 
