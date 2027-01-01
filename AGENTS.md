@@ -396,3 +396,5 @@ official firmware files into `tools/official-firmwares/`:
 - `tools/`, except `tools/official-firmwares/`
 - `references/`
 - `deps/`
+
+Never edit any file ignored by `.gitignore`.
