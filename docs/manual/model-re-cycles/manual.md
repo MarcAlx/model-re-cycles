@@ -169,7 +169,7 @@ The table keeps the full catalog order. “Commented out” means the machine is
 | 34 | 26 | ELDER | Wavetable synth | A wavetable synth morphs and warps waves with noise and selectable motion modes. | ![`elder.bmp`](../../../src/builder/icons/elder.bmp) | Enabled |
 | 35 | 27 | Elixir | Drum synth | Eight LXR-derived percussion engines: kick, tom, perc, snare, clap, closed hat, open hat and cymbal. | ![`elixir.bmp`](../../../src/builder/icons/elixir.bmp) | Enabled |
 | 36 | 28 | ATMOS | Pad | A dark four-note detuned saw pad has a drifting filter, plate tail and drone mode. | ![`atmos.bmp`](../../../src/builder/icons/atmos.bmp) | Enabled |
-| 37 | 29 | METL2 | Organic | A mallet or noise exciter drives eight resonators whose ratios morph across materials. | Stock METAL icon | Enabled |
+| 37 | 29 | Mallet (`METL2`) | Organic | A mallet or noise exciter drives eight resonators whose ratios morph across materials. | ![`mallet.bmp`](../../../src/builder/icons/mallet.bmp) | Enabled |
 | 38 | 30 | SPEAK | Voice | A formant speech synth turns trigs into phrases from its original 128-word bank. | ![`speak.bmp`](../../../src/builder/icons/speak.bmp) | Enabled |
 | 39 | 31 | SOLID | Physical model | A struck resonant body morphs among string, drum, marimba, metal, bell and glass. | ![`solid.bmp`](../../../src/builder/icons/solid.bmp) | Enabled |
 | 40 | 32 | SAMPLER | Sample | Plays a transferred sample per track with start, end, loop, direction and lo-fi controls. | ![`bars.bmp`](../../../src/builder/icons/bars.bmp) | Enabled |
@@ -216,7 +216,7 @@ The stock machines (1–6) keep Elektron's knobs. CC numbers are those the Model
 | 34 | **ELDER** | Wave | Warp | Noise | Motion |
 | 35 | **Elixir** (`LXR`) | Pitch Amount / Noise Mix / Spread / Tune | Engine | Pitch Decay / Noise Tone / Tone / Noise | FM Drive / Snap / Claps / Brightness |
 | 36 | **ATMOS** | Color | Chord | Drift | Space |
-| 37 | **METL2** | Struct | Bright | Position | Exciter |
+| 37 | **Mallet (`METL2`)** | Struct | Bright | Position | Exciter |
 | 38 | **SPEAK** | Voice | Word | Speed | Articulation |
 | 39 | **SOLID** | Bright | Body | Pickup | Exciter |
 | 40 | **SAMPLER** | Start | End | Mode | Lofi |
@@ -252,7 +252,7 @@ Double-tap PUNCH for the knob layer and turn the knob (or hold MACHINES and turn
 | 34 | **ELDER** | — | — | — | — |
 | 35 | **Elixir** (`LXR`) | — | — | — | — |
 | 36 | **ATMOS** | Swell `SWEL` | Air `AIR` | Wobble `WOBL` | Width `WIDE` |
-| 37 | **METL2** | Dent `DENT` | Scrape `SCRP` | Hi Damp `HDMP` | Drive `DRV` |
+| 37 | **Mallet (`METL2`)** | Dent `DENT` | Scrape `SCRP` | Hi Damp `HDMP` | Drive `DRV` |
 | 40 | **SAMPLER** | Fine `FINE` | Attack `ATK` | Loop Start `LPST` | Drive `DRV` |
 | 41 | **GRANULAR** | Spread `SPRD` | Window `WIN` | Scan `SCAN` | Reverse `REV` |
 | 42 | **WAVETABLE** | Sub `SUB` | Detune `DET` | Crush `CRSH` | Drive `DRV` |
@@ -540,7 +540,7 @@ adds up to four more on every added machine: PITCH, DECAY, COLOR and SHAPE turn 
 - **Default 0 = the plain sound.** With every extra at 0, each machine plays exactly its own sound, sample for sample.
 - **They behave like normal parameters:** they save with the sound, take p-locks (on the layer, hold a trig and turn), and answer MIDI on CC 20–23 or NRPN 1:40–1:43.
 - **The screen names them** with a short label (for example `SLID`, `FFM`, `MUFF`, `ACC` on ACID) while you turn.
-- List-type knobs show names, not numbers: MACRO models, the 606 and 909 voices, DX patches, ATMOS chords, METL2 materials and the SAMPLER mode.
+- List-type knobs show names, not numbers: MACRO models, the 606 and 909 voices, DX patches, ATMOS chords, Mallet (`METL2`) materials and the SAMPLER mode.
 - The stock machines have no extras (all their parameters already have a knob).
 - An extra costs CPU only while it is above 0 (up to about 2k instructions per voice).
 
@@ -1019,7 +1019,7 @@ With COLOR, Air and SWEEP all at 127 it is bright and hissy by design (white noi
 
 Source: original code (MIT); plate after Jon Dattorro's published figure · CPU 10.2 / 16.5 % of a block (defaults / charge)
 
-### 37 METL2 Metal
+### 37 Mallet (`METL2`)
 
 Modal metal: a mallet or noise exciter into 8 damped resonators whose ratios morph across six materials. Its own envelopes: DECAY = damping, the lowest mode ringing 50 ms to 10 s.
 
@@ -1588,7 +1588,7 @@ DX 10.5 %, ATMOS 16.5 %.
 | 34 | **ELDER** | not measured | 13 % provisional |
 | 35 | **Elixir (LXR)** | not measured | 15 % guard (provisional) |
 | 36 | **ATMOS** | 10.2 % | 16.5 % |
-| 37 | **METL2** | 6.5 % | 9.0 % |
+| 37 | **Mallet (`METL2`)** | 6.5 % | 9.0 % |
 | 38 | **SPEAK** | not measured | 15 % guard (provisional) |
 | 39 | **SOLID** | ≈ 3.5 % | 9.0 % |
 | 40 | **SAMPLER** | 2.6 % | 4.5 % |

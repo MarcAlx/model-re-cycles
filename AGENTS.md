@@ -88,7 +88,7 @@ has no size.
 | Shadow | ≈ 2,700 |
 | ELDER | ≈ 4,200 |
 | ATMOS | ≈ 5,800 |
-| METL2 | ≈ 5,100 |
+| Mallet (`METL2`) | ≈ 5,100 |
 | SPEAK | ≈ 18,600 |
 | SOLID | ≈ 14,800 |
 | EMPTY | ≈ 14,500 |
@@ -350,9 +350,9 @@ bank is `words.json`, which generates the `SP_WORDS` and `SP_NAMES` tables.
 Run `src/builder/tools/machines/speak/gen_tables.sh` to regenerate the tables,
 or pass `--check` to verify they match the JSON. `gen_machines.py` checks this
 consistency before building the aggregate machine patch. The machine is
-registered in `src/builder/config/machines.jsonc` immediately after
-METL2; its four main controls are Voice, Word, Speed, and Articulation. Keep
-the MIT attribution in `README.md` when changing or moving the port. The Word
+registered in `src/builder/config/machines.jsonc` immediately after Mallet
+(`METL2`); its four main controls are Voice, Word, Speed, and Articulation.
+Keep the MIT attribution in `README.md` when changing or moving the port. The Word
 control (descriptor slot 1, the Shape knob) displays its selected entry from
 `SP_NAMES` instead of its numeric value. `speak_state_at` copies the stock
 SNARE Shape interface object and replaces its formatter; `speak_state_connect`

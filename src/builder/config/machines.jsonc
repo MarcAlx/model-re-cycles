@@ -52,9 +52,9 @@
   { "type": "own", "name": "ATMOS", "displayname": "Atmos", "icon": "atmos", "charge": 165 },
 
   /// organic
-  { "type": "own", "name": "METL2", "displayname": "Metl2", "icon": 2,       "charge": 90 },
-  { "type": "own", "name": "SPEAK", "displayname": "Speak", "icon": "speak", "charge": 150 },
-  { "type": "own", "name": "SOLID", "displayname": "Solid", "icon": "solid", "charge": 90 },
+  { "type": "own", "name": "METL2", "displayname": "Mallet", "icon": "mallet", "charge": 90 },
+  { "type": "own", "name": "SPEAK", "displayname": "Speak",  "icon": "speak",  "charge": 150 },
+  { "type": "own", "name": "SOLID", "displayname": "Solid",  "icon": "solid",  "charge": 90 },
 
   /// utils
   { "type": "own", "name": "EMPTY", "displayname": "Empty", "icon": "empty", "charge": 0 },
