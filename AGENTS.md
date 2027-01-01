@@ -221,6 +221,16 @@ To update `docs/manual/model-re-cycles/img/boot-screen.png` run:
 > [!NOTE]
 > This script create a gif of the bootanim to `output/bootanim`.
 
+To update the project version in `metadata.json` and the version badge in
+`README.md`, then regenerate the boot-screen preview, run:
+
+```sh
+./script/update-version-number.sh "1.2.0b"
+```
+
+Pass the new version as the only argument. The script updates both version
+references and runs `scripts/render-boot-preview.sh` afterward.
+
 ## MCTE machines
 
 The builder and patcher follow the MCTE Model:Cycles OS 1.13 patch set. The
