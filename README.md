@@ -2,7 +2,7 @@
 
 ![Boot screen with the version at the top right](./docs/manual/model-re-cycles/img/boot-screen.png)
 
-![GitHub License](https://img.shields.io/github/license/marcalx/model-re-cycles?style=flat) [![](https://img.shields.io/badge/by-marcalx-blue)](https://github.com/MarcAlx) ![https://img.shields.io/badge/v-1.0.0a-red](https://img.shields.io/badge/v-1.0.0a-red) 
+![GitHub License](https://img.shields.io/github/license/marcalx/model-re-cycles?style=flat) [![](https://img.shields.io/badge/by-marcalx-blue)](https://github.com/MarcAlx) ![https://img.shields.io/badge/v-1.1.0b-red](https://img.shields.io/badge/v-1.1.0b-red) 
 
 [![](https://img.shields.io/badge/changelog-yellow)](./CHANGELOG.md) [![](https://img.shields.io/badge/roadmap-orange)](https://github.com/users/MarcAlx/projects/3/views/1) [![](https://img.shields.io/badge/discord_channel_on_modded:cycles-purple)](https://discord.com/channels/1556268411947057252/1587099390361997442)
 
