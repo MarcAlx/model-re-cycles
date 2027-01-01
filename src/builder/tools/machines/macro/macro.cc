@@ -31,8 +31,9 @@
  *
  * Potards : PITCH = la note, comme les machines d'origine ; COLOR = TIMBRE de Braids ; SHAPE = le
  * modele (0..46, l'ordre de Braids : CSAW, MORPH, ...) ; SWEEP = COLOR de Braids ; CONTOUR = l'enveloppe
- * d'ampli ouvre TIMBRE (0 : rien) ; FINE = RATE / BITS. DECAY, GATE et PUNCH : la chaine d'ampli d'origine, reglee
- * comme TONE (enveloppe 0x400a9252, VCA 0x400a9430, PUNCH 0x400a967a). Un trig frappe le modele (Strike).
+ * d'ampli ouvre TIMBRE (0 : rien) ; FINE = RATE / BITS. DECAY, GATE and PUNCH use the stock amp envelope and VCA
+ * as TONE does (0x400a9252 and 0x400a9430); PUNCH uses a 6 dB higher output stage to match VOSIM's nominal bus level.
+ * A trig strikes the model (Strike).
  *
  * Etat : une voix de Braids par piste, ici (BSS de la charge utile, mis a zero au demarrage), initialisee a
  * la premiere note apres un changement de machine (marque en v+0x2c, effacee par la remise a zero de la voix,
@@ -170,7 +171,7 @@ extern "C" void macro_update(s32 pmod, char *v, const char *p)
 		tr->ainc = 0;
 		V32(MARK_OFF) = MARK;
 	}
-	/* chaine d'ampli d'origine, reglee comme TONE (0x400aa7b8) */
+	/* Stock amp envelope and VCA; raise the PUNCH output stage by 6 dB to match VOSIM's nominal bus level. */
 	dec = (s8)p[0x24];
 	dec = dec < 0 ? 0 : (dec > 127 ? 127 : dec);
 	V32(0x250) = LUT_DECAY[dec];
@@ -181,10 +182,10 @@ extern "C" void macro_update(s32 pmod, char *v, const char *p)
 		V32(0x27c) = 0x82581e4b;
 		V32(0x288) = 0x803ef8b8;
 		if (P16(0x1e)) {
-			V32(0x29c) = 0x20000000; V32(0x2a0) = 0x60000000; V32(0x2a4) = 0x20000000;
+			V32(0x29c) = 0x20000000; V32(0x2a0) = 0x60000000; V32(0x2a4) = 0x40000000;
 			V32(0x48) = 1;
 		} else {
-			V32(0x29c) = 0x7fffffff; V32(0x2a0) = 0x20000000; V32(0x2a4) = 0x20000000;
+			V32(0x29c) = 0x7fffffff; V32(0x2a0) = 0x20000000; V32(0x2a4) = 0x40000000;
 			V32(0x48) = 0;
 		}
 	}

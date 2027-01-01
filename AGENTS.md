@@ -46,9 +46,97 @@ be reordered or disabled here; their names identify the fixed stock entries,
 and only `charge` is configurable. Active `own` and `syntakt` rows select and
 order added machines; comment one out to disable it. A disabled row can keep
 its charge and icon as commented references, and uncommenting it makes those
-values part of the config. The current config enables 35 machines (six stock
-and 29 added); eight catalog entries are commented out. MACRO and ACID are
-optional entries and may be commented out.
+values part of the config. The current config enables 32 machines (six stock
+and 26 added); 11 machine rows are commented out. UBSAW remains in the
+generator catalog but has no row in the JSONC config, for 12 disabled catalog
+entries. MACRO and ACID are optional entries and may be commented out.
+
+## Approximate machine payload sizes
+
+The byte estimates below describe uncompressed firmware payload code and
+initialized data, not source-file sizes or CPU `charge`. They are approximate
+unless noted otherwise. Stock machines already exist in the official OS, so
+their added payload is zero; this does not mean their original firmware code
+has no size.
+
+| Machine | Estimated added payload (bytes) |
+|---|---:|
+| KICK | 0 |
+| SNARE | 0 |
+| METAL | 0 |
+| PERC | 0 |
+| TONE | 0 |
+| CHORD | 0 |
+| SDVtg | ≈ 1,300 engine-specific; see shared Syntakt payload below |
+| CPVtg | ≈ 1,400 engine-specific; see shared Syntakt payload below |
+| SYToy | ≈ 9,000 engine-specific; see shared Syntakt payload below |
+| SYBit | ≈ 5,300 engine-specific; see shared Syntakt payload below |
+| SYSwm | ≈ 5,900 engine-specific; see shared Syntakt payload below |
+| RUMBL | ≈ 6,000 |
+| BIAS | ≈ 17,600 |
+| LXR / Elixir | ≈ 42,600 |
+| ACID | ≈ 6,200 |
+| GROWL | ≈ 5,600 |
+| MACRO | ≈ 100,300 |
+| VACF | ≈ 6,200 |
+| XMOD | ≈ 3,700 |
+| MAXSAW | ≈ 8,500 |
+| CHIPS | ≈ 7,800 |
+| VOSIM | ≈ 11,600 |
+| Vlvt | ≈ 10,200 |
+| Monom | ≈ 7,900 |
+| Shadow | ≈ 2,700 |
+| ELDER | ≈ 4,200 |
+| ATMOS | ≈ 5,800 |
+| Mallet (`METL2`) | ≈ 5,100 |
+| SPEAK | ≈ 18,600 |
+| SOLID | ≈ 14,800 |
+| EMPTY | ≈ 14,500 |
+| MIDI | ≈ 3,600 |
+
+The five Syntakt engine estimates count only their identifiable engine-specific
+code and tables. The current extraction also carries about 179,540 bytes of
+shared Syntakt code and data, plus about 3,912 bytes for the bridge. Do not
+assign that shared amount independently to each engine. The regular aggregate
+machine payload also has about 8,054 bytes of shared names, icons, descriptors,
+and glue that are not assigned to individual machines.
+
+These estimates use linked code ranges, compiled reference objects where
+available, and the sizes of constant tables in the source. The MACRO, ACID,
+Vlvt, and Monom figures correspond to their current raw generated payload
+blocks. The LXR estimate includes roughly 6,000 bytes of code and 36,600 bytes
+of oscillator tables, pitch data, and settings. The values do not predict each
+machine's separate aPLib size: compression happens across the combined payload.
+
+## Commented machine size estimates
+
+These are rough uncompressed code and initialized-data estimates for disabled
+catalog machines. They exclude BSS and firmware-wide compression. `TERRA` is
+based on its compiled reference object; the other figures are inferred from
+source code and table sizes and may be off by roughly 30 percent.
+
+| Disabled machine | Estimated added payload (bytes) |
+|---|---:|
+| 808BD | ≈ 6,000 |
+| 909BD | ≈ 20,000 |
+| 606 | ≈ 12,000 |
+| 707 | ≈ 14,000 |
+| 808 | ≈ 10,000 |
+| 909 | ≈ 10,000 |
+| DX | ≈ 11,000 |
+| TERRA | ≈ 69,900 |
+| SMP | ≈ 35,000 |
+| GRAN | ≈ 6,000 |
+| WAVE | ≈ 4,500 |
+| UBSAW* | ≈ 8,000 |
+
+`808BD` and `808` share the T8 source and tables; `606` and `909` share the
+T606 source and tables. Their individual estimates are not additive when
+enabled together. `SMP`, `GRAN`, and `WAVE` share the sample subsystem and its
+tables; count that common support once in a combined build. `TERRA`'s reference
+object contains 69,896 bytes of text and initialized data, including its
+wavetable; its BSS is excluded. *UBSAW has a generator catalog entry but no
+commented row in `machines.jsonc` at present.
 
 ## Repo structure
 
@@ -133,6 +221,16 @@ To update `docs/manual/model-re-cycles/img/boot-screen.png` run:
 > [!NOTE]
 > This script create a gif of the bootanim to `output/bootanim`.
 
+To update the project version in `metadata.json` and the version badge in
+`README.md`, then regenerate the boot-screen preview, run:
+
+```sh
+./script/update-version-number.sh "1.2.0b"
+```
+
+Pass the new version as the only argument. The script updates both version
+references and runs `scripts/render-boot-preview.sh` afterward.
+
 ## MCTE machines
 
 The builder and patcher follow the MCTE Model:Cycles OS 1.13 patch set. The
@@ -144,8 +242,8 @@ MCTE reference patches and the existing builder/patcher split.
 
 Five Syntakt DSP machines (**SD VINTAGE** / `SDVtg`, **CP VINTAGE** / `CPVtg`,
 **SY TOY** / `SYToy`, **SY BITS** / `SYBit`, **SY SWARM** / `SYSwm`) are
-integrated **in addition to** the 22 MCTE machines, SPEAK, Shadow and ELDER from SuperModel,
-five MODEL27 machines and two PPPCCC machines (43 in the full machine catalog: 6 stock + 5 Syntakt + 22 MCTE + 3 SuperModel + 5 MODEL27 + Vlvt + Monom; the current config enables 35), keeping the two-step JSON
+integrated **in addition to** the 22 MCTE machines, SPEAK, Shadow, ELDER and LXR from SuperModel,
+five MODEL27 machines and two PPPCCC machines (44 in the full machine catalog: 6 stock + 5 Syntakt + 22 MCTE + 4 SuperModel + 5 MODEL27 + Vlvt + Monom; the current config enables 36), keeping the two-step JSON
 patch workflow with no Elektron bytes stored in the JSON files.
 
 ### Syntakt digital machine coverage
@@ -215,7 +313,7 @@ compiled by the aggregate generator in `src/builder/tools/gen_machines.py`;
 `src/builder/build.py` invokes that generator to emit the machine JSON patch.
 Keep the machine metadata in `NW` and its `charge` field in
 `src/builder/config/machines.jsonc` aligned with the full default machine
-tables in the manual and the 43-machine catalog count in README.md. MODEL27's license notices stay
+tables in the manual and the 44-machine catalog count in README.md. MODEL27's license notices stay
 with the copied source. CHIPS, TERRA, and VOSIM also retain the Plaits or
 Braids license text alongside their source.
 
@@ -251,6 +349,8 @@ MIT license copies stay with both machines:
 
 SPEAK, Shadow and ELDER are ported from `references/SuperModel/tools/machines/` into matching folders under `src/builder/tools/machines/`. `src/builder/tools/gen_machines.py` compiles their C sources as part of the aggregate patch. ELDER is the project display name for the original `junior` source; `junior.c` defaults its `JR_NAME` to `ELDER`. Keep their active rows after Monom in `src/builder/config/machines.jsonc`, the `NW` metadata and config `charge` values, README counts and manual tables aligned. The README license table credits these SuperModel engines to AveyCole and contributors under MIT.
 
+LXR's eight fixed-point drum engines are registered internally as `LXR` and displayed as **Elixir**. The C sources and tables are in `src/builder/tools/machines/lxr/`; `src/builder/tools/gen_machines.py` compiles them in its aggregate patch, and `src/builder/build.py` invokes that Python generator during a normal build. Keep the active config row immediately after ELDER, the `NW` control mapping, the 150-tenths provisional CPU charge, the README license condition and the manual's full catalog and usage tables aligned. The LXR-derived files are GPL-3.0-only with the additional terms in `NOTICE.md`; a covered combined work containing Elixir must follow GPLv3 when conveyed, while the official Elektron OS remains under its separate terms.
+
 ## SPEAK machine
 
 SPEAK is ported from `references/SuperModel/tools/machines/speak/` into
@@ -260,9 +360,9 @@ bank is `words.json`, which generates the `SP_WORDS` and `SP_NAMES` tables.
 Run `src/builder/tools/machines/speak/gen_tables.sh` to regenerate the tables,
 or pass `--check` to verify they match the JSON. `gen_machines.py` checks this
 consistency before building the aggregate machine patch. The machine is
-registered in `src/builder/config/machines.jsonc` immediately after
-METL2; its four main controls are Voice, Word, Speed, and Articulation. Keep
-the MIT attribution in `README.md` when changing or moving the port. The Word
+registered in `src/builder/config/machines.jsonc` immediately after Mallet
+(`METL2`); its four main controls are Voice, Word, Speed, and Articulation.
+Keep the MIT attribution in `README.md` when changing or moving the port. The Word
 control (descriptor slot 1, the Shape knob) displays its selected entry from
 `SP_NAMES` instead of its numeric value. `speak_state_at` copies the stock
 SNARE Shape interface object and replaces its formatter; `speak_state_connect`
@@ -296,3 +396,5 @@ official firmware files into `tools/official-firmwares/`:
 - `tools/`, except `tools/official-firmwares/`
 - `references/`
 - `deps/`
+
+Never edit any file ignored by `.gitignore`.
