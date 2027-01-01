@@ -1,5 +1,5 @@
 [
-  //describes machines:
+  // describes machines:
   // - order in this array mean order on device, 
   // - "charge" is in tenths of a percent of one audio block: 75 means 7.5%
   // - "displayname" is the device label (up to 12 characters); 
@@ -17,9 +17,10 @@
 
   //Comment out a row to disable the associated machine
   // Limitations;
-  //  - keep at least one Syntakt engine
+  //  - Keep at least one Syntakt engine
   //  - 10 machines needed outside of stock ones
   //  - MIDI can't be removed
+  //  - Changing machine order and availability will/may break existing project involving non stock machines
 
   // Syntakt machines
   { "type": "syntakt", "name": "SDVtg", "displayname": "SD Vintage", "icon": "elektron", "charge": 90 },

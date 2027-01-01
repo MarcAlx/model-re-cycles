@@ -15,8 +15,8 @@ A firmware mod for the [Elektron Model:Cycles](https://www.elektron.se/explore/m
 > - Features may be incomplete or behave unexpectedly.  
 > - It may not be reliable enough for live performance.
 > - The firmware has been tested in digiemu and on a model:cycles.
-> - Machine order is subject to change between versions which may broke your project. 
-> - Machine availability is subject to change between versions which may broke your project.
+> - Machine order is subject to change between versions which may break your project. 
+> - Machine availability is subject to change between versions which may break your project.
 > - Use it at your own risk: installing modified firmware may void your warranty. Elektron may not provide support for issues caused by this modification. 
 > - Broken features or things not working as expected/advertised may never be fixed.
 > - Do not install it unless you understand the risks and know how to restore the official firmware.
@@ -65,7 +65,9 @@ This repository has no web flasher. Building and installing the firmware require
 
 Connect your Model:Cycles via USB to your computer.
 
-n.b if you are using another mod [go back first to the official firmware](#going-back-to-the-official-firmware).
+> [!WARNING]
+> if you are using another mod [go back first to the official firmware](#going-back-to-the-official-firmware). 
+> If machine order/availability change between updates, set all tracks to one of the six first stock machines.
 
 Using [Elektron Transfer](https://www.elektron.se/support-downloads/transfer):
 
@@ -75,7 +77,7 @@ Using [Elektron Transfer](https://www.elektron.se/support-downloads/transfer):
 
 ### Going back to the official firmware
 
-First set any track to one of the six first stock machines. Then use [Elektron Transfer](https://www.elektron.se/support-downloads/transfer) to send the original `model-cycles_OS1.13.syx` from its `SYSEX TRANSFER` page.
+First set all tracks to one of the six first stock machines. Then use [Elektron Transfer](https://www.elektron.se/support-downloads/transfer) to send the original `model-cycles_OS1.13.syx` from its `SYSEX TRANSFER` page.
 
 ### Troubleshooting
 
